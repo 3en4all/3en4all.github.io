@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T23:49:33Z",
+  "updated_at": "2026-12-07T16:56:15Z",
   "repos": [
     "3en4all.github.io",
     "PhishingInspector",
@@ -13,8 +13,8 @@
   "now": {
     "title": "Aplikacje 3EN w Microsoft Store",
     "title_en": "3EN apps in the Microsoft Store",
-    "body": "W Microsoft Store: Phishing Inspector, BlokerDanych.",
-    "body_en": "In the Microsoft Store: Phishing Inspector, BlokerDanych."
+    "body": "W Microsoft Store: Phishing Inspector, BlokerDanych. Najwięcej zmian w ostatnich 14 dniach: PhishingInspector (5 commitów).",
+    "body_en": "In the Microsoft Store: Phishing Inspector, BlokerDanych. Most active in the last 14 days: PhishingInspector (5 commits)."
   },
   "next": {
     "title": "sysMonBy3en4all w Microsoft Store",
