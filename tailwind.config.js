@@ -4,7 +4,6 @@ module.exports = {
   content: [
     './index.html',
     './3en-creator.html',
-    './pati.html',
     './privacy.html',
     './prywatnosc.html',
     './terms.html',
