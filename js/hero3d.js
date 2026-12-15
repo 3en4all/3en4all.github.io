@@ -1,7 +1,4 @@
 // Tło 3D (splat z idol3D) tylko na mocniejszych komputerach; telefon i tryb oszczędny zostają przy statycznym kadrze.
-import * as THREE from 'three';
-import * as GS from '@mkkellogg/gaussian-splats-3d';
-
 const mocny = () => {
     if (!matchMedia('(min-width: 1024px) and (pointer: fine)').matches) return false;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
@@ -20,6 +17,10 @@ function czekajNa(id) {
 }
 
 async function start() {
+    const [THREE, GS] = await Promise.all([
+        import('three'),
+        import('@mkkellogg/gaussian-splats-3d')
+    ]);
     const host = await czekajNa('hero3d-canvas');
     const panel = document.getElementById('hero3d');
     const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'high-performance' });
@@ -66,4 +67,11 @@ async function start() {
     });
 }
 
-if (mocny()) start().catch(err => console.warn('hero3d:', err));
+if (mocny()) {
+    const boot = () => start().catch(err => console.warn('hero3d:', err));
+    const schedule = () => setTimeout(() => ('requestIdleCallback' in window
+        ? requestIdleCallback(boot, { timeout: 2000 })
+        : boot()), 2500);
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+}

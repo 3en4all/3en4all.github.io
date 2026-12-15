@@ -118,7 +118,7 @@
       btn.setAttribute('aria-pressed', String(active));
       btn.classList.toggle('text-emerald-300', active);
       btn.classList.toggle('bg-emerald-500/10', active);
-      btn.classList.toggle('text-gray-500', !active);
+      btn.classList.toggle('text-gray-400', !active);
       btn.classList.toggle('hover:text-cyan-300', !active);
     });
   }

@@ -15,7 +15,7 @@
         #hero3d .k3 i::before { content:attr(data-c); color:var(--c,#fff); text-shadow:1px 1px 0 var(--d,#555), 2px 2px 0 var(--d,#555), 3px 4px 6px rgba(0,0,0,.45); }
         #hero3d .k3.sp { width:.28em; }
     </style>
-    <img class="h3d-poster" src="assets/hero/plytka.jpg" alt="" aria-hidden="true" decoding="async">
+    <img class="h3d-poster" src="assets/hero/plytka.jpg" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
     <div class="h3d-canvas" id="hero3d-canvas" aria-hidden="true"></div>
     <div class="h3d-shade"></div>
 
@@ -49,7 +49,7 @@
 
 <section id="live-techm8">
     <style>
-        #live-now h3, #live-next h3 { font-size: .76rem; line-height: 1.1rem; margin-bottom: .25rem; }
+        #live-now .live-primary-title, #live-next .live-primary-title { font-size: .76rem; line-height: 1.1rem; margin-bottom: .25rem; }
         #live-now p, #live-next p { font-size: .66rem; line-height: 1rem; }
         #live-now .font-mono, #live-next .font-mono { font-size: .56rem; }
         #live-now, #live-next { overflow-wrap: anywhere; }
@@ -57,15 +57,15 @@
 
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 min-w-0">
         <div class="rounded-xl border border-amber-500/20 bg-brand-card/80 p-3.5 min-w-0">
-            <div class="text-[9px] font-mono uppercase tracking-[0.14em] text-gray-500">Mode</div>
+            <div class="text-[9px] font-mono uppercase tracking-[0.14em] text-gray-400">Mode</div>
             <div class="mt-1.5 text-sm font-bold text-amber-300">BUILDING</div>
-            <div class="mt-1 text-[9px] text-gray-600">automation + local AI</div>
+            <div class="mt-1 text-[9px] text-gray-400">automation + local AI</div>
         </div>
 
         <div class="rounded-xl border border-cyan-500/20 bg-brand-card/80 p-3.5 min-w-0">
-            <div class="text-[9px] font-mono uppercase tracking-[0.14em] text-gray-500">Research</div>
+            <div class="text-[9px] font-mono uppercase tracking-[0.14em] text-gray-400">Research</div>
             <div class="mt-1.5 text-sm font-bold text-cyan-300">AUDITABLE</div>
-            <div class="mt-1 text-[9px] text-gray-600">evidence driven</div>
+            <div class="mt-1 text-[9px] text-gray-400">evidence driven</div>
         </div>
 
         <a href="/software/phishing-inspector/" class="col-span-2 rounded-xl border border-emerald-500/25 bg-brand-card/80 p-4 group hover:border-emerald-500/45 transition-colors min-w-0">
@@ -94,6 +94,6 @@
             <div id="live-next" class="text-xs text-gray-400 min-w-0">Ładowanie kolejnych kroków...</div>
         </div>
 
-        <div id="live-last-update" class="col-span-2 text-[9px] text-gray-600 font-mono text-right pr-1">Synchronizacja...</div>
+        <div id="live-last-update" class="col-span-2 text-[9px] text-gray-400 font-mono text-right pr-1">Synchronizacja...</div>
     </div>
 </section>

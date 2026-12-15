@@ -112,8 +112,8 @@
     }
 
     function renderPrimary(item, accent) {
-        if (!item) return `<div class="text-sm text-gray-500">${ui('Brak aktywnego wpisu.', 'No active entry.')}</div>`;
-        return `<h3 class="text-lg font-bold text-white mb-2">${esc(pick(item, 'title'))}</h3>
+        if (!item) return `<div class="text-sm text-gray-400">${ui('Brak aktywnego wpisu.', 'No active entry.')}</div>`;
+        return `<div class="live-primary-title text-lg font-bold text-white mb-2">${esc(pick(item, 'title'))}</div>
             <p class="text-sm text-gray-300 leading-relaxed">${esc(pick(item, 'body'))}</p>
             <div class="mt-3 text-[10px] font-mono ${accent}">${esc(formatDate(item.published_at))}</div>`;
     }
@@ -157,7 +157,7 @@
     }
 
     function renderProjectLog(items) {
-        if (!items.length) return `<div class="text-sm text-gray-500">${ui('Brak wpisów w dzienniku.', 'No project-log entries.')}</div>`;
+        if (!items.length) return `<div class="text-sm text-gray-400">${ui('Brak wpisów w dzienniku.', 'No project-log entries.')}</div>`;
         const visible = showProjectArchive ? items : items.slice(0, PROJECT_LOG_PREVIEW);
         return visible.map(item => {
             const url = safeUrl(item.source_url);
@@ -166,7 +166,7 @@
                 : `<p class="text-xs text-gray-400 leading-relaxed">${esc(pick(item, 'body'))}</p>`;
             return `<div class="relative pl-5 border-l border-emerald-500/30">
                 <span class="absolute -left-1 top-1.5 w-2 h-2 rounded-full bg-emerald-400"></span>
-                <div class="text-[10px] font-mono text-gray-500 mb-1">${esc(formatDate(item.published_at))}</div>
+                <div class="text-[10px] font-mono text-gray-400 mb-1">${esc(formatDate(item.published_at))}</div>
                 <h4 class="text-sm font-semibold text-white mb-1">${esc(pick(item, 'title'))}</h4>
                 ${body}
             </div>`;
@@ -174,7 +174,7 @@
     }
 
     function renderAiPulse(items) {
-        if (!items.length) return `<div class="text-sm text-gray-500">${ui('Brak wpisów AI Pulse.', 'No AI Pulse entries.')}</div>`;
+        if (!items.length) return `<div class="text-sm text-gray-400">${ui('Brak wpisów AI Pulse.', 'No AI Pulse entries.')}</div>`;
         const visible = showAiArchive ? items : items.slice(0, AI_PULSE_PREVIEW);
         return visible.map(item => {
             const sourceUrl = safeUrl(item.source_url);
@@ -182,7 +182,7 @@
                 ? `<a href="${esc(sourceUrl)}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-cyan-400 hover:text-cyan-300">${ui('Źródło', 'Source')}: ${esc(pick(item, 'source_label') || 'link')} ↗</a>`
                 : '';
             return `<article class="border-b border-brand-border/60 pb-4 last:border-0 last:pb-0">
-                    <div class="text-[10px] font-mono text-gray-500 mb-1">${esc(formatDate(item.published_at))}</div>
+                    <div class="text-[10px] font-mono text-gray-400 mb-1">${esc(formatDate(item.published_at))}</div>
                     <h4 class="text-sm font-semibold text-white mb-2">${esc(pick(item, 'title'))}</h4>
                     <p class="text-xs text-gray-400 leading-relaxed mb-2">${esc(pick(item, 'body'))}</p>
                     ${source}

@@ -1,55 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://3en4all.github.io/</loc>
+    <loc>https://3en4all.com/</loc>
     <lastmod>2026-09-05</lastmod>
   </url>
   <url>
-    <loc>https://3en4all.github.io/research/uklad-sloneczny-w-ruchu.html</loc>
+    <loc>https://3en4all.com/research/uklad-sloneczny-w-ruchu.html</loc>
     <lastmod>2026-09-05</lastmod>
   </url>
   <url>
-    <loc>https://3en4all.github.io/research/zegar-pulsara.html</loc>
+    <loc>https://3en4all.com/research/zegar-pulsara.html</loc>
     <lastmod>2026-09-05</lastmod>
   </url>
   <url>
-    <loc>https://3en4all.github.io/research/efekt-mpemby.html</loc>
+    <loc>https://3en4all.com/research/efekt-mpemby.html</loc>
     <lastmod>2026-10-23</lastmod>
   </url>
   <url>
-    <loc>https://3en4all.github.io/research/hel-3.html</loc>
+    <loc>https://3en4all.com/research/hel-3.html</loc>
     <lastmod>2026-10-23</lastmod>
   </url>
   <url>
-    <loc>https://3en4all.github.io/research/czarna-dziura.html</loc>
+    <loc>https://3en4all.com/research/czarna-dziura.html</loc>
     <lastmod>2026-10-23</lastmod>
   </url>
   <url>
-    <loc>https://3en4all.github.io/research/ukryta-symetria.html</loc>
+    <loc>https://3en4all.com/research/ukryta-symetria.html</loc>
     <lastmod>2026-09-05</lastmod>
   </url>
   <url>
-    <loc>https://3en4all.github.io/research/algorytm-rzeczywistosci.html</loc>
+    <loc>https://3en4all.com/research/algorytm-rzeczywistosci.html</loc>
     <lastmod>2026-09-05</lastmod>
   </url>
   <url>
-    <loc>https://3en4all.github.io/privacy.html</loc>
+    <loc>https://3en4all.com/privacy.html</loc>
     <lastmod>2026-10-06</lastmod>
   </url>
   <url>
-    <loc>https://3en4all.github.io/terms.html</loc>
+    <loc>https://3en4all.com/terms.html</loc>
     <lastmod>2026-10-06</lastmod>
   </url>
   <url>
-    <loc>https://3en4all.github.io/3en-creator.html</loc>
+    <loc>https://3en4all.com/3en-creator.html</loc>
     <lastmod>2026-10-06</lastmod>
   </url>
   <url>
-    <loc>https://3en4all.github.io/software/phishing-inspector/</loc>
+    <loc>https://3en4all.com/software/phishing-inspector/</loc>
     <lastmod>2026-10-06</lastmod>
   </url>
   <url>
-    <loc>https://3en4all.github.io/software/bloker-danych/</loc>
+    <loc>https://3en4all.com/software/bloker-danych/</loc>
     <lastmod>2026-10-23</lastmod>
+  </url>
+  <url>
+    <loc>https://3en4all.com/prywatnosc.html</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
 </urlset>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prywatność i logi serwera // TechM8 (3EN4ALL)</title>
+    <meta name="description" content="Informacja o prywatności i logach połączeń serwisu 3en4all.com (TechM8 / 3EN4ALL): zapisywane dane, cel, retencja 14 dni, Cloudflare i kontakt.">
+    <link rel="canonical" href="https://3en4all.com/prywatnosc.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Prywatność i logi serwera // TechM8 (3EN4ALL)">
+    <meta property="og:description" content="Jakie dane połączeń zapisuje serwer 3en4all.com, w jakim celu, przez 14 dni, oraz kontakt.">
+    <meta property="og:url" content="https://3en4all.com/prywatnosc.html">
+    <meta property="og:image" content="https://3en4all.com/assets/og-image.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=20261215-1">
+    <style>[data-lang]{display:none} html[data-language="pl"] [data-lang="pl"],html[data-language="en"] [data-lang="en"]{display:revert}</style>
+</head>
+<body class="bg-[#0a0f1d] text-gray-200 font-mono min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-black">
+<header class="border-b border-[#30363d] bg-[#0a0f1d]/95 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <a href="/" class="text-xl font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">TechM8<span class="text-emerald-500">//</span></a>
+        <div class="flex items-center gap-2">
+            <div class="flex items-center rounded-lg border border-[#30363d] bg-[#0d1117] p-0.5 text-[10px] tracking-[0.12em]">
+                <button type="button" id="lang-pl" onclick="setLanguage('pl')" class="px-2 py-1 rounded-md">PL</button><span class="text-gray-600">/</span><button type="button" id="lang-en" onclick="setLanguage('en')" class="px-2 py-1 rounded-md">EN</button>
+            </div>
+            <a href="/" class="text-xs px-3 py-1.5 rounded-lg border border-[#30363d] hover:border-cyan-400/50 text-cyan-300"><span data-lang="pl">Strona główna</span><span data-lang="en">Home</span></a>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 flex-grow w-full space-y-6">
+    <div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-white"><span data-lang="pl">Prywatność i logi serwera</span><span data-lang="en">Privacy &amp; Server Logs</span></h1>
+        <p class="mt-2 text-xs text-gray-400"><span data-lang="pl">Dotyczy serwisu 3en4all.com (TechM8 / 3EN4ALL) · Ostatnia aktualizacja: 15.12.2026</span><span data-lang="en">Applies to 3en4all.com (TechM8 / 3EN4ALL) · Last updated: 2026-12-15</span></p>
+    </div>
+
+    <section class="rounded-2xl border border-[#30363d] bg-[#0d1117] p-5 sm:p-6 space-y-3">
+        <h2 class="text-lg font-bold text-white"><span data-lang="pl">1. Co jest zapisywane</span><span data-lang="en">1. What is logged</span></h2>
+        <p data-lang="pl" class="text-sm text-gray-300 leading-relaxed">Podczas odwiedzin serwer zapisuje w dziennikach technicznych wyłącznie podstawowe dane połączenia: czas żądania, adres IP odwiedzającego (przekazany w nagłówku <code class="text-cyan-300">CF-Connecting-IP</code>), kod kraju (<code class="text-cyan-300">CF-IPCountry</code>), żądany adres strony, kod odpowiedzi serwera, identyfikator przeglądarki (<code class="text-cyan-300">User-Agent</code>) oraz adres strony odsyłającej (<code class="text-cyan-300">Referer</code>).</p>
+        <p data-lang="en" class="text-sm text-gray-300 leading-relaxed">When you visit the site, the server records basic technical connection logs only: request timestamp, visitor IP address (from the <code class="text-cyan-300">CF-Connecting-IP</code> header), country code (<code class="text-cyan-300">CF-IPCountry</code>), requested URL path, HTTP status code, browser <code class="text-cyan-300">User-Agent</code>, and <code class="text-cyan-300">Referer</code>.</p>
+    </section>
+
+    <section class="rounded-2xl border border-[#30363d] bg-[#0d1117] p-5 sm:p-6 space-y-3">
+        <h2 class="text-lg font-bold text-white"><span data-lang="pl">2. W jakim celu i bez zewnętrznej analityki</span><span data-lang="en">2. Purpose and no third-party analytics</span></h2>
+        <p data-lang="pl" class="text-sm text-gray-300 leading-relaxed">Logi służą wyłącznie do zapewnienia bezpieczeństwa serwera, wykrywania nadużyć oraz diagnostyki działania stron. Serwis nie korzysta z zewnętrznych narzędzi analitycznych, reklamowych ani śledzących plików cookie. Dane z logów nie są sprzedawane ani przekazywane podmiotom reklamowym.</p>
+        <p data-lang="en" class="text-sm text-gray-300 leading-relaxed">Logs are used solely for server security, abuse prevention, and technical diagnostics. The site does not use third-party analytics, advertising trackers, or tracking cookies. Log data is never sold or shared with advertisers.</p>
+    </section>
+
+    <section class="rounded-2xl border border-[#30363d] bg-[#0d1117] p-5 sm:p-6 space-y-3">
+        <h2 class="text-lg font-bold text-white"><span data-lang="pl">3. Czas przechowywania — 14 dni</span><span data-lang="en">3. Retention — 14 days</span></h2>
+        <p data-lang="pl" class="text-sm text-gray-300 leading-relaxed">Dzienniki połączeń są przechowywane przez <strong>14 dni</strong>, po czym podlegają automatycznemu, trwałemu usunięciu.</p>
+        <p data-lang="en" class="text-sm text-gray-300 leading-relaxed">Connection logs are retained for <strong>14 days</strong> and are then automatically and permanently deleted.</p>
+    </section>
+
+    <section class="rounded-2xl border border-[#30363d] bg-[#0d1117] p-5 sm:p-6 space-y-3">
+        <h2 class="text-lg font-bold text-white"><span data-lang="pl">4. Przekazywanie ruchu przez Cloudflare</span><span data-lang="en">4. Traffic routing via Cloudflare</span></h2>
+        <p data-lang="pl" class="text-sm text-gray-300 leading-relaxed">Ruch do domeny <code class="text-cyan-300">3en4all.com</code> przechodzi przez sieć i tunel Cloudflare (ochrona brzegowa oraz szyfrowanie połączenia), na zasadach określonych w polityce prywatności Cloudflare (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline underline-offset-2 hover:text-emerald-200">cloudflare.com/privacypolicy</a>).</p>
+        <p data-lang="en" class="text-sm text-gray-300 leading-relaxed">Traffic to <code class="text-cyan-300">3en4all.com</code> passes through the Cloudflare network and tunnel (edge protection and transport encryption) under Cloudflare's Privacy Policy (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline underline-offset-2 hover:text-emerald-200">cloudflare.com/privacypolicy</a>).</p>
+    </section>
+
+    <section class="rounded-2xl border border-[#30363d] bg-[#0d1117] p-5 sm:p-6 space-y-3">
+        <h2 class="text-lg font-bold text-white"><span data-lang="pl">5. Kontakt i polityki aplikacji</span><span data-lang="en">5. Contact &amp; app policies</span></h2>
+        <p data-lang="pl" class="text-sm text-gray-300 leading-relaxed">W sprawach dotyczących prywatności można napisać na adres <a href="mailto:243dom@protonmail.com" class="text-cyan-300 underline underline-offset-2 hover:text-cyan-200">243dom@protonmail.com</a> lub skorzystać z <a href="/#contact" class="text-emerald-300 underline underline-offset-2 hover:text-emerald-200">formularza kontaktowego</a>.</p>
+        <p data-lang="en" class="text-sm text-gray-300 leading-relaxed">For privacy inquiries, write to <a href="mailto:243dom@protonmail.com" class="text-cyan-300 underline underline-offset-2 hover:text-cyan-200">243dom@protonmail.com</a> or use the <a href="/#contact" class="text-emerald-300 underline underline-offset-2 hover:text-emerald-200">contact form</a>.</p>
+        <p class="text-xs text-gray-400 pt-1"><span data-lang="pl">Polityka prywatności narzędzi YouTube / TikTok (3EN ContentPipeline, 3EN Creator):</span><span data-lang="en">Desktop API privacy policy (3EN ContentPipeline, 3EN Creator):</span> <a href="/privacy.html" class="text-cyan-300 underline underline-offset-2">/privacy.html</a></p>
+    </section>
+</main>
+
+<footer class="border-t border-[#30363d] bg-[#0a0f1d] py-6 text-center text-xs text-gray-400">
+    <div class="max-w-4xl mx-auto px-4 space-y-2">
+        <div>TechM8 &copy; 2026 // 3EN4ALL</div>
+        <p class="text-[11px] text-gray-400 leading-relaxed">Serwer zapisuje logi połączeń (w tym adres IP) przez 14 dni dla bezpieczeństwa i diagnostyki. <a href="/prywatnosc.html" class="text-cyan-300 underline underline-offset-2 hover:text-cyan-200">Prywatność</a></p>
+    </div>
+</footer>
+<script>
+function setLanguage(lang){const l=lang==='en'?'en':'pl';document.documentElement.setAttribute('data-language',l);document.documentElement.lang=l;localStorage.setItem('techm8-language',l);const pl=document.getElementById('lang-pl'),en=document.getElementById('lang-en');pl.className='px-2 py-1 rounded-md '+(l==='pl'?'text-emerald-300 bg-emerald-500/10':'text-gray-400 hover:text-cyan-300');en.className='px-2 py-1 rounded-md '+(l==='en'?'text-emerald-300 bg-emerald-500/10':'text-gray-400 hover:text-cyan-300')}
+setLanguage(localStorage.getItem('techm8-language')||'pl');
+</script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /research/content/
+Disallow: /nowa-gadka-test/
+Disallow: /pati.html
 
-Sitemap: https://3en4all.github.io/sitemap.xml
+Sitemap: https://3en4all.com/sitemap.xml

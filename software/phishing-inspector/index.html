@@ -5,14 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Phishing Inspector // TechM8</title>
     <meta name="description" content="Phishing Inspector — standalone Windows x64 tool for inspecting suspicious emails, URLs and related content. Public beta v0.2.0-beta available in Polish and English.">
-    <link rel="canonical" href="https://3en4all.github.io/software/phishing-inspector/">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="canonical" href="https://3en4all.com/software/phishing-inspector/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Phishing Inspector // TechM8">
+    <meta property="og:description" content="Phishing Inspector — standalone Windows x64 tool for inspecting suspicious emails, URLs and related content. Public beta v0.2.0-beta available in Polish and English.">
+    <meta property="og:url" content="https://3en4all.com/software/phishing-inspector/">
+    <meta property="og:image" content="https://3en4all.com/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Phishing Inspector","operatingSystem":"Windows 10/11 (x64)","applicationCategory":"SecurityApplication","softwareVersion":"0.2.0-beta","url":"https://3en4all.com/software/phishing-inspector/","downloadUrl":"https://apps.microsoft.com/detail/9MW1L4JPG8TD","publisher":{"@type":"Organization","name":"3EN4ALL"}}</script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config={darkMode:'class',theme:{extend:{colors:{brand:{dark:'#0a0f1d',card:'#111827',emerald:'#10b981',cyan:'#00b4d8',border:'#1f2937'}},fontFamily:{mono:['JetBrains Mono','monospace']}}}};
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=20261215-1">
     <style>[data-lang]{display:none} html[data-language="pl"] [data-lang="pl"],html[data-language="en"] [data-lang="en"]{display:revert}</style>
 </head>
 <body class="bg-[#0a0f1d] text-gray-200 font-mono min-h-screen selection:bg-emerald-500 selection:text-black">
@@ -49,18 +55,18 @@
 <a href="https://github.com/3en4all/PhishingInspector/releases/tag/v0.2.0-beta" class="px-5 py-3 rounded-xl border border-[#30363d] text-cyan-300 hover:border-cyan-400/60 transition"><span data-lang="pl">Wszystkie pliki wydania</span><span data-lang="en">All release files</span></a>
 <a href="https://github.com/3en4all/PhishingInspector" class="px-5 py-3 rounded-xl border border-[#30363d] text-gray-300 hover:border-gray-500 transition"><span data-lang="pl">Zobacz na GitHub</span><span data-lang="en">View on GitHub</span></a>
 </div>
-<p data-lang="pl" class="mt-3 text-[11px] text-gray-500">Samodzielny build • Windows x64 • PL i EN • bez potrzeby osobnej instalacji Pythona</p>
-<p data-lang="en" class="mt-3 text-[11px] text-gray-500">Standalone build • Windows x64 • PL and EN • no separate Python installation required</p>
+<p data-lang="pl" class="mt-3 text-[11px] text-gray-400">Samodzielny build • Windows x64 • PL i EN • bez potrzeby osobnej instalacji Pythona</p>
+<p data-lang="en" class="mt-3 text-[11px] text-gray-400">Standalone build • Windows x64 • PL and EN • no separate Python installation required</p>
 </div>
 
 <div class="rounded-2xl border border-[#30363d] bg-[#0d1117] p-5 shadow-2xl shadow-black/20">
-<div data-lang="pl" class="text-xs uppercase tracking-[0.2em] text-gray-500 mb-4">Informacje o wydaniu</div><div data-lang="en" class="text-xs uppercase tracking-[0.2em] text-gray-500 mb-4">Release info</div>
+<div data-lang="pl" class="text-xs uppercase tracking-[0.2em] text-gray-400 mb-4">Informacje o wydaniu</div><div data-lang="en" class="text-xs uppercase tracking-[0.2em] text-gray-400 mb-4">Release info</div>
 <dl class="space-y-3 text-sm">
-<div class="flex justify-between gap-4"><dt class="text-gray-500"><span data-lang="pl">Wersja</span><span data-lang="en">Version</span></dt><dd class="text-white">v0.2.0-beta</dd></div>
-<div class="flex justify-between gap-4"><dt class="text-gray-500"><span data-lang="pl">Platforma</span><span data-lang="en">Platform</span></dt><dd class="text-white">Windows x64</dd></div>
-<div class="flex justify-between gap-4"><dt class="text-gray-500"><span data-lang="pl">Języki</span><span data-lang="en">Languages</span></dt><dd class="text-white">Polish / English</dd></div>
-<div class="flex justify-between gap-4"><dt class="text-gray-500"><span data-lang="pl">Plik EXE</span><span data-lang="en">Executable</span></dt><dd class="text-white">~76 MB</dd></div>
-<div class="flex justify-between gap-4"><dt class="text-gray-500"><span data-lang="pl">Status</span><span data-lang="en">Status</span></dt><dd class="text-emerald-300"><a href="https://apps.microsoft.com/detail/9MW1L4JPG8TD" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-emerald-200">Microsoft Store ↗</a></dd></div>
+<div class="flex justify-between gap-4"><dt class="text-gray-400"><span data-lang="pl">Wersja</span><span data-lang="en">Version</span></dt><dd class="text-white">v0.2.0-beta</dd></div>
+<div class="flex justify-between gap-4"><dt class="text-gray-400"><span data-lang="pl">Platforma</span><span data-lang="en">Platform</span></dt><dd class="text-white">Windows x64</dd></div>
+<div class="flex justify-between gap-4"><dt class="text-gray-400"><span data-lang="pl">Języki</span><span data-lang="en">Languages</span></dt><dd class="text-white">Polish / English</dd></div>
+<div class="flex justify-between gap-4"><dt class="text-gray-400"><span data-lang="pl">Plik EXE</span><span data-lang="en">Executable</span></dt><dd class="text-white">~76 MB</dd></div>
+<div class="flex justify-between gap-4"><dt class="text-gray-400"><span data-lang="pl">Status</span><span data-lang="en">Status</span></dt><dd class="text-emerald-300"><a href="https://apps.microsoft.com/detail/9MW1L4JPG8TD" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-emerald-200">Microsoft Store ↗</a></dd></div>
 </dl></div>
 </section>
 
@@ -117,20 +123,20 @@
 <div class="mt-4 space-y-5">
 <div>
 <p class="text-sm text-gray-300"><span data-lang="pl">Wersja polska</span><span data-lang="en">Polish build</span></p>
-<p class="mt-1 text-xs text-gray-500">PhishingInspector-0.2.0-beta-windows-x64.zip</p>
+<p class="mt-1 text-xs text-gray-400">PhishingInspector-0.2.0-beta-windows-x64.zip</p>
 <code class="mt-2 block break-all text-xs text-emerald-300">BC4D25FAEC3776A4887A706B174473571CC3A6009F0D1207DFF4ACCB4BBC6B01</code>
 </div>
 <div>
 <p class="text-sm text-gray-300"><span data-lang="pl">Wersja angielska</span><span data-lang="en">English build</span></p>
-<p class="mt-1 text-xs text-gray-500">PhishingInspector-0.2.0-beta-EN-windows-x64.zip</p>
+<p class="mt-1 text-xs text-gray-400">PhishingInspector-0.2.0-beta-EN-windows-x64.zip</p>
 <code class="mt-2 block break-all text-xs text-cyan-300">71C55E708838FB668588B1132F2CFC6F3E759EDF83D3AD43EB4D78EF0CB8D5AA</code>
 </div>
 </div>
 </section>
 </main>
-<footer class="border-t border-[#30363d] py-6 text-center text-xs text-gray-600">TechM8 // 3en4all</footer>
+<footer class="border-t border-[#30363d] py-6 text-center text-xs text-gray-400"><div class="max-w-6xl mx-auto px-4 space-y-2"><div>TechM8 // 3en4all</div><p class="mt-2 text-[11px] text-gray-400 leading-relaxed"><span data-pl="Serwer zapisuje logi połączeń (w tym adres IP) przez 14 dni dla bezpieczeństwa i diagnostyki." data-en="The server logs connections (including IP address) for 14 days for security and diagnostics.">Serwer zapisuje logi połączeń (w tym adres IP) przez 14 dni dla bezpieczeństwa i diagnostyki.</span> <a href="/prywatnosc.html" class="text-cyan-300 underline underline-offset-2 hover:text-cyan-200" data-pl="Prywatność" data-en="Privacy">Prywatność</a></p></div></footer>
 <script>
-function setLanguage(lang){const l=lang==='en'?'en':'pl';document.documentElement.setAttribute('data-language',l);document.documentElement.lang=l;localStorage.setItem('techm8-language',l);const pl=document.getElementById('lang-pl'),en=document.getElementById('lang-en');pl.className='px-2 py-1 rounded-md '+(l==='pl'?'text-emerald-300 bg-emerald-500/10':'text-gray-500 hover:text-cyan-300');en.className='px-2 py-1 rounded-md '+(l==='en'?'text-emerald-300 bg-emerald-500/10':'text-gray-500 hover:text-cyan-300')}
+function setLanguage(lang){const l=lang==='en'?'en':'pl';document.documentElement.setAttribute('data-language',l);document.documentElement.lang=l;localStorage.setItem('techm8-language',l);const pl=document.getElementById('lang-pl'),en=document.getElementById('lang-en');pl.className='px-2 py-1 rounded-md '+(l==='pl'?'text-emerald-300 bg-emerald-500/10':'text-gray-400 hover:text-cyan-300');en.className='px-2 py-1 rounded-md '+(l==='en'?'text-emerald-300 bg-emerald-500/10':'text-gray-400 hover:text-cyan-300')}
 setLanguage(localStorage.getItem('techm8-language')||'pl');
 </script>
 </body></html>

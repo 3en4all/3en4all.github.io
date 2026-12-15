@@ -20,7 +20,7 @@
         const grid = document.getElementById('articles-grid');
         if (!grid) return;
         if (allArticles.length === 0) {
-            grid.innerHTML = `<div class="col-span-full text-center py-6 text-gray-500 text-xs">${ui('Brak publikacji w bazie wiedzy.', 'No publications in the knowledge base.')}</div>`;
+            grid.innerHTML = `<div class="col-span-full text-center py-6 text-gray-400 text-xs">${ui('Brak publikacji w bazie wiedzy.', 'No publications in the knowledge base.')}</div>`;
             return;
         }
 
@@ -29,7 +29,7 @@
                 <div class="space-y-2">
                     <div class="flex items-center justify-between text-[10px] text-emerald-400 font-mono">
                         <span>${escapeHtml(a.tags ? a.tags.join(' ') : '')}</span>
-                        <span class="text-gray-500">${escapeHtml(pick(a, 'read_time') || '3 min read')}</span>
+                        <span class="text-gray-400">${escapeHtml(pick(a, 'read_time') || '3 min read')}</span>
                     </div>
                     <h3 class="text-base font-bold text-white group-hover:text-emerald-400 transition">${escapeHtml(pick(a, 'title'))}</h3>
                     <p class="text-xs text-gray-400 leading-relaxed line-clamp-2">${escapeHtml(pick(a, 'summary'))}</p>
@@ -56,11 +56,11 @@
         });
 
         if (allResearch.length === 0) {
-            grid.innerHTML = `<div class="col-span-full text-center py-8 text-gray-500 text-xs">${ui('Brak publikacji w bazie badań.', 'No publications in the research database.')}</div>`;
+            grid.innerHTML = `<div class="col-span-full text-center py-8 text-gray-400 text-xs">${ui('Brak publikacji w bazie badań.', 'No publications in the research database.')}</div>`;
             return;
         }
         if (filtered.length === 0) {
-            grid.innerHTML = `<div class="col-span-full text-center py-8 text-gray-500 text-xs">${ui('Brak publikacji spełniających kryteria wyszukiwania.', 'No publications match the search criteria.')}</div>`;
+            grid.innerHTML = `<div class="col-span-full text-center py-8 text-gray-400 text-xs">${ui('Brak publikacji spełniających kryteria wyszukiwania.', 'No publications match the search criteria.')}</div>`;
             return;
         }
 
@@ -90,7 +90,7 @@
         });
 
         if (filtered.length === 0) {
-            grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-500 text-xs">${ui('Brak projektów spełniających kryteria wyszukiwania.', 'No projects match the search criteria.')}</div>`;
+            grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-400 text-xs">${ui('Brak projektów spełniających kryteria wyszukiwania.', 'No projects match the search criteria.')}</div>`;
             return;
         }
 
