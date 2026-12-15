@@ -1,4 +1,5 @@
 const form = document.querySelector('#feedback-form');
+if (form) {
 const emailInput = document.querySelector('#email');
 const emailError = document.querySelector('#email-error');
 const ratingError = document.querySelector('#rating-error');
@@ -69,3 +70,4 @@ form.addEventListener('submit', async (event) => {
     button.querySelector('span:first-child').textContent = 'Wyślij ocenę';
   }
 });
+}

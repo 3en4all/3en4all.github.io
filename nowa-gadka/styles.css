@@ -5,8 +5,8 @@
   --paper: #f4f0e7;
   --paper-light: #fbfaf6;
   --line: #cec8bc;
-  --gold: #b88b45;
-  --muted: #6e746f;
+  --gold: #8b642d;
+  --muted: #565c58;
   --error: #a1372f;
   --max: 1180px;
 }
@@ -52,6 +52,7 @@ nav a:hover, nav a:focus-visible { color: var(--gold); }
 .hero-placeholder::before { content: ""; position: absolute; inset: 7%; border: 1px solid rgba(255,255,255,.19); }
 .hero-copy { position: relative; z-index: 1; width: min(var(--max), calc(100% - 2.5rem)); margin: 0 auto; padding: 6rem 0 5rem; }
 .eyebrow { margin: 0 0 1rem; color: var(--gold); font-size: .76rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+.hero .eyebrow { color: #e4c589; }
 h1, h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.04; letter-spacing: -.035em; }
 h1 { max-width: 900px; font-size: clamp(4rem, 10vw, 8rem); text-shadow: 0 2px 22px rgba(0,0,0,.28); }
 .lead { max-width: 720px; margin: 1.5rem 0 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.25rem, 2.6vw, 1.8rem); color: rgba(255,255,255,.84); }
@@ -102,8 +103,10 @@ blockquote p { color: var(--forest); font-style: italic; font-size: 1.45rem !imp
 sup a { color: #8b642d; font-family: inherit; font-size: .72rem; font-weight: 800; text-decoration: none; }
 
 .feedback-section { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 8vw, 7rem); background: var(--paper-light); }
+.feedback-section-compact { grid-template-columns: 1fr; }
 .feedback-copy h2 { font-size: clamp(2.5rem, 5vw, 4rem); }
-.feedback-copy > p:not(.eyebrow) { max-width: 520px; color: #59605d; }
+.feedback-copy > p:not(.eyebrow) { max-width: 640px; color: #4f5753; }
+.feedback-copy a { color: var(--forest); font-weight: 700; text-underline-offset: .18em; }
 .privacy-note { padding-left: 1rem; border-left: 2px solid var(--gold); font-size: .82rem; }
 form { padding: clamp(1.5rem, 4vw, 2.6rem); background: white; border: 1px solid var(--line); box-shadow: 0 24px 70px rgba(23,55,47,.09); }
 .field label, fieldset legend { display: block; margin-bottom: .55rem; color: var(--forest-deep); font-weight: 750; }
