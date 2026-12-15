@@ -52,7 +52,7 @@ nav a:hover, nav a:focus-visible { color: var(--gold); }
 .hero-placeholder::before { content: ""; position: absolute; inset: 7%; border: 1px solid rgba(255,255,255,.19); }
 .hero-copy { position: relative; z-index: 1; width: min(var(--max), calc(100% - 2.5rem)); margin: 0 auto; padding: 6rem 0 5rem; }
 .eyebrow { margin: 0 0 1rem; color: var(--gold); font-size: .76rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
-.hero .eyebrow { color: #e4c589; }
+.hero .eyebrow, .timeline-section .eyebrow { color: #e4c589; }
 h1, h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 500; line-height: 1.04; letter-spacing: -.035em; }
 h1 { max-width: 900px; font-size: clamp(4rem, 10vw, 8rem); text-shadow: 0 2px 22px rgba(0,0,0,.28); }
 .lead { max-width: 720px; margin: 1.5rem 0 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.25rem, 2.6vw, 1.8rem); color: rgba(255,255,255,.84); }
