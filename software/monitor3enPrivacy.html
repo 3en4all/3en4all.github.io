@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>monitor3en – polityka prywatności | 3EN4ALL</title>
+<meta name="description" content="Polityka prywatności aplikacji monitor3en, sysMonBy3en4all i dodatku Pro.">
+<link rel="canonical" href="https://3en4all.com/software/monitor3enPrivacy.html">
+<style>
+:root{color-scheme:dark;--bg:#0a0f1d;--panel:#19212d;--text:#e7edf4;--dim:#a3b2c5;--accent:#85b7eb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}header,main,footer{max-width:900px;margin:auto;padding:20px 24px}header{border-bottom:1px solid #30363d}header a{font-weight:700;text-decoration:none;color:#34d399}a{color:var(--accent);overflow-wrap:anywhere}main h1{font-size:clamp(23px,4vw,36px);line-height:1.2;margin:.5em 0 1em}h2{font-size:21px;margin:1.5em 0 .4em}p,li{color:var(--dim)}strong{color:var(--text)}ul{padding-left:1.4em}code{background:var(--panel);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}footer{font-size:14px;border-top:1px solid #30363d;color:var(--dim)}
+</style>
+</head>
+<body>
+<header><a href="/">3EN4ALL</a> / monitor3en</header>
+<main>
+<h1 id="sysmonby3en4all-polityka-prywatnosci">sysMonBy3en4all — polityka prywatności</h1>
+<p>Obowiązuje od: 2026-11-09, zaktualizowana dla wersji 0.8 (2026-12-20). Autor: Jacek Grodnicki (3en4all).</p>
+<p>sysMonBy3en4all przetwarza pomiary lokalnie na Twoim komputerze. Nie zawiera telemetrii, reklam ani analityki przesyłanej autorowi. Połączenia nadzoru i obsługa licencji Pro są opisane poniżej.</p>
+<h2 id="co-program-odczytuje-lokalnie">Co program odczytuje (lokalnie)</h2>
+<ul>
+<li>obciążenie CPU, GPU, pamięci, dysków i sieci oraz listę procesów (nazwa, PID, ścieżka, zużycie zasobów),</li>
+<li>liczbę połączeń TCP na proces; w samodzielnej wersji spoza Microsoft Store po uruchomieniu jako administrator także ilość danych wysłanych i odebranych przez każdy proces (zdarzenia Windows ETW: wyłącznie rozmiar i numer procesu, bez treści, adresów stron ani zawartości ruchu),</li>
+<li>nazwy, pojemność i zajętość dysków oraz kart sieciowych (adres IP karty wyświetlany tylko w oknie),</li>
+<li>porty nasłuchujące i linie poleceń procesów, które je otworzyły (panel serwerów),</li>
+<li>stan usług Windows, lokalnych kontenerów Docker, dystrybucji WSL i wskazanych usług HTTP/TCP/n8n; odczyt Docker obejmuje nazwę, obraz, stan, healthcheck, restarty, kod wyjścia i mapowania portów, bez zmiennych środowiska i treści kontenerów,</li>
+<li>dzienniki zdarzeń Windows System i Application z ostatnich 24 h,</li>
+<li>w samodzielnej wersji spoza Microsoft Store, po uruchomieniu jako administrator i z zainstalowanym sterownikiem PawnIO: temperatury, wentylatory, pobór mocy i stan SMART dysków. Wersja Microsoft Store działa bez podwyższania uprawnień i nie wykonuje tych odczytów.</li>
+</ul>
+<p>Dane bieżące są wyświetlane w aplikacji. Minutowe agregaty pomiarów oraz historia wykrytych incydentów są zapisywane lokalnie przez maksymalnie 30 dni (incydenty dodatkowo do 2000 wpisów). Historia incydentów może zawierać nazwy usług, adresy celów i nazwy procesów potrzebne do diagnostyki.</p>
+<p>Na życzenie użytkownika (prawy klik w tabeli procesów → „Zakończ proces”, z potwierdzeniem) program może zakończyć wybrany proces. Procesów krytycznych dla Windows nie da się w ten sposób zakończyć.</p>
+<h2 id="poaczenia-sieciowe">Połączenia sieciowe</h2>
+<p>Program sprawdza odkryte lokalne adresy TCP i n8n, a w Pro również adresy HTTP, TCP i n8n wskazane przez użytkownika. Są to sondy dostępności, bez przekazywania zawartości dokumentów lub danych uwierzytelniających. Zdalny cel może rejestrować adres IP i takie żądania w swoich logach.</p>
+<p>W Pro analiza AI jest wykonywana na żądanie użytkownika przez lokalną Ollamę na <code>127.0.0.1:11434</code>. Przekazywane dane są widoczne w oknie analizy, a modele chmurowe są odrzucane. Odpowiedź jest wyświetlana lokalnie.</p>
+<p>W wersji ze Sklepu Microsoft aplikacja używa usług Microsoft Store do sprawdzania licencji dodatku Pro, pobrania jego ceny i obsługi zakupów inicjowanych przez użytkownika. Zakup i informacje związane z kontem są obsługiwane przez Microsoft według jego zasad prywatności.</p>
+<h2 id="co-program-zapisuje">Co program zapisuje</h2>
+<p>Ustawienia okna i opcji, progi, wyciszone zdarzenia oraz własne cele i obserwowane usługi w <code>ustawienia.json</code>; pomiary i incydenty w folderze danych aplikacji (<code>pomiary</code>, <code>incydenty.json</code>). Dane pozostają lokalne. Użytkownik może usunąć je w folderze danych aplikacji po jej zamknięciu.</p>
+<h2 id="kontakt">Kontakt</h2>
+<p>Kontakt w sprawach aplikacji i prywatności: kontakt@3en4all.com. Strona: <a href="https://3en4all.com">https://3en4all.com</a>. Zgłoszenia techniczne: <a href="https://github.com/3en4all/sysMonBy3en4all/issues">https://github.com/3en4all/sysMonBy3en4all/issues</a></p>
+
+</main>
+<footer><a href="/">Strona główna</a> · <a href="mailto:kontakt@3en4all.com">Kontakt</a></footer>
+</body>
+</html>
