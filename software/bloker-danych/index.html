@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BlokerDanych // TechM8</title>
+    <title>BlokerDanych – anonimizacja PDF na komputerze // TechM8</title>
     <meta name="description" content="BlokerDanych by 3EN4ALL — lokalny anonimizator danych osobowych w PDF dla Windows. Prawdziwa redakcja bez warstwy tekstowej i metadanych, wykrywanie danych także w skanach (OCR).">
     <link rel="canonical" href="https://3en4all.com/software/bloker-danych/">
     <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
     <meta property="og:url" content="https://3en4all.com/software/bloker-danych/">
     <meta property="og:image" content="https://3en4all.com/assets/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BlokerDanych","operatingSystem":"Windows 10/11 (x64)","applicationCategory":"UtilitiesApplication","softwareVersion":"0.1.1","url":"https://3en4all.com/software/bloker-danych/","downloadUrl":"https://apps.microsoft.com/detail/9PL22RNLQZ9W","publisher":{"@type":"Organization","name":"3EN4ALL"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BlokerDanych","operatingSystem":"Windows 10/11 (x64)","applicationCategory":"UtilitiesApplication","softwareVersion":"0.1.5","url":"https://3en4all.com/software/bloker-danych/","downloadUrl":"https://apps.microsoft.com/detail/9PL22RNLQZ9W","publisher":{"@type":"Organization","name":"3EN4ALL"}}</script>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
     <link rel="stylesheet" href="/css/fonts.css?v=20261215-1">
     <link rel="stylesheet" href="/css/tailwind.min.css?v=20261215-1">
@@ -36,7 +36,7 @@
 <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">Microsoft Store</span>
 <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300">Windows x64</span>
 <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">Privacy / PDF</span>
-<span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-gray-700 text-gray-400">v0.1.1</span>
+<span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-gray-700 text-gray-400">v0.1.5</span>
 </div>
 <h1 class="text-4xl sm:text-5xl font-bold text-white leading-tight">BlokerDanych</h1>
 <p data-lang="pl" class="mt-4 text-lg text-gray-300 max-w-3xl">Lokalny anonimizator danych osobowych w PDF. Zaznacz, co ukryć, albo pozwól programowi wykryć dane, a potem zapisz dokument, z którego nie da się ich odzyskać.</p>
@@ -55,12 +55,23 @@
 <div class="rounded-2xl border border-[#30363d] bg-[#0d1117] p-5 shadow-2xl shadow-black/20">
 <div data-lang="pl" class="text-xs uppercase tracking-[0.2em] text-gray-400 mb-4">Informacje o wydaniu</div><div data-lang="en" class="text-xs uppercase tracking-[0.2em] text-gray-400 mb-4">Release info</div>
 <dl class="space-y-3 text-sm">
-<div class="flex justify-between gap-4"><dt class="text-gray-400"><span data-lang="pl">Wersja</span><span data-lang="en">Version</span></dt><dd class="text-white">v0.1.1</dd></div>
+<div class="flex justify-between gap-4"><dt class="text-gray-400"><span data-lang="pl">Wersja</span><span data-lang="en">Version</span></dt><dd class="text-white">v0.1.5</dd></div>
 <div class="flex justify-between gap-4"><dt class="text-gray-400"><span data-lang="pl">Platforma</span><span data-lang="en">Platform</span></dt><dd class="text-white">Windows x64</dd></div>
 <div class="flex justify-between gap-4"><dt class="text-gray-400"><span data-lang="pl">Format</span><span data-lang="en">Format</span></dt><dd class="text-white">PDF</dd></div>
 <div class="flex justify-between gap-4"><dt class="text-gray-400"><span data-lang="pl">Przetwarzanie</span><span data-lang="en">Processing</span></dt><dd class="text-white"><span data-lang="pl">lokalnie, offline</span><span data-lang="en">local, offline</span></dd></div>
 <div class="flex justify-between gap-4"><dt class="text-gray-400"><span data-lang="pl">Status</span><span data-lang="en">Status</span></dt><dd class="text-emerald-300"><a href="https://apps.microsoft.com/detail/9PL22RNLQZ9W" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-emerald-200">Microsoft Store ↗</a></dd></div>
 </dl></div>
+</section>
+
+<section class="grid md:grid-cols-2 gap-5">
+<figure>
+<a href="/assets/bloker-danych/1-wykryte-dane-ciemny.png"><img src="/assets/bloker-danych/1-wykryte-dane-ciemny.png" width="1920" height="1080" loading="lazy" alt="Okno BlokerDanych z wykrytymi danymi na zmyślonej fakturze" class="w-full h-auto rounded-xl border border-[#30363d]"></a>
+<figcaption class="mt-2 text-xs text-gray-400"><span data-lang="pl">Dane wykryte na przykładowym, zmyślonym dokumencie.</span><span data-lang="en">Data detected in a made-up sample document.</span></figcaption>
+</figure>
+<figure>
+<a href="/assets/bloker-danych/3-wynik-bez-danych.png"><img src="/assets/bloker-danych/3-wynik-bez-danych.png" width="1920" height="1080" loading="lazy" alt="Zapisana kopia faktury z zaczernionymi danymi" class="w-full h-auto rounded-xl border border-[#30363d]"></a>
+<figcaption class="mt-2 text-xs text-gray-400"><span data-lang="pl">Zapisana kopia: dane zaczernione na stałe.</span><span data-lang="en">The saved copy: data permanently blacked out.</span></figcaption>
+</figure>
 </section>
 
 <section class="grid md:grid-cols-3 gap-5">
@@ -97,6 +108,65 @@
 <div class="mt-6 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
 <p data-lang="pl" class="text-xs text-gray-400 leading-relaxed"><span class="text-amber-200 font-semibold">Ważne:</span> automatyczne wykrywanie jest pomocą, nie gwarancją. Przed udostępnieniem dokumentu przejrzyj wynik i w razie potrzeby zakryj brakujące fragmenty ręcznie.</p>
 <p data-lang="en" class="text-xs text-gray-400 leading-relaxed"><span class="text-amber-200 font-semibold">Important:</span> automatic detection is an aid, not a guarantee. Review the result before sharing a document and cover anything missed by hand.</p>
+</div>
+</section>
+
+<section class="grid md:grid-cols-3 gap-5">
+<article class="rounded-2xl border border-[#30363d] bg-[#0d1117] p-5">
+<h2 data-lang="pl" class="text-white font-bold">Nowe w 0.1.5</h2>
+<h2 data-lang="en" class="text-white font-bold">New in 0.1.5</h2>
+<ul class="mt-3 space-y-2 text-sm text-gray-400 list-disc pl-5">
+<li><span data-lang="pl">Lepiej wykrywa imiona i nazwiska, numery złamane na dwie linie i adresy. Nowa kategoria: data urodzenia.</span><span data-lang="en">Better detection of names, numbers split across two lines and addresses. New category: date of birth.</span></li>
+<li><span data-lang="pl">Przed zapisem pokazuje podsumowanie i ostrzega o stronach będących obrazem.</span><span data-lang="en">Shows a summary before saving and warns about image-only pages.</span></li>
+<li><span data-lang="pl">Mniej pewne pozycje oznacza znakiem „?”, a podgląd (F4) pokazuje stronę tak jak w zapisanym pliku.</span><span data-lang="en">Less certain items are marked “?”, and a preview (F4) shows the page as it will be saved.</span></li>
+<li><span data-lang="pl">Po zapisie sprawdza wynik: brak warstwy tekstowej i metadanych autora.</span><span data-lang="en">Verifies the output after saving: no text layer and no author metadata.</span></li>
+</ul>
+</article>
+<article class="rounded-2xl border border-[#30363d] bg-[#0d1117] p-5">
+<h2 data-lang="pl" class="text-white font-bold">Za darmo</h2>
+<h2 data-lang="en" class="text-white font-bold">Free</h2>
+<ul class="mt-3 space-y-2 text-sm text-gray-400 list-disc pl-5">
+<li><span data-lang="pl">wykrywanie danych w tekście PDF</span><span data-lang="en">data detection in PDF text</span></li>
+<li><span data-lang="pl">ręczne zasłanianie obszarów</span><span data-lang="en">covering areas by hand</span></li>
+<li><span data-lang="pl">własne frazy, także wczytywane z pliku</span><span data-lang="en">custom phrases, also loaded from a file</span></li>
+<li><span data-lang="pl">zapis bezpiecznej kopii</span><span data-lang="en">saving a safe copy</span></li>
+</ul>
+</article>
+<article class="rounded-2xl border border-[#30363d] bg-[#0d1117] p-5">
+<h2 data-lang="pl" class="text-white font-bold">Pro – zakup jednorazowy</h2>
+<h2 data-lang="en" class="text-white font-bold">Pro – one-time purchase</h2>
+<ul class="mt-3 space-y-2 text-sm text-gray-400 list-disc pl-5">
+<li><span data-lang="pl">OCR skanów i zdjęć dokumentów</span><span data-lang="en">OCR for scans and photographed documents</span></li>
+<li><span data-lang="pl">wiele plików naraz z szablonem</span><span data-lang="en">many files at once with a template</span></li>
+<li><span data-lang="pl">historia działań (bez samych danych)</span><span data-lang="en">activity history (without the data itself)</span></li>
+</ul>
+<p data-lang="pl" class="mt-3 text-xs text-gray-400">Aktualną cenę pokazuje Microsoft Store.</p>
+<p data-lang="en" class="mt-3 text-xs text-gray-400">The current price is shown in the Microsoft Store.</p>
+</article>
+</section>
+
+<section>
+<h2 data-lang="pl" class="text-2xl font-bold text-white">Pytania</h2>
+<h2 data-lang="en" class="text-2xl font-bold text-white">Questions</h2>
+<div class="mt-4 grid md:grid-cols-3 gap-5">
+<article class="rounded-2xl border border-[#30363d] bg-[#0d1117] p-5">
+<h3 data-lang="pl" class="text-white font-bold text-sm">Czy moje dokumenty są gdzieś wysyłane?</h3>
+<h3 data-lang="en" class="text-white font-bold text-sm">Are my documents sent anywhere?</h3>
+<p data-lang="pl" class="mt-2 text-sm text-gray-400 leading-relaxed">Nie. Wykrywanie i OCR działają na Twoim komputerze.</p>
+<p data-lang="en" class="mt-2 text-sm text-gray-400 leading-relaxed">No. Detection and OCR run on your computer.</p>
+</article>
+<article class="rounded-2xl border border-[#30363d] bg-[#0d1117] p-5">
+<h3 data-lang="pl" class="text-white font-bold text-sm">Czy program znajdzie wszystko?</h3>
+<h3 data-lang="en" class="text-white font-bold text-sm">Will the program find everything?</h3>
+<p data-lang="pl" class="mt-2 text-sm text-gray-400 leading-relaxed">Nie ma takiej gwarancji. Przed udostępnieniem dokumentu przejrzyj wynik.</p>
+<p data-lang="en" class="mt-2 text-sm text-gray-400 leading-relaxed">There is no such guarantee. Review the result before sharing a document.</p>
+</article>
+<article class="rounded-2xl border border-[#30363d] bg-[#0d1117] p-5">
+<h3 data-lang="pl" class="text-white font-bold text-sm">Czy to wystarczy do zgodności z RODO?</h3>
+<h3 data-lang="en" class="text-white font-bold text-sm">Is this enough for GDPR compliance?</h3>
+<p data-lang="pl" class="mt-2 text-sm text-gray-400 leading-relaxed">Program pomaga zasłaniać dane. O tym, co trzeba zasłonić i czy wynik jest anonimowy, decyduje administrator danych.</p>
+<p data-lang="en" class="mt-2 text-sm text-gray-400 leading-relaxed">The program helps you cover data. The data controller decides what must be covered and whether the result is anonymous.</p>
+</article>
 </div>
 </section>
 </main>
