@@ -17,9 +17,10 @@
     "body_en": "In the Microsoft Store: Phishing Inspector, BlokerDanych, sysMonBy3en4all. Most active in the last 14 days: 3en4all.github.io (19 commits)."
   },
   "next": {
-    "title": "sysMonBy3en4all w Microsoft Store",
-    "title_en": "sysMonBy3en4all in the Microsoft Store",
-    "body": "Zgłoszenie do certyfikacji i publiczna beta. Dziennik projektu na tej stronie buduje się już automatycznie z commitów na GitHubie.",
-    "body_en": "Certification submission and a public beta. The project log on this page is now built automatically from GitHub commits."
+    "title": "Konfigurowalny pulpit w sysMonBy3en4all",
+    "title_en": "A configurable dashboard in sysMonBy3en4all",
+    "body": "Następny planowany krok. Wersja 0.8 i dodatek Pro są już w Microsoft Store.",
+    "body_en": "The next planned step. Version 0.8 and the Pro add-on are already in the Microsoft Store.",
+    "published_at": "2026-12-25T21:00:00Z"
   }
 }

@@ -1,0 +1,133 @@
+/* Skracanie strony i czytelność na telefonie. Bez przebudowy Tailwinda. */
+
+/* ---------- wszędzie: oferta, „3 najnowsze”, przyciski „pokaż więcej” ---------- */
+.hero-offer { margin-top: 1rem; max-width: 42rem; color: #fff; font-size: 1rem; line-height: 1.5; font-weight: 700; }
+
+#articles-grid:not(.is-open) > :nth-child(n+4),
+#research-grid:not(.is-open) > :nth-child(n+4),
+#projects-grid:not(.is-open) > :nth-child(n+4) { display: none; }
+@media (min-width: 768px) {
+    #research-grid:not(.is-open) > :nth-child(4) { display: block; }
+}
+
+.more-btn {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 40px; margin: 1rem auto 0; padding: 0 1rem;
+    border: 1px solid #27303c; border-radius: 2px; background: transparent;
+    color: #6ee7b7; font: 12px 'JetBrains Mono', monospace;
+}
+.more-btn:hover { border-color: #34d399; }
+.more-btn[hidden], .more-btn.phone-only { display: none; }
+
+/* bez bloku AI Pulse dziennik zajmuje całą szerokość */
+#project-log-card:has(+ #ai-pulse-card[hidden]) { grid-column: 1 / -1; }
+
+/* ---------- telefon ---------- */
+@media (max-width: 767px) {
+    .dup-phone { display: none !important; }
+    .clamp-phone:not(.is-open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+    .more-btn.phone-only { display: flex; margin: .25rem 0 0; }
+
+    /* treść hero od góry: przycisk dodany przez js/collapse.js nie przesuwa nagłówka */
+    body.tech #hero3d { align-items: flex-start; min-height: 0; }
+
+    /* przyciski przed długim opisem, żeby były na pierwszym ekranie */
+    .hero-body { display: flex; flex-direction: column; }
+    .hero-body > * { flex: none; }
+    .hero-body .hero-cta { margin-top: 1.25rem; }
+    .hero-body .hero-lead { order: 1; font-size: .875rem; line-height: 1.5rem; -webkit-line-clamp: 2; line-clamp: 2; }
+    .hero-body .hero-lead.is-open { -webkit-line-clamp: unset; line-clamp: unset; }
+    .hero-body .hero-lead + .more-btn { order: 1; }
+    /* miejsce na przycisk, zanim doda go skrypt (40 px + 4 px), bez skoku układu */
+    .hero-body .hero-lead:not(:has(+ .more-btn)) { margin-bottom: 44px; }
+    body.tech .hero-body h1 { font-size: 2rem; line-height: 1.05; }
+
+    /* mniejsze odstępy między sekcjami */
+    body.tech main > * + * { margin-top: 1.5rem !important; }
+    body.tech main { padding-top: 1rem; padding-bottom: 1rem; }
+    body.tech #live > section { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    body.tech #research, body.tech #youtube-api, body.tech #tiktok-api { padding-top: 1.5rem; }
+    .fold-phone:not(.is-open) { display: none; }
+    .about-grid { grid-template-columns: 1fr 1fr; }
+    .contact-links { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .5rem; }
+    body.tech .contact-links a { text-align: center; padding: .25rem; line-height: 1.3; }
+
+    /* gęstsze karty i listy */
+    body.tech { padding-bottom: 5rem; }
+    body.tech main > * + * { margin-top: 1rem !important; }
+    body.tech #projects > div:nth-of-type(n+2):not(#tag-filters):not(#projects-grid) { padding: .75rem; }
+    body.tech #projects .clamp-phone { -webkit-line-clamp: 2; line-clamp: 2; }
+    body.tech #tag-filters { flex-wrap: nowrap; overflow-x: auto; }
+    body.tech #tag-filters .tag-btn { flex: none; }
+    body.tech #projects-grid > *, body.tech #articles-grid > *, body.tech #research-grid > a { padding: .875rem; }
+    body.tech #projects-grid > * > * + *, body.tech #articles-grid > * > * + * { margin-top: .5rem; }
+    body.tech #projects-grid .line-clamp-3 { -webkit-line-clamp: 2; }
+    body.tech #articles-grid .line-clamp-2 { -webkit-line-clamp: 2; line-clamp: 2; }
+    body.tech #insights .clamp-phone { -webkit-line-clamp: 2; line-clamp: 2; }
+    body.tech #projects .flex.gap-3 { gap: .5rem; }
+    body.tech #projects-grid .font-mono { flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
+    body.tech #articles-grid .font-mono > span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0; }
+    body.tech #articles-grid .font-mono > span:last-child { flex: none; margin-left: .5rem; }
+    body.tech #live .tile-hover { padding: .875rem; }
+    body.tech #live-project-log > * + * { margin-top: .75rem; }
+    body.tech #youtube-api .bg-brand-card, body.tech #tiktok-api .bg-brand-card, body.tech #contact { padding: 1rem; }
+    body.tech #youtube-api .flex, body.tech #tiktok-api .flex { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem .75rem; }
+    body.tech #youtube-api a, body.tech #tiktok-api a { justify-content: flex-start; line-height: 1.3; }
+    body.tech #live-techm8 > div { gap: .5rem; }
+    body.tech #live-techm8 > div > * { padding-top: .625rem; padding-bottom: .625rem; }
+    body.tech #live > section > div:first-child { margin-bottom: 1rem; }
+    body.tech #research > div:first-child { margin-bottom: 1rem; gap: .5rem; }
+    body.tech #research .clamp-phone { -webkit-line-clamp: 2; line-clamp: 2; }
+    body.tech #research-grid { gap: .75rem; }
+    body.tech > footer { padding-top: 1rem; padding-bottom: .5rem; }
+
+    /* tekst co najmniej 12 px */
+    body.tech [class*="text-[8px]"],
+    body.tech [class*="text-[9px]"],
+    body.tech [class*="text-[10px]"],
+    body.tech [class*="text-[11px]"] { font-size: 12px !important; line-height: 1.45; letter-spacing: .04em !important; }
+    body.tech #live-techm8 #live-now p,
+    body.tech #live-techm8 #live-next p,
+    body.tech #live-techm8 #live-now .font-mono,
+    body.tech #live-techm8 #live-next .font-mono { font-size: 12px; line-height: 1.45; }
+    body.tech .t-titlebar,
+    body.tech main h2::before,
+    body.tech main h2 > .t-sec,
+    body.tech #tag-filters .tag-btn,
+    body.tech a.bg-emerald-500,
+    body.tech a.bg-emerald-600,
+    body.tech button.bg-emerald-500 { font-size: 12px; }
+
+    /* przyciski i dolny pasek co najmniej 40 px */
+    body.tech main button:not(.hidden):not([hidden]):not(.more-btn),
+    body.tech main a[class*="px-"],
+    body.tech #live-project-log a,
+    body.tech #live-ai-pulse a,
+    body.tech #youtube-api a,
+    body.tech #tiktok-api a,
+    body.tech > header a,
+    body.tech > header button,
+    body.tech .techm8-dock a,
+    body.tech .techm8-dock button,
+    body.tech [id$="-modal"] button {
+        display: inline-flex; align-items: center; justify-content: center; min-height: 40px;
+    }
+    body.tech main input { min-height: 40px; }
+    body.tech .techm8-dock .h-11 { height: 48px; }
+    body.tech .techm8-dock a { padding-left: .6rem; padding-right: .6rem; }
+    body.tech .techm8-dock #back-to-top { width: 40px; height: 40px; }
+    body.tech > header a, body.tech > header button { white-space: nowrap; }
+    body.tech [id$="-modal"] button { min-width: 40px; }
+}
+
+/* wąski telefon: nagłówek musi się zmieścić w jednym wierszu */
+@media (max-width: 420px) {
+    body.tech > header > div:first-child { padding-left: .5rem; padding-right: .5rem; }
+    body.tech > header [data-optional] { display: none; }
+}
+
+@media (max-width: 359px) {
+    body.tech > header > div:first-child > div:first-child a { font-size: 1rem; }
+    body.tech > header > div:first-child > div:last-child > * + * { margin-left: .25rem; }
+    body.tech > header a[href*="portfolio"], body.tech > header button { padding-left: .3rem; padding-right: .3rem; letter-spacing: 0; }
+}

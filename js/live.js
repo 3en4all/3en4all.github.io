@@ -1,6 +1,7 @@
 (() => {
     const LIVE_REFRESH_MS = 5 * 60 * 1000;
-    const PROJECT_LOG_PREVIEW = 5;
+    const PROJECT_LOG_PREVIEW = 3;
+    const AI_PULSE_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
     const AI_PULSE_PREVIEW = 3;
     let showProjectArchive = false;
     let showAiArchive = false;
@@ -229,6 +230,27 @@
         updateArchiveButton(pulseButton, showAiArchive, cachedAiPulse.length > AI_PULSE_PREVIEW, 'Starsze aktualności ↓', 'Older updates ↓');
     }
 
+    // Bez wpisu z ostatnich 30 dni blok AI Pulse znika razem ze wzmianką w nagłówku sekcji.
+    function showPulseBlock(fresh) {
+        const card = document.getElementById('ai-pulse-card');
+        if (card) card.hidden = !fresh;
+        const copy = (id, pl, en) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.dataset.pl = pl;
+            el.dataset.en = en;
+            el.textContent = ui(pl, en);
+        };
+        copy('live-heading',
+            fresh ? 'Dziennik i AI Pulse' : 'Dziennik projektów',
+            fresh ? 'Project log and AI Pulse' : 'Project log');
+        copy('live-intro',
+            fresh ? 'Bieżący stan ekosystemu 3EN, ostatnie zmiany projektowe i świeże sygnały z obszaru AI oraz technologii.'
+                : 'Bieżący stan ekosystemu 3EN i ostatnie zmiany projektowe.',
+            fresh ? 'Current state of the 3EN ecosystem, the latest project changes and fresh AI and technology signals.'
+                : 'Current state of the 3EN ecosystem and the latest project changes.');
+    }
+
     async function loadLiveFeed() {
         const root = document.getElementById('live-techm8');
         if (!root) return false;
@@ -257,9 +279,10 @@
             cachedNow = now;
             cachedNext = next;
             const projectLog = [...commits, ...items.filter(x => x.kind === 'PROJECT_LOG')].sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
-            const aiPulse = items.filter(x => x.kind === 'AI_PULSE').sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
+            const aiPulse = items.filter(x => x.kind === 'AI_PULSE' && Date.now() - new Date(x.published_at) <= AI_PULSE_MAX_AGE_MS).sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
             cachedProjectLog = projectLog;
             cachedAiPulse = aiPulse;
+            showPulseBlock(aiPulse.length > 0);
 
             const nowEl = document.getElementById('live-now');
             const nextEl = document.getElementById('live-next');

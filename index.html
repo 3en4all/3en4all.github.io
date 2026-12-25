@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="css/tailwind.min.css?v=20261215-1">
     <link rel="stylesheet" href="css/style.css?v=20261116-1">
     <link rel="stylesheet" href="css/tech.css?v=20261215-1">
+    <link rel="stylesheet" href="css/compact.css?v=20261225-1">
     <style>
         .bg-brand-card { background-color: #0d1117 !important; }
         .border-brand-border { border-color: #30363d !important; }
@@ -59,7 +60,7 @@
                     <span class="text-gray-700">/</span>
                     <button type="button" data-lang-btn="en" onclick="setLanguage('en')" aria-pressed="false" class="px-1.5 sm:px-2 py-1 rounded-md text-gray-400 hover:text-cyan-300 transition-colors">EN</button>
                 </div>
-                <button id="health-check-btn" type="button" onclick="runHealthCheck()" class="flex items-center space-x-2 text-xs px-2 sm:px-3 py-1.5 rounded-lg border border-brand-border hover:border-emerald-500/50 bg-brand-card transition-all duration-300">
+                <button id="health-check-btn" data-optional type="button" onclick="runHealthCheck()" class="flex items-center space-x-2 text-xs px-2 sm:px-3 py-1.5 rounded-lg border border-brand-border hover:border-emerald-500/50 bg-brand-card transition-all duration-300">
                     <span id="health-indicator" class="w-2 h-2 rounded-full bg-gray-400"></span>
                     <span id="health-text" class="sr-only sm:not-sr-only text-gray-300">Node Status</span>
                 </button>
@@ -97,7 +98,7 @@
     <div class="h3d-canvas" id="hero3d-canvas" aria-hidden="true"></div>
     <div class="h3d-shade"></div>
 
-    <div class="relative z-10 w-full p-6 sm:p-10 lg:p-14 lg:pb-[7.5rem]">
+    <div class="hero-body relative z-10 w-full p-6 sm:p-10 lg:p-14 lg:pb-[7.5rem]">
         <div class="t-titlebar font-mono max-w-4xl"><span><b>sys://techm8</b> / profile</span><span class="hidden sm:inline">pid 3en · rev 2026.11</span></div>
         <div class="flex flex-wrap items-center gap-2 text-[10px] font-mono uppercase tracking-[0.14em]">
             <span class="inline-flex items-center gap-2 text-cyan-300 bg-cyan-950/40 border border-cyan-500/30 px-3 py-1 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>System Architecture & Development</span>
@@ -109,19 +110,20 @@
                 <span class="h3d-src"><span data-pl="Systemy, software" data-en="Systems, software">Systemy, software</span><br><span data-pl="i " data-en="and ">i </span><span class="bg-gradient-to-r from-emerald-300 via-cyan-300 to-violet-300 bg-clip-text text-transparent" data-pl="praktyczne AI." data-en="practical AI.">praktyczne AI.</span></span><span class="k3-layer" aria-hidden="true"></span><span class="t-cursor" aria-hidden="true"></span>
             </h1>
         </a>
-        <p class="text-gray-300 text-base sm:text-lg leading-7 max-w-2xl mt-6" data-pl="Łączę blisko 20 lat praktyki w IT z Pythonem, lokalnymi modelami AI, security i automatyzacją. Buduję własne narzędzia oraz pipeline'y — od infrastruktury i diagnostyki po deep research i publiczny software." data-en="I combine nearly 20 years of hands-on IT experience with Python, local AI models, security and automation. I build custom tools and pipelines — from infrastructure and diagnostics to deep research and public software.">Łączę blisko 20 lat praktyki w IT z Pythonem, lokalnymi modelami AI, security i automatyzacją. Buduję własne narzędzia oraz pipeline'y — od infrastruktury i diagnostyki po deep research i publiczny software.</p>
+        <p class="hero-offer" data-pl="Aplikacje Windows w Microsoft Store i pomoc z KSeF dla małej firmy." data-en="Windows apps in the Microsoft Store and KSeF setup help for small businesses (in Polish).">Aplikacje Windows w Microsoft Store i pomoc z KSeF dla małej firmy.</p>
+        <p class="hero-lead clamp-phone text-gray-300 text-base sm:text-lg leading-7 max-w-2xl mt-6" data-pl="Łączę blisko 20 lat praktyki w IT z Pythonem, lokalnymi modelami AI, security i automatyzacją. Buduję własne narzędzia oraz pipeline'y — od infrastruktury i diagnostyki po deep research i publiczny software." data-en="I combine nearly 20 years of hands-on IT experience with Python, local AI models, security and automation. I build custom tools and pipelines — from infrastructure and diagnostics to deep research and public software.">Łączę blisko 20 lat praktyki w IT z Pythonem, lokalnymi modelami AI, security i automatyzacją. Buduję własne narzędzia oraz pipeline'y — od infrastruktury i diagnostyki po deep research i publiczny software.</p>
 
-        <nav aria-label="Skróty do sekcji" class="mt-6 flex flex-wrap gap-2 text-[10px] font-mono uppercase tracking-[0.12em]">
+        <nav aria-label="Skróty do sekcji" class="hero-tags dup-phone mt-6 flex flex-wrap gap-2 text-[10px] font-mono uppercase tracking-[0.12em]">
             <a href="#projects" class="border border-emerald-500/25 bg-emerald-500/5 text-emerald-300 rounded-full px-3 py-1 hover:border-emerald-400/60 hover:text-emerald-200 transition">Public Software</a>
             <a href="#projects" class="border border-cyan-500/25 bg-cyan-500/5 text-cyan-300 rounded-full px-3 py-1 hover:border-cyan-400/60 hover:text-cyan-200 transition">Local AI</a>
             <a href="#projects" class="border border-emerald-500/25 bg-emerald-500/5 text-emerald-300 rounded-full px-3 py-1 hover:border-emerald-400/60 hover:text-emerald-200 transition">Security</a>
             <a href="#research" class="border border-cyan-500/25 bg-cyan-500/5 text-cyan-300 rounded-full px-3 py-1 hover:border-cyan-400/60 hover:text-cyan-200 transition">Research</a>
         </nav>
 
-        <div class="mt-8 flex flex-wrap gap-3">
+        <div class="hero-cta mt-8 flex flex-wrap gap-3">
             <a href="#projects" class="rounded-xl bg-emerald-500 text-black font-bold text-sm px-5 py-3 hover:bg-emerald-400 transition" data-pl="Zobacz projekty" data-en="See projects">Zobacz projekty</a>
-            <a href="#research" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition" data-pl="Lab & Research" data-en="Lab & Research">Lab & Research</a>
             <a href="/ksef.html" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition" data-pl="KSeF dla małej firmy" data-en="KSeF setup help (in Polish)">KSeF dla małej firmy</a>
+            <a href="#research" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition" data-pl="Lab & Research" data-en="Lab & Research">Lab & Research</a>
         </div>
     </div>
 </section>
@@ -187,13 +189,13 @@
                 </span>
                 <span class="text-xs font-mono uppercase tracking-[0.22em] text-emerald-400">Live TechM8</span>
             </div>
-            <h2 class="text-2xl md:text-3xl font-bold text-white">Dziennik i AI Pulse</h2>
-            <p class="text-sm text-gray-400 mt-2 max-w-3xl">Bieżący stan ekosystemu 3EN, ostatnie zmiany projektowe i świeże sygnały z obszaru AI oraz technologii.</p>
+            <h2 id="live-heading" class="text-2xl md:text-3xl font-bold text-white" data-pl="Dziennik projektów" data-en="Project log">Dziennik projektów</h2>
+            <p id="live-intro" class="text-sm text-gray-400 mt-2 max-w-3xl" data-pl="Bieżący stan ekosystemu 3EN i ostatnie zmiany projektowe." data-en="Current state of the 3EN ecosystem and the latest project changes.">Bieżący stan ekosystemu 3EN i ostatnie zmiany projektowe.</p>
         </div>
     </div>
 
     <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
-        <div class="tile-hover xl:col-span-3 bg-brand-card border border-brand-border rounded-2xl p-5 sm:p-6">
+        <div id="project-log-card" class="tile-hover xl:col-span-3 bg-brand-card border border-brand-border rounded-2xl p-5 sm:p-6">
             <div class="flex items-center justify-between gap-3 mb-4">
                 <div>
                     <div class="text-[11px] font-mono text-emerald-400 uppercase tracking-wider">// PROJECT LOG</div>
@@ -211,7 +213,7 @@
             </div>
         </div>
 
-        <div class="tile-hover tile-hover-cyan xl:col-span-2 bg-brand-card border border-brand-border rounded-2xl p-5 sm:p-6">
+        <div id="ai-pulse-card" hidden class="tile-hover tile-hover-cyan xl:col-span-2 bg-brand-card border border-brand-border rounded-2xl p-5 sm:p-6">
             <div class="flex items-center gap-2 mb-4">
                 <span class="text-cyan-400">◉</span>
                 <div>
@@ -238,7 +240,7 @@
             <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2"><span class="t-sec" aria-hidden="true"></span><span class="t-deco text-emerald-500">//</span> <span data-pl="Architektura TechM8" data-en="TechM8 Architecture">Architektura TechM8</span></h2>
             <p class="text-xs sm:text-sm text-gray-400 mt-1" data-pl="Public software, local AI, deep research, security i infrastruktura — z naciskiem na kontrolę, audyt i praktyczne wdrożenia." data-en="Public software, local AI, deep research, security and infrastructure — with an emphasis on control, auditing and practical implementation.">Public software, local AI, deep research, security i infrastruktura — z naciskiem na kontrolę, audyt i praktyczne wdrożenia.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2 md:justify-end md:max-w-md">
+        <div class="dup-phone flex flex-wrap items-center gap-2 md:justify-end md:max-w-md">
             <a href="https://www.youtube.com/channel/UCcNvOYChIgAp_27uBIA1iDA" target="_blank" rel="noopener noreferrer" title="YouTube Tech PL" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0a0f1d] border border-brand-border text-gray-400 hover:text-emerald-400 hover:border-emerald-500/40 text-xs transition-all duration-200">YouTube Tech PL</a>
             <a href="https://www.youtube.com/channel/UCOTvg7Vh9vxxj1EGTAKXRYw" target="_blank" rel="noopener noreferrer" title="YouTube Tech EN" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0a0f1d] border border-brand-border text-gray-400 hover:text-emerald-400 hover:border-emerald-500/40 text-xs transition-all duration-200">YouTube Tech EN</a>
             <a href="https://www.youtube.com/channel/UCbNZ-qMGIM9j4KXk4W2wyKQ" target="_blank" rel="noopener noreferrer" title="YouTube Science PL" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0a0f1d] border border-brand-border text-gray-400 hover:text-emerald-400 hover:border-emerald-500/40 text-xs transition-all duration-200">YouTube Science PL</a>
@@ -250,14 +252,14 @@
             <a href="https://www.tiktok.com/@3en4all24domen" target="_blank" rel="noopener noreferrer" title="TikTok" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0a0f1d] border border-brand-border text-gray-400 hover:text-emerald-400 hover:border-emerald-500/40 text-xs transition-all duration-200">TikTok</a>
         </div>
     </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+    <div class="about-grid fold-phone grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
         <div class="rounded-xl border border-brand-border bg-[#0a0f1d]/60 p-4"><div class="text-emerald-300 font-semibold">Public Software</div><div class="text-gray-400 mt-1"><a href="https://apps.microsoft.com/detail/9MW1L4JPG8TD" target="_blank" rel="noopener" title="Phishing Inspector — Microsoft Store" class="underline decoration-dotted underline-offset-2 hover:text-emerald-300 transition">Phishing Inspector</a> / <a href="https://apps.microsoft.com/detail/9PL22RNLQZ9W" target="_blank" rel="noopener" title="BlokerDanych — Microsoft Store" class="underline decoration-dotted underline-offset-2 hover:text-emerald-300 transition">BlokerDanych</a></div></div>
         <div class="rounded-xl border border-brand-border bg-[#0a0f1d]/60 p-4"><div class="text-cyan-300 font-semibold">Local AI</div><div class="text-gray-400 mt-1">ContentPipeline / GUIOperator</div></div>
         <div class="rounded-xl border border-brand-border bg-[#0a0f1d]/60 p-4"><div class="text-amber-300 font-semibold">Deep Research</div><div class="text-gray-400 mt-1">AiResearchEngine / Job Scout</div></div>
         <div class="rounded-xl border border-brand-border bg-[#0a0f1d]/60 p-4"><div class="text-emerald-300 font-semibold">Infrastructure</div><div class="text-gray-400 mt-1">OpenWrt / Docker / automation</div></div>
     </div>
-    <p class="text-sm text-gray-400 leading-relaxed" data-pl="Wspólny mianownik tych projektów to lokalność i możliwość sprawdzenia, co system faktycznie zrobił. Model AI ma wspierać proces tam, gdzie wnosi wartość; operacje deterministyczne, walidacja, logowanie, testy i kontrola zmian pozostają osobnymi warstwami. Dzięki temu automatyzacja nie zamienia się w czarną skrzynkę." data-en="The common thread across these projects is locality and the ability to inspect what the system actually did. AI models support the process where they add value, while deterministic operations, validation, logging, testing and change control remain separate layers. This keeps automation from turning into a black box.">Wspólny mianownik tych projektów to lokalność i możliwość sprawdzenia, co system faktycznie zrobił. Model AI ma wspierać proces tam, gdzie wnosi wartość; operacje deterministyczne, walidacja, logowanie, testy i kontrola zmian pozostają osobnymi warstwami. Dzięki temu automatyzacja nie zamienia się w czarną skrzynkę.</p>
-    <div class="flex flex-wrap items-center gap-3 pt-2">
+    <p class="clamp-phone text-sm text-gray-400 leading-relaxed" data-pl="Wspólny mianownik tych projektów to lokalność i możliwość sprawdzenia, co system faktycznie zrobił. Model AI ma wspierać proces tam, gdzie wnosi wartość; operacje deterministyczne, walidacja, logowanie, testy i kontrola zmian pozostają osobnymi warstwami. Dzięki temu automatyzacja nie zamienia się w czarną skrzynkę." data-en="The common thread across these projects is locality and the ability to inspect what the system actually did. AI models support the process where they add value, while deterministic operations, validation, logging, testing and change control remain separate layers. This keeps automation from turning into a black box.">Wspólny mianownik tych projektów to lokalność i możliwość sprawdzenia, co system faktycznie zrobił. Model AI ma wspierać proces tam, gdzie wnosi wartość; operacje deterministyczne, walidacja, logowanie, testy i kontrola zmian pozostają osobnymi warstwami. Dzięki temu automatyzacja nie zamienia się w czarną skrzynkę.</p>
+    <div class="dup-phone flex flex-wrap items-center gap-3 pt-2">
         <a href="#projects" class="px-4 py-2 font-mono text-xs sm:text-sm rounded-lg border border-emerald-500 bg-emerald-600 hover:bg-emerald-500 text-white font-medium transition-all"><span data-pl="[ Projekty ]" data-en="[ Projects ]">[ Projekty ]</span></a>
         <a href="#insights" class="px-4 py-2 font-mono text-xs sm:text-sm rounded-lg border border-slate-600 bg-slate-800/60 hover:bg-slate-700 text-gray-200 transition-all"><span data-pl="[ Baza Wiedzy ]" data-en="[ Knowledge Base ]">[ Baza Wiedzy ]</span></a>
         <a href="#contact" class="px-4 py-2 font-mono text-xs sm:text-sm rounded-lg border border-slate-600 bg-slate-800/60 hover:bg-slate-700 text-gray-200 transition-all"><span data-pl="[ Kontakt ]" data-en="[ Contact ]">[ Kontakt ]</span></a>
@@ -269,7 +271,7 @@
         <div>
             <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-cyan-300/80">Editorial / Knowledge</div>
             <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white" data-pl="Tech Insights & Baza Wiedzy" data-en="Tech Insights & Knowledge Base">Tech Insights & Baza Wiedzy</h2>
-            <p class="text-sm text-gray-400 mt-2 max-w-3xl" data-pl="Artykuły wyrastające z realnych wdrożeń i testów: local AI, deep research, security, infrastruktura i praktyki, które pomagają utrzymać kontrolę nad coraz bardziej złożonymi systemami." data-en="Articles grounded in real builds and testing: local AI, deep research, security, infrastructure and practices that help keep increasingly complex systems under control.">Artykuły wyrastające z realnych wdrożeń i testów: local AI, deep research, security, infrastruktura i praktyki, które pomagają utrzymać kontrolę nad coraz bardziej złożonymi systemami.</p>
+            <p class="clamp-phone text-sm text-gray-400 mt-2 max-w-3xl" data-pl="Artykuły wyrastające z realnych wdrożeń i testów: local AI, deep research, security, infrastruktura i praktyki, które pomagają utrzymać kontrolę nad coraz bardziej złożonymi systemami." data-en="Articles grounded in real builds and testing: local AI, deep research, security, infrastructure and practices that help keep increasingly complex systems under control.">Artykuły wyrastające z realnych wdrożeń i testów: local AI, deep research, security, infrastruktura i praktyki, które pomagają utrzymać kontrolę nad coraz bardziej złożonymi systemami.</p>
         </div>
     </div>
 
@@ -282,7 +284,7 @@
         <div>
             <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-emerald-300/80">Systems / Builds / Local AI</div>
             <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white" data-pl="Rejestr Projektów" data-en="Project Registry">Rejestr Projektów</h2>
-            <p class="text-sm text-gray-400 mt-2 max-w-3xl" data-pl="Działające narzędzia, lokalne systemy AI, automatyzacja, security i infrastruktura — od publicznego software'u po własne pipeline'y researchowe i homelab." data-en="Working tools, local AI systems, automation, security and infrastructure — from public software to custom research pipelines and homelab systems.">Działające narzędzia, lokalne systemy AI, automatyzacja, security i infrastruktura — od publicznego software'u po własne pipeline'y researchowe i homelab.</p>
+            <p class="clamp-phone text-sm text-gray-400 mt-2 max-w-3xl" data-pl="Działające narzędzia, lokalne systemy AI, automatyzacja, security i infrastruktura — od publicznego software'u po własne pipeline'y researchowe i homelab." data-en="Working tools, local AI systems, automation, security and infrastructure — from public software to custom research pipelines and homelab systems.">Działające narzędzia, lokalne systemy AI, automatyzacja, security i infrastruktura — od publicznego software'u po własne pipeline'y researchowe i homelab.</p>
         </div>
 
         <div class="relative w-full md:w-80">
@@ -299,7 +301,7 @@
                     <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-emerald-500/25 bg-emerald-500/5 text-emerald-300">Privacy / PDF</span>
                 </div>
                 <h3 class="text-xl sm:text-2xl font-bold text-white">BlokerDanych</h3>
-                <p class="mt-2 text-sm text-gray-400 max-w-3xl" data-pl="Lokalny anonimizator danych osobowych w PDF. Wykrywa m.in. nazwiska, PESEL, numery dokumentów, NIP, konta, telefony, e-maile i adresy, także w skanach (OCR). Wynik to prawdziwa redakcja: strony składane z obrazów, bez warstwy tekstowej i metadanych. Pliki nie opuszczają komputera." data-en="Local personal-data anonymizer for PDF files. It detects names, national ID numbers, document numbers, tax IDs, bank accounts, phone numbers, e-mails and addresses, including in scans (OCR). The output is true redaction: pages rebuilt from images, with no text layer or metadata. Files never leave your computer.">Lokalny anonimizator danych osobowych w PDF. Wykrywa m.in. nazwiska, PESEL, numery dokumentów, NIP, konta, telefony, e-maile i adresy, także w skanach (OCR). Wynik to prawdziwa redakcja: strony składane z obrazów, bez warstwy tekstowej i metadanych. Pliki nie opuszczają komputera.</p>
+                <p class="clamp-phone mt-2 text-sm text-gray-400 max-w-3xl" data-pl="Lokalny anonimizator danych osobowych w PDF. Wykrywa m.in. nazwiska, PESEL, numery dokumentów, NIP, konta, telefony, e-maile i adresy, także w skanach (OCR). Wynik to prawdziwa redakcja: strony składane z obrazów, bez warstwy tekstowej i metadanych. Pliki nie opuszczają komputera." data-en="Local personal-data anonymizer for PDF files. It detects names, national ID numbers, document numbers, tax IDs, bank accounts, phone numbers, e-mails and addresses, including in scans (OCR). The output is true redaction: pages rebuilt from images, with no text layer or metadata. Files never leave your computer.">Lokalny anonimizator danych osobowych w PDF. Wykrywa m.in. nazwiska, PESEL, numery dokumentów, NIP, konta, telefony, e-maile i adresy, także w skanach (OCR). Wynik to prawdziwa redakcja: strony składane z obrazów, bez warstwy tekstowej i metadanych. Pliki nie opuszczają komputera.</p>
             </div>
             <div class="flex flex-wrap gap-3 shrink-0">
                 <a href="https://apps.microsoft.com/detail/9PL22RNLQZ9W" class="px-4 py-2.5 rounded-xl bg-emerald-500 text-black text-xs font-bold hover:bg-emerald-400 transition" target="_blank" rel="noopener">Microsoft Store</a>
@@ -319,7 +321,7 @@
                     <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-amber-500/25 bg-amber-500/5 text-amber-300">Microsoft Store</span>
                 </div>
                 <h3 class="text-xl sm:text-2xl font-bold text-white">Phishing Inspector</h3>
-                <p class="mt-2 text-sm text-gray-400 max-w-3xl" data-pl="Lokalne narzędzie Windows do analizy podejrzanych wiadomości e-mail, URL-i i załączników. Dostępne w Microsoft Store; wydanie v0.3.1-beta (PL / EN) dostępne także na GitHubie." data-en="Standalone Windows tool for inspecting suspicious emails, URLs and attachments. Available in the Microsoft Store; release v0.3.1-beta (PL / EN) is also downloadable from GitHub.">Lokalne narzędzie Windows do analizy podejrzanych wiadomości e-mail, URL-i i załączników. Dostępne w Microsoft Store; wydanie v0.3.1-beta (PL / EN) dostępne także na GitHubie.</p>
+                <p class="clamp-phone mt-2 text-sm text-gray-400 max-w-3xl" data-pl="Lokalne narzędzie Windows do analizy podejrzanych wiadomości e-mail, URL-i i załączników. Dostępne w Microsoft Store; wydanie v0.3.1-beta (PL / EN) dostępne także na GitHubie." data-en="Standalone Windows tool for inspecting suspicious emails, URLs and attachments. Available in the Microsoft Store; release v0.3.1-beta (PL / EN) is also downloadable from GitHub.">Lokalne narzędzie Windows do analizy podejrzanych wiadomości e-mail, URL-i i załączników. Dostępne w Microsoft Store; wydanie v0.3.1-beta (PL / EN) dostępne także na GitHubie.</p>
             </div>
             <div class="flex flex-wrap gap-3 shrink-0">
                 <a href="https://apps.microsoft.com/detail/9MW1L4JPG8TD" class="px-4 py-2.5 rounded-xl bg-emerald-500 text-black text-xs font-bold hover:bg-emerald-400 transition" target="_blank" rel="noopener">Microsoft Store</a>
@@ -336,13 +338,14 @@
                     <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300" data-pl="Kod na GitHubie" data-en="Source on GitHub">Kod na GitHubie</span>
                     <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300">Windows x64</span>
                     <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-violet-500/25 bg-violet-500/5 text-violet-300">.NET 10 / WPF</span>
-                    <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-amber-500/25 bg-amber-500/5 text-amber-300" data-pl="Microsoft Store — wkrótce" data-en="Microsoft Store — soon">Microsoft Store — wkrótce</span>
+                    <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-amber-500/25 bg-amber-500/5 text-amber-300" data-pl="Microsoft Store" data-en="Microsoft Store">Microsoft Store</span>
                 </div>
                 <h3 class="text-xl sm:text-2xl font-bold text-white">sysMonBy3en4all</h3>
-                <p class="mt-2 text-sm text-gray-400 max-w-3xl" data-pl="Lekki monitor zasobów i lokalnych serwerów dla Windows (ok. 220 MB RAM, ok. 0,3% CPU). CPU na fizyczny rdzeń z tabelą procesów, GPU, RAM, dyski i sieć, panel lokalnych serwerów (np. Ollama), zdarzenia Windows z polskimi opisami oraz alerty progowe: temperatury, pamięć, wolne miejsce i zdrowie SSD/NVMe. Wersja do Microsoft Store jest w przygotowaniu." data-en="A lightweight Windows resource and local-server monitor (about 220 MB RAM, about 0.3% CPU). Per-core CPU with a process table, GPU, RAM, disks and network, a local servers panel (e.g. Ollama), Windows events with plain descriptions, and threshold alerts for temperatures, memory, free disk space and SSD/NVMe health. A Microsoft Store release is in preparation.">Lekki monitor zasobów i lokalnych serwerów dla Windows (ok. 220 MB RAM, ok. 0,3% CPU). CPU na fizyczny rdzeń z tabelą procesów, GPU, RAM, dyski i sieć, panel lokalnych serwerów (np. Ollama), zdarzenia Windows z polskimi opisami oraz alerty progowe: temperatury, pamięć, wolne miejsce i zdrowie SSD/NVMe. Wersja do Microsoft Store jest w przygotowaniu.</p>
+                <p class="clamp-phone mt-2 text-sm text-gray-400 max-w-3xl" data-pl="Lekki monitor zasobów i lokalnych serwerów dla Windows (ok. 220 MB RAM, ok. 0,3% CPU). CPU na fizyczny rdzeń z tabelą procesów, GPU, RAM, dyski i sieć, panel lokalnych serwerów (np. Ollama), zdarzenia Windows z polskimi opisami oraz alerty progowe: temperatury, pamięć, wolne miejsce i zdrowie SSD/NVMe. Dostępny w Microsoft Store, z opcjonalnym dodatkiem Pro." data-en="A lightweight Windows resource and local-server monitor (about 220 MB RAM, about 0.3% CPU). Per-core CPU with a process table, GPU, RAM, disks and network, a local servers panel (e.g. Ollama), Windows events with plain descriptions, and threshold alerts for temperatures, memory, free disk space and SSD/NVMe health. Available in the Microsoft Store, with an optional Pro add-on.">Lekki monitor zasobów i lokalnych serwerów dla Windows (ok. 220 MB RAM, ok. 0,3% CPU). CPU na fizyczny rdzeń z tabelą procesów, GPU, RAM, dyski i sieć, panel lokalnych serwerów (np. Ollama), zdarzenia Windows z polskimi opisami oraz alerty progowe: temperatury, pamięć, wolne miejsce i zdrowie SSD/NVMe. Dostępny w Microsoft Store, z opcjonalnym dodatkiem Pro.</p>
             </div>
             <div class="flex flex-wrap gap-3 shrink-0">
-                <a href="https://github.com/3en4all/sysMonBy3en4all" class="px-4 py-2.5 rounded-xl bg-emerald-500 text-black text-xs font-bold hover:bg-emerald-400 transition" target="_blank" rel="noopener"><span data-pl="Kod na GitHubie →" data-en="Source on GitHub →">Kod na GitHubie →</span></a>
+                <a href="https://apps.microsoft.com/detail/9NB3NNXCVT4W" class="px-4 py-2.5 rounded-xl bg-emerald-500 text-black text-xs font-bold hover:bg-emerald-400 transition" target="_blank" rel="noopener">Microsoft Store</a>
+                <a href="https://github.com/3en4all/sysMonBy3en4all" class="px-4 py-2.5 rounded-xl border border-brand-border text-gray-300 text-xs hover:border-gray-500 transition" target="_blank" rel="noopener"><span data-pl="Kod na GitHubie →" data-en="Source on GitHub →">Kod na GitHubie →</span></a>
             </div>
         </div>
     </div>
@@ -367,7 +370,7 @@
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
                 <div>
                     <h2 class="text-2xl font-bold text-white flex items-center gap-2"><span class="t-sec" aria-hidden="true"></span><span class="t-deco text-emerald-500">&lt;</span>Lab & Research<span class="t-deco text-emerald-500">/&gt;</span></h2>
-                    <p class="text-sm text-gray-400 mt-1" data-pl="Popularnonaukowy tor 3en4all: fizyka, astronomia, kosmologia i pytania o naturę rzeczywistości — oddzielony od technicznej bazy wiedzy TechM8." data-en="The popular-science track of 3en4all: physics, astronomy, cosmology and questions about the nature of reality — kept separate from the technical TechM8 knowledge base.">Popularnonaukowy tor 3en4all: fizyka, astronomia, kosmologia i pytania o naturę rzeczywistości — oddzielony od technicznej bazy wiedzy TechM8.</p>
+                    <p class="clamp-phone text-sm text-gray-400 mt-1" data-pl="Popularnonaukowy tor 3en4all: fizyka, astronomia, kosmologia i pytania o naturę rzeczywistości — oddzielony od technicznej bazy wiedzy TechM8." data-en="The popular-science track of 3en4all: physics, astronomy, cosmology and questions about the nature of reality — kept separate from the technical TechM8 knowledge base.">Popularnonaukowy tor 3en4all: fizyka, astronomia, kosmologia i pytania o naturę rzeczywistości — oddzielony od technicznej bazy wiedzy TechM8.</p>
                 </div>
                 <div class="flex items-center gap-3">
                     <span class="text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full whitespace-nowrap">#Science</span>
@@ -417,7 +420,7 @@
     <p class="text-sm text-gray-300"><span data-pl="Adres e-mail:" data-en="E-mail:">Adres e-mail:</span> <a href="mailto:kontakt@3en4all.com" class="text-[#00f2fe] hover:underline">kontakt@3en4all.com</a></p>
 
     <!-- Social Media Links (TechM8) -->
-    <div class="pt-6 border-t border-brand-border flex flex-wrap items-center justify-center gap-3">
+    <div class="contact-links pt-6 border-t border-brand-border flex flex-wrap items-center justify-center gap-3">
         <a href="https://www.youtube.com/channel/UCcNvOYChIgAp_27uBIA1iDA" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg border border-[#00f2fe] text-[#00f2fe] hover:bg-[#00f2fe]/10 text-xs font-semibold transition duration-200">YouTube Tech PL</a>
         <a href="https://www.youtube.com/channel/UCOTvg7Vh9vxxj1EGTAKXRYw" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg border border-[#00f2fe] text-[#00f2fe] hover:bg-[#00f2fe]/10 text-xs font-semibold transition duration-200">YouTube Tech EN</a>
         <a href="https://www.youtube.com/channel/UCbNZ-qMGIM9j4KXk4W2wyKQ" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg border border-[#00f2fe] text-[#00f2fe] hover:bg-[#00f2fe]/10 text-xs font-semibold transition duration-200">YouTube Science PL</a>
@@ -504,7 +507,8 @@
     <script defer src="js/language.js?v=20261215-1"></script>
     <script defer src="js/app.js?v=20261116-1"></script>
     <script defer src="js/data-language.js?v=20261024-t1"></script>
-    <script defer src="js/live.js?v=20261215-1"></script>
+    <script defer src="js/live.js?v=20261225-1"></script>
+    <script defer src="js/collapse.js?v=20261225-1"></script>
     <script defer src="js/network-pulse.js?v=20261024-t1"></script>
     <script defer src="js/hero-letters.js?v=20261107-1"></script>
     <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","@mkkellogg/gaussian-splats-3d":"https://cdn.jsdelivr.net/npm/@mkkellogg/gaussian-splats-3d@0.4.6/build/gaussian-splats-3d.module.js"}}</script>
