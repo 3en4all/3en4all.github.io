@@ -14,6 +14,8 @@ let allProjects = [];
 let allArticles = [];
 let allResearch = [];
 let currentFilter = 'ALL';
+// Wpis 1 (SSH) powtarza temat wpisu 2; ukryty na stronie, w bazie zostaje.
+const HIDDEN_ARTICLE_IDS = [1];
 
 function currentSiteLang() {
     return typeof getCurrentLanguage === 'function' ? getCurrentLanguage() : 'pl';
@@ -135,7 +137,7 @@ async function fetchArticles() {
             .order('id', { ascending: false });
 
         if (error) throw error;
-        allArticles = data || [];
+        allArticles = (data || []).filter(a => !HIDDEN_ARTICLE_IDS.includes(Number(a.id)));
         renderArticles();
     } catch (err) {
         console.error('Błąd pobierania artykułów:', err);
