@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invoice automation for accounting firms | 3EN4ALL</title>
+  <meta name="description" content="Check duplicate invoices, download an Excel register and explore a pilot that imports invoices from email. Preview a website for your accounting firm.">
+  <link rel="canonical" href="https://3en4all.com/for/accounting-firms/">
+  <link rel="alternate" hreflang="pl" href="https://3en4all.com/dla/biur-rachunkowych/">
+  <link rel="alternate" hreflang="en" href="https://3en4all.com/for/accounting-firms/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="3EN4ALL">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Invoice automation for accounting firms | 3EN4ALL">
+  <meta property="og:description" content="Check duplicate invoices, download an Excel register and explore a pilot that imports invoices from email. Preview a website for your accounting firm.">
+  <meta property="og:url" content="https://3en4all.com/for/accounting-firms/">
+  <meta property="og:image" content="https://portfolio.3en4all.com/services/assets/office.webp">
+  <meta property="og:image:alt" content="Office automation example">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/accounting.css">
+  <script defer src="../../js/accounting.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="../../">TechM8<span>//</span></a>
+      <div class="links">
+        <a href="#pilot">Automation</a>
+        <a href="#website">Firm website</a>
+        <a class="lang" href="../../dla/biur-rachunkowych/" lang="pl" hreflang="pl" aria-label="Polski">PL</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">For accounting firms</p>
+          <h1>From emailed invoices <span>to Excel</span></h1>
+          <p class="lead">Did a client send the same invoice twice? The register checks the supplier and invoice number so only one copy counts towards the total.</p>
+          <div class="actions">
+            <a class="btn" href="https://portfolio.3en4all.com/services/officeSampleEn.html#register">Try the register <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="https://portfolio.3en4all.com/services/invoiceRegisterEn.xlsx">Download Excel template</a>
+          </div>
+          <p class="small">Each file has 100 blank rows and a separate worked example. Use a separate copy for each client.</p>
+        </div>
+        <div class="ledger">
+          <div class="head"><strong>Duplicate check</strong><small>Example · PLN</small></div>
+          <table aria-label="Sample invoices in PLN">
+            <thead><tr><th scope="col">Invoice</th><th scope="col">Gross</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td>A · FV-01</td><td>1,349.00</td><td><span id="first" data-rejected="Rejected">Included</span></td></tr>
+              <tr><td>B · FV-02</td><td>349.00</td><td><span>Included</span></td></tr>
+              <tr><td>A · FV-01</td><td>1,349.00</td><td><span id="copy" class="duplicate">Duplicate</span></td></tr>
+            </tbody>
+          </table>
+          <div class="sum">Pending review <strong>PLN 1,698.00</strong></div>
+          <p id="explanation" role="status" data-after="The second copy of FV-01 now counts. The total is still PLN 1,698.">Only the first copy of FV-01 counts. What happens if you reject it?</p>
+          <button type="button" id="review" hidden data-restore="Restore first entry">Reject first entry</button>
+        </div>
+      </div>
+    </section>
+    <section id="pilot">
+      <div class="wrap split services">
+        <div>
+          <p class="eyebrow">Office automation</p>
+          <h2>Start with one email folder</h2>
+          <p>I’ll set up imports into a single Excel workbook for up to two agreed structured formats. Your team decides which entries to approve.</p>
+          <p class="price">Pilot · PLN 2,400 · 5 business days</p>
+          <p class="small">Indicative price, VAT to be confirmed. Timing starts once materials and access are available. Includes setup and one revision.</p>
+          <div class="actions">
+            <a class="btn" href="https://portfolio.3en4all.com/services/quoteEn.html?service=office">Enquire about a pilot →</a>
+            <a class="text-link" href="https://portfolio.3en4all.com/services/officeEn.html#pricing">Compare packages</a>
+          </div>
+        </div>
+        <div>
+          <div class="detail">
+            <h3>What will we test on 20 samples?</h3>
+            <p>We’ll use anonymised messages to check for duplicates, missing fields and separate currency totals. We’ll run the import again to check that the amounts are counted only once.</p>
+            <a class="text-link" href="https://portfolio.3en4all.com/services/officeSampleEn.html#inbox-title">Try the five-message simulation →</a>
+          </div>
+          <div class="detail">
+            <h3>Connecting other systems</h3>
+            <p>A separate n8n workflow can route exceptions for approval and retry failed tasks. ERP, KSeF and scanned invoice processing require a separate estimate.</p>
+            <a class="text-link" href="https://portfolio.3en4all.com/services/automationEn.html#pricing">Explore n8n automation packages →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="website" class="website">
+      <div class="wrap split">
+        <a class="preview" href="https://portfolio.3en4all.com/?makieta=ksiegowosc#r-strony" hreflang="pl">
+          <img src="https://portfolio.3en4all.com/koncepcje/img/ksiegowosc.png" alt="Polish website concept for the fictional Bilans Plus accounting firm" width="1280" height="800" loading="lazy">
+        </a>
+        <div>
+          <p class="eyebrow">Accounting firm website</p>
+          <h2>How will clients choose a service package?</h2>
+          <p>In the Polish Bilans Plus mockup, a client compares accounting packages, estimates a monthly fee and contacts the firm. This is a fictional example. Use the configurator to estimate the cost of building your own site.</p>
+          <div class="actions">
+            <a class="btn" href="https://portfolio.3en4all.com/services/websitesEn.html?makieta=ksiegowosc#configurator">Estimate website cost →</a>
+            <a class="text-link" href="https://portfolio.3en4all.com/?makieta=ksiegowosc#r-strony" hreflang="pl">Preview in Polish</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bottom">
+      <a class="brand" href="../../">TechM8<span>//</span></a>
+      <div class="links">
+        <a href="https://portfolio.3en4all.com/services/indexEn.html">All services</a>
+        <a href="../../prywatnosc.html" hreflang="pl">Privacy (PL)</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

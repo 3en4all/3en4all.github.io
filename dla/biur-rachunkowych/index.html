@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automatyzacja faktur dla biur rachunkowych | 3EN4ALL</title>
+  <meta name="description" content="Sprawdź duplikaty w rejestrze faktur, pobierz szablon Excel i zobacz, jak przenieść dane z poczty do arkusza. Poznaj też makietę strony biura.">
+  <link rel="canonical" href="https://3en4all.com/dla/biur-rachunkowych/">
+  <link rel="alternate" hreflang="pl" href="https://3en4all.com/dla/biur-rachunkowych/">
+  <link rel="alternate" hreflang="en" href="https://3en4all.com/for/accounting-firms/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="3EN4ALL">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Automatyzacja faktur dla biur rachunkowych | 3EN4ALL">
+  <meta property="og:description" content="Sprawdź duplikaty w rejestrze faktur, pobierz szablon Excel i zobacz, jak przenieść dane z poczty do arkusza. Poznaj też makietę strony biura.">
+  <meta property="og:url" content="https://3en4all.com/dla/biur-rachunkowych/">
+  <meta property="og:image" content="https://portfolio.3en4all.com/services/assets/office.webp">
+  <meta property="og:image:alt" content="Przykład automatyzacji pracy biurowej">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/accounting.css">
+  <script defer src="../../js/accounting.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Przejdź do treści</a>
+  <header>
+    <nav class="wrap" aria-label="Nawigacja główna">
+      <a class="brand" href="../../">TechM8<span>//</span></a>
+      <div class="links">
+        <a href="#pilot">Automatyzacja</a>
+        <a href="#website">Strona biura</a>
+        <a class="lang" href="../../for/accounting-firms/" lang="en" hreflang="en" aria-label="English">EN</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Dla biur rachunkowych</p>
+          <h1>Faktury z poczty <span>do Excela</span></h1>
+          <p class="lead">Klient przesłał tę samą fakturę dwa razy? Rejestr porównuje dostawcę i numer dokumentu. Do sumy trafia tylko jedna kopia.</p>
+          <div class="actions">
+            <a class="btn" href="https://portfolio.3en4all.com/services/officeSample.html#register">Wypróbuj rejestr <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="https://portfolio.3en4all.com/services/invoiceRegisterPl.xlsx">Pobierz szablon XLSX</a>
+          </div>
+          <p class="small">W pliku znajdziesz 100 pustych wierszy i osobny arkusz z przykładem. Dla każdego klienta prowadź osobną kopię.</p>
+        </div>
+        <div class="ledger">
+          <div class="head"><strong>Kontrola duplikatów</strong><small>Przykład · PLN</small></div>
+          <table aria-label="Przykładowe faktury w złotych">
+            <thead><tr><th scope="col">Dokument</th><th scope="col">Brutto</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td>A · FV-01</td><td>1 349,00</td><td><span id="first" data-rejected="Odrzucona">W sumie</span></td></tr>
+              <tr><td>B · FV-02</td><td>349,00</td><td><span>W sumie</span></td></tr>
+              <tr><td>A · FV-01</td><td>1 349,00</td><td><span id="copy" class="duplicate">Duplikat</span></td></tr>
+            </tbody>
+          </table>
+          <div class="sum">Do sprawdzenia <strong>1 698,00 zł</strong></div>
+          <p id="explanation" role="status" data-after="Teraz liczy się druga kopia FV-01. Suma nadal wynosi 1 698 zł.">Pierwszy wpis FV-01 liczy się raz. Co się stanie, gdy go odrzucisz?</p>
+          <button type="button" id="review" hidden data-restore="Przywróć pierwszy wpis">Odrzuć pierwszy wpis</button>
+        </div>
+      </div>
+    </section>
+    <section id="pilot">
+      <div class="wrap split services">
+        <div>
+          <p class="eyebrow">Automatyzacja biura</p>
+          <h2>Zacznij od jednego folderu poczty</h2>
+          <p>Skonfiguruję import do jednego pliku XLSX dla maksymalnie dwóch uzgodnionych formatów danych strukturalnych. Pracownik biura decyduje, które pozycje zatwierdzić.</p>
+          <p class="price">Pilot · 2 400 zł · 5 dni roboczych</p>
+          <p class="small">Cena orientacyjna, VAT do uzgodnienia. Termin od otrzymania materiałów i dostępów. W cenie instalacja i jedna runda korekt.</p>
+          <div class="actions">
+            <a class="btn" href="https://portfolio.3en4all.com/services/quote.html?service=office">Zapytaj o pilota →</a>
+            <a class="text-link" href="https://portfolio.3en4all.com/services/office.html#pricing">Porównaj pakiety</a>
+          </div>
+        </div>
+        <div>
+          <div class="detail">
+            <h3>Co sprawdzimy na 20 próbkach?</h3>
+            <p>Na zanonimizowanych wiadomościach sprawdzimy powtórki, brakujące pola i osobne sumy dla walut. Powtórzymy import, żeby upewnić się, że kwoty się nie podwoją.</p>
+            <a class="text-link" href="https://portfolio.3en4all.com/services/officeSample.html#inbox-title">Zobacz symulację na 5 wiadomościach →</a>
+          </div>
+          <div class="detail">
+            <h3>Gdy potrzebujesz połączenia z innym systemem</h3>
+            <p>W osobnym wdrożeniu n8n można przekazać wyjątek do akceptacji i ponowić zadanie po błędzie. Integracje z ERP, KSeF i odczyt skanów wymagają dodatkowej wyceny.</p>
+            <a class="text-link" href="https://portfolio.3en4all.com/services/automation.html#pricing">Sprawdź ofertę automatyzacji n8n →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="website" class="website">
+      <div class="wrap split">
+        <a class="preview" href="https://portfolio.3en4all.com/?makieta=ksiegowosc#r-strony" hreflang="pl">
+          <img src="https://portfolio.3en4all.com/koncepcje/img/ksiegowosc.png" alt="Makieta strony fikcyjnego biura rachunkowego Bilans Plus" width="1280" height="800" loading="lazy">
+        </a>
+        <div>
+          <p class="eyebrow">Strona biura rachunkowego</p>
+          <h2>Jak klient wybierze pakiet usług?</h2>
+          <p>W makiecie Bilans Plus klient porównuje pakiety księgowe, szacuje koszt obsługi i przechodzi do kontaktu. To fikcyjny przykład. Koszt wykonania własnej strony sprawdzisz w konfiguratorze.</p>
+          <div class="actions">
+            <a class="btn" href="https://portfolio.3en4all.com/services/websites.html?makieta=ksiegowosc#configurator">Oblicz cenę strony →</a>
+            <a class="text-link" href="https://portfolio.3en4all.com/?makieta=ksiegowosc#r-strony" hreflang="pl">Obejrzyj makietę</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bottom">
+      <a class="brand" href="../../">TechM8<span>//</span></a>
+      <div class="links">
+        <a href="https://portfolio.3en4all.com/services/index.html">Wszystkie usługi</a>
+        <a href="../../prywatnosc.html" hreflang="pl">Prywatność</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

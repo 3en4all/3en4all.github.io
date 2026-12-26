@@ -35,6 +35,8 @@
         .bg-brand-card { background-color: #0d1117 !important; }
         .border-brand-border { border-color: #30363d !important; }
         html { scroll-behavior: smooth; }
+        html[lang="pl"] .hero-cta [hreflang="en"],
+        html[lang="en"] .hero-cta [hreflang="pl"] { display: none; }
         .techm8-dock {
             background: rgba(7, 11, 20, .58);
             border: 1px solid rgba(75, 85, 99, .42);
@@ -123,6 +125,8 @@
         <div class="hero-cta mt-8 flex flex-wrap gap-3">
             <a href="#projects" class="rounded-xl bg-emerald-500 text-black font-bold text-sm px-5 py-3 hover:bg-emerald-400 transition" data-pl="Zobacz projekty" data-en="See projects">Zobacz projekty</a>
             <a href="/ksef.html" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition" data-pl="KSeF dla małej firmy" data-en="KSeF setup help (in Polish)">KSeF dla małej firmy</a>
+            <a href="/dla/biur-rachunkowych/" hreflang="pl" lang="pl" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition">Dla biur rachunkowych</a>
+            <a href="/for/accounting-firms/" hreflang="en" lang="en" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition">For accounting firms</a>
             <a href="#research" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition" data-pl="Lab & Research" data-en="Lab & Research">Lab & Research</a>
         </div>
     </div>
