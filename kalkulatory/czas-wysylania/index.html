@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Czas wysyłania – kalkulator | 3EN4ALL</title>
+<meta name="description" content="Zaplanuj wysyłkę paczki plików do chmury. Obliczenia lokalnie w przeglądarce.">
+<link rel="canonical" href="https://3en4all.com/kalkulatory/czas-wysylania/">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/narzedzia/style.css">
+<link rel="stylesheet" href="/kalkulatory/style.css">
+<script defer src="/kalkulatory/app.js"></script>
+</head><body data-calc="czas-wysylania">
+<header><nav class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3EN4ALL</a><a class="active" href="/kalkulatory/">Kalkulatory</a><a href="/narzedzia/">Narzędzia</a><a href="/nauka/">Nauka</a><a class="home" href="/">← Strona główna</a></nav></header>
+<main>
+<section class="wrap detail" data-group="Transfer">
+<a class="back" href="/kalkulatory/">← Wszystkie kalkulatory</a>
+<div class="title"><span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></svg></span><h1>Czas wysyłania</h1></div><p>Zaplanuj wysyłkę paczki plików do chmury.</p>
+<div class="calc">
+<div class="panel"><div class="bar"><h2>Dane wejściowe</h2><button id="reset">Przywróć przykład</button></div>
+<div class="field"><label for="v0">Liczba plików</label><div><input id="v0" type="number" step="1" inputmode="decimal" min="1" max="100000" value="20" required><span>szt.</span></div></div>
+<div class="field"><label for="v1">Średni rozmiar pliku</label><div><input id="v1" type="number" step="any" inputmode="decimal" min="0.001" max="100000" value="250" required><select aria-label="Jednostka dla pola Średni rozmiar pliku"><option>MB</option><option>GB</option><option>MiB</option><option>GiB</option></select></div></div>
+<div class="field"><label for="v2">Prędkość wysyłania</label><div><input id="v2" type="number" step="any" inputmode="decimal" min="0.001" max="100000" value="50" required><select aria-label="Jednostka dla pola Prędkość wysyłania"><option>Mb/s</option><option>MB/s</option><option>Gb/s</option></select></div></div>
+<div class="field"><label for="v3">Wykorzystanie łącza</label><div><input id="v3" type="number" step="any" inputmode="decimal" min="1" max="100" value="80" required><span>%</span></div></div>
+</div>
+<div class="panel results"><small>Wynik na żywo</small><div id="result" aria-live="polite"></div><button id="copy">Kopiuj wynik</button><span id="feedback" role="status"></span></div></div>
+<h2>Jak to liczymy?</h2><p>Sumujemy rozmiary plików i dzielimy przez efektywną prędkość wysyłania. Wynik nie obejmuje dodatkowego czasu inicjowania połączeń ani przetwarzania plików przez usługę. Jednostki MB i GB są dziesiętne, MiB i GiB są binarne.</p>
+<h2>Powiązane kalkulatory</h2><div class="row related"><a href="/kalkulatory/czas-pobierania/">Czas pobierania →</a></div>
+</section></main>
+<footer class="wrap"><a href="/">← Strona główna</a><a href="/prywatnosc.html">Prywatność</a> © 3EN4ALL</footer>
+</body></html>

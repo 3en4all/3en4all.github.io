@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miejsce na nagrania 4K – kalkulator | 3EN4ALL</title>
+<meta name="description" content="Dobierz pojemność nośnika do czasu nagrania i liczby kamer. Obliczenia lokalnie w przeglądarce.">
+<link rel="canonical" href="https://3en4all.com/kalkulatory/miejsce-na-nagrania-4k/">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/narzedzia/style.css">
+<link rel="stylesheet" href="/kalkulatory/style.css">
+<script defer src="/kalkulatory/app.js"></script>
+</head><body data-calc="miejsce-na-nagrania-4k">
+<header><nav class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3EN4ALL</a><a class="active" href="/kalkulatory/">Kalkulatory</a><a href="/narzedzia/">Narzędzia</a><a href="/nauka/">Nauka</a><a class="home" href="/">← Strona główna</a></nav></header>
+<main>
+<section class="wrap detail" data-group="Wideo">
+<a class="back" href="/kalkulatory/">← Wszystkie kalkulatory</a>
+<div class="title"><span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h13v14H3zM16 10l6-4v12l-6-4zM6 8h2"/></svg></span><h1>Miejsce na nagrania 4K</h1></div><p>Dobierz pojemność nośnika do czasu nagrania i liczby kamer.</p>
+<div class="calc">
+<div class="panel"><div class="bar"><h2>Dane wejściowe</h2><button id="reset">Przywróć przykład</button></div>
+<div class="field"><label for="v0">Czas nagrania</label><div><input id="v0" type="number" step="any" inputmode="decimal" min="0.01" max="100000" value="60" required><span>min</span></div></div>
+<div class="field"><label for="v1">Łączny bitrate jednej kamery</label><div><input id="v1" type="number" step="any" inputmode="decimal" min="0.001" max="10000" value="100" required><span>Mb/s</span></div></div>
+<div class="field"><label for="v2">Liczba kamer</label><div><input id="v2" type="number" step="1" inputmode="decimal" min="1" max="100" value="2" required><span>szt.</span></div></div>
+<div class="field"><label for="v3">Zapas miejsca</label><div><input id="v3" type="number" step="any" inputmode="decimal" min="0" max="100" value="20" required><span>%</span></div></div>
+</div>
+<div class="panel results"><small>Wynik na żywo</small><div id="result" aria-live="polite"></div><button id="copy">Kopiuj wynik</button><span id="feedback" role="status"></span></div></div>
+<h2>Jak to liczymy?</h2><p>Rozdzielczość 4K nie określa rozmiaru nagrania. Podaj średni bitrate obrazu i dźwięku łącznie. Dodajemy zapas do przewidywanej objętości plików, zakładając ten sam czas pracy każdej kamery. Jednostki MB i GB są dziesiętne, MiB i GiB są binarne.</p>
+<h2>Powiązane kalkulatory</h2><div class="row related"><a href="/kalkulatory/rozmiar-filmu/">Rozmiar filmu →</a><a href="/kalkulatory/bitrate-wideo/">Bitrate wideo →</a></div>
+</section></main>
+<footer class="wrap"><a href="/">← Strona główna</a><a href="/prywatnosc.html">Prywatność</a> © 3EN4ALL</footer>
+</body></html>

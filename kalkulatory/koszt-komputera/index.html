@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koszt pracy komputera – kalkulator | 3EN4ALL</title>
+<meta name="description" content="Porównaj zużycie prądu podczas pracy i w spoczynku. Obliczenia lokalnie w przeglądarce.">
+<link rel="canonical" href="https://3en4all.com/kalkulatory/koszt-komputera/">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/narzedzia/style.css">
+<link rel="stylesheet" href="/kalkulatory/style.css">
+<script defer src="/kalkulatory/app.js"></script>
+</head><body data-calc="koszt-komputera">
+<header><nav class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3EN4ALL</a><a class="active" href="/kalkulatory/">Kalkulatory</a><a href="/narzedzia/">Narzędzia</a><a href="/nauka/">Nauka</a><a class="home" href="/">← Strona główna</a></nav></header>
+<main>
+<section class="wrap detail" data-group="Energia">
+<a class="back" href="/kalkulatory/">← Wszystkie kalkulatory</a>
+<div class="title"><span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H3zM12 17v4M7 21h10M3 13h18"/></svg></span><h1>Koszt pracy komputera</h1></div><p>Porównaj zużycie prądu podczas pracy i w spoczynku.</p>
+<div class="calc">
+<div class="panel"><div class="bar"><h2>Dane wejściowe</h2><button id="reset">Przywróć przykład</button></div>
+<div class="field"><label for="v0">Moc podczas pracy</label><div><input id="v0" type="number" step="any" inputmode="decimal" min="0" max="5000" value="250" required><span>W</span></div></div>
+<div class="field"><label for="v1">Aktywna praca dziennie</label><div><input id="v1" type="number" step="any" inputmode="decimal" min="0" max="24" value="8" required><span>h</span></div></div>
+<div class="field"><label for="v2">Moc w pozostałym czasie</label><div><input id="v2" type="number" step="any" inputmode="decimal" min="0" max="5000" value="40" required><span>W</span></div></div>
+<div class="field"><label for="v3">Cena energii</label><div><input id="v3" type="number" step="any" inputmode="decimal" min="0" max="50" value="1.1" required><span>zł/kWh</span></div></div>
+</div>
+<div class="panel results"><small>Wynik na żywo</small><div id="result" aria-live="polite"></div><button id="copy">Kopiuj wynik</button><span id="feedback" role="status"></span></div></div>
+<h2>Jak to liczymy?</h2><p>Sumujemy energię z obu części doby. Jeśli wyłączasz komputer po pracy, wpisz 0 W w polu mocy w pozostałym czasie. Użyj średniego poboru z gniazdka, a nie mocy znamionowej zasilacza. Cena za kWh jest przykładowa. Wpisz własną stawkę zmienną. Kwoty nie obejmują opłat stałych.</p>
+<h2>Powiązane kalkulatory</h2><div class="row related"><a href="/kalkulatory/zuzycie-pradu/">Zużycie prądu →</a><a href="/kalkulatory/koszt-serwera/">Domowy serwer 24/7 →</a></div>
+</section></main>
+<footer class="wrap"><a href="/">← Strona główna</a><a href="/prywatnosc.html">Prywatność</a> © 3EN4ALL</footer>
+</body></html>

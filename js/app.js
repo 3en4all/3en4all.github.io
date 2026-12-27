@@ -1,8 +1,6 @@
 ﻿/**
  * Global Configuration & Supabase Initialization
  */
-const SUPABASE_URL = 'https://yxhxrlmydbiblpninatx.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_bp2Xrh7oGCwC55rj2JTGxQ_LmlAiabw';
 
 if (typeof supabase === 'undefined') {
     console.error('KRYTYCZNY BŁĄD: Biblioteka Supabase nie została załadowana!');
@@ -122,7 +120,6 @@ async function loadComponents() {
 
     fetchArticles();
     fetchProjects();
-    fetchResearch();
     runHealthCheck();
 }
 
@@ -180,14 +177,16 @@ async function fetchResearch() {
         const { data, error } = await supabaseClient
             .from('research')
             .select('*')
-            .order('id', { ascending: false });
+            .order('id', { ascending: false })
+            .limit(3);
 
         if (error) throw error;
-        allResearch = data || [];
+        if (!data?.length) return;
+        allResearch = data;
         renderResearch();
     } catch (err) {
         console.error('Błąd pobierania publikacji Lab & Research:', err);
-        grid.innerHTML = `<div class="col-span-full text-center py-8 text-gray-400 text-xs">Baza badań jest obecnie aktualizowana.</div>`;
+        // Keep the three static links available offline.
     }
 }
 

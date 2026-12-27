@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rozmiar filmu – kalkulator | 3EN4ALL</title>
+<meta name="description" content="Sprawdź wielkość filmu po kompresji i możliwą oszczędność. Obliczenia lokalnie w przeglądarce.">
+<link rel="canonical" href="https://3en4all.com/kalkulatory/rozmiar-filmu/">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/narzedzia/style.css">
+<link rel="stylesheet" href="/kalkulatory/style.css">
+<script defer src="/kalkulatory/app.js"></script>
+</head><body data-calc="rozmiar-filmu">
+<header><nav class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3EN4ALL</a><a class="active" href="/kalkulatory/">Kalkulatory</a><a href="/narzedzia/">Narzędzia</a><a href="/nauka/">Nauka</a><a class="home" href="/">← Strona główna</a></nav></header>
+<main>
+<section class="wrap detail" data-group="Wideo">
+<a class="back" href="/kalkulatory/">← Wszystkie kalkulatory</a>
+<div class="title"><span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM7 3v18M17 3v18M3 8h4m10 0h4M3 16h4m10 0h4M7 12h10"/></svg></span><h1>Rozmiar filmu</h1></div><p>Sprawdź wielkość filmu po kompresji i możliwą oszczędność.</p>
+<div class="calc">
+<div class="panel"><div class="bar"><h2>Dane wejściowe</h2><button id="reset">Przywróć przykład</button></div>
+<div class="field"><label for="v0">Długość filmu</label><div><input id="v0" type="number" step="any" inputmode="decimal" min="0.01" max="100000" value="10" required><span>min</span></div></div>
+<div class="field"><label for="v1">Bitrate obrazu</label><div><input id="v1" type="number" step="any" inputmode="decimal" min="0.001" max="10000" value="8" required><span>Mb/s</span></div></div>
+<div class="field"><label for="v2">Bitrate dźwięku</label><div><input id="v2" type="number" step="any" inputmode="decimal" min="0" max="10000" value="192" required><span>kb/s</span></div></div>
+<div class="field"><label for="v3">Rozmiar oryginału</label><div><input id="v3" type="number" step="any" inputmode="decimal" min="0.001" max="100000" value="2" required><select aria-label="Jednostka dla pola Rozmiar oryginału"><option>GB</option><option>MB</option><option>GiB</option><option>MiB</option></select></div></div>
+</div>
+<div class="panel results"><small>Wynik na żywo</small><div id="result" aria-live="polite"></div><button id="copy">Kopiuj wynik</button><span id="feedback" role="status"></span></div></div>
+<h2>Jak to liczymy?</h2><p>Dodajemy średnie przepływności obrazu i dźwięku, mnożymy przez czas i dzielimy przez 8. Pomijamy narzut kontenera. Przy zmiennym bitrate wynik jest orientacyjny. Jednostki MB i GB są dziesiętne, MiB i GiB są binarne.</p>
+<h2>Powiązane kalkulatory</h2><div class="row related"><a href="/kalkulatory/miejsce-na-nagrania-4k/">Miejsce na nagrania 4K →</a><a href="/kalkulatory/bitrate-wideo/">Bitrate wideo →</a></div>
+</section></main>
+<footer class="wrap"><a href="/">← Strona główna</a><a href="/prywatnosc.html">Prywatność</a> © 3EN4ALL</footer>
+</body></html>
