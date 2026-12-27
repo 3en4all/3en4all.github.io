@@ -1,9 +1,8 @@
-<!DOCTYPE html>
-<html lang="pl" class="dark">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechM8 // Public Software, Local AI, Security & Research</title>
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TechM8 // Public Software, Local AI, Security & Research</title>
     <meta name="description" content="TechM8 (3EN4ALL) — publiczne narzędzia Windows (BlokerDanych, Phishing Inspector, sysMon), lokalne AI, Python, security i deep research.">
     <link rel="canonical" href="https://3en4all.com/">
     <link rel="alternate" hreflang="pl" href="https://3en4all.com/">
@@ -24,547 +23,80 @@
 
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://3en4all.com/#website","url":"https://3en4all.com/","name":"TechM8 // 3EN4ALL","inLanguage":["pl","en"]},{"@type":"Organization","@id":"https://3en4all.com/#organization","name":"3EN4ALL","alternateName":"TechM8","url":"https://3en4all.com/","email":"kontakt@3en4all.com","sameAs":["https://github.com/3en4all","https://www.youtube.com/channel/UCcNvOYChIgAp_27uBIA1iDA","https://www.tiktok.com/@3en4all24domen"]}]}</script>
 
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
-    <link rel="preload" as="image" href="assets/hero/plytka.jpg" fetchpriority="high">
-    <link rel="stylesheet" href="css/fonts.css?v=20261215-1">
-    <link rel="stylesheet" href="css/tailwind.min.css?v=20261215-1">
-    <link rel="stylesheet" href="css/style.css?v=20261116-1">
-    <link rel="stylesheet" href="css/tech.css?v=20261215-1">
-    <link rel="stylesheet" href="css/compact.css?v=20261225-1">
-    <style>
-        .bg-brand-card { background-color: #0d1117 !important; }
-        .border-brand-border { border-color: #30363d !important; }
-        html { scroll-behavior: smooth; }
-        html[lang="pl"] .hero-cta [hreflang="en"],
-        html[lang="en"] .hero-cta [hreflang="pl"] { display: none; }
-        @media (max-width: 767px) {
-            .hero-cta {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: .5rem;
-            }
-            .hero-cta a {
-                display: grid;
-                place-items: center;
-                min-height: 44px;
-                padding: .5rem .375rem;
-                text-align: center;
-                text-wrap: balance;
-                overflow-wrap: anywhere;
-            }
-            .hero-cta a[href="/nauka/"] { grid-column: 1 / -1; }
-        }
-        .techm8-dock {
-            background: rgba(7, 11, 20, .58);
-            border: 1px solid rgba(75, 85, 99, .42);
-            box-shadow: 0 10px 40px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.025);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
-        .techm8-dock a, .techm8-dock button { transition: color .2s ease, border-color .2s ease, background-color .2s ease, transform .2s ease; }
-        .techm8-dock a:hover, .techm8-dock button:hover { transform: translateY(-1px); }
-    </style>
-    <script defer src="js/vendor/supabase.min.js?v=2.117.2"></script>
-</head>
-<body class="tech min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-black pb-24">
-    <header class="sticky top-0 z-40 bg-[#0a0f1d]/90 backdrop-blur border-b border-brand-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <a href="/" aria-label="TechM8 — strona główna" class="text-xl font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent hover:opacity-90 transition-opacity">TechM8<span class="text-emerald-500">//</span></a>
-                <span class="hidden sm:inline-block text-xs px-2 py-0.5 rounded border border-emerald-500/30 text-emerald-400 bg-emerald-950/30">3EN // ACTIVE</span>
-            </div>
-            <div class="flex items-center space-x-1.5 sm:space-x-3">
-                <div class="flex items-center rounded-lg border border-brand-border bg-brand-card/80 p-0.5 text-[10px] font-mono tracking-[0.08em] sm:tracking-[0.12em]" aria-label="Language switcher">
-                    <button type="button" data-lang-btn="pl" onclick="setLanguage('pl')" aria-pressed="true" class="px-1.5 sm:px-2 py-1 rounded-md text-emerald-300 bg-emerald-500/10 transition-colors">PL</button>
-                    <span class="text-gray-700">/</span>
-                    <button type="button" data-lang-btn="en" onclick="setLanguage('en')" aria-pressed="false" class="px-1.5 sm:px-2 py-1 rounded-md text-gray-400 hover:text-cyan-300 transition-colors">EN</button>
-                </div>
-                <button id="health-check-btn" data-optional type="button" onclick="runHealthCheck()" class="flex items-center space-x-2 text-xs px-2 sm:px-3 py-1.5 rounded-lg border border-brand-border hover:border-emerald-500/50 bg-brand-card transition-all duration-300">
-                    <span id="health-indicator" class="w-2 h-2 rounded-full bg-gray-400"></span>
-                    <span id="health-text" class="sr-only sm:not-sr-only text-gray-300">Node Status</span>
-                </button>
-                <a href="https://portfolio.3en4all.com/" target="_blank" rel="noopener" class="text-xs px-2 sm:px-3 py-1.5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 hover:border-cyan-400/60 transition" data-pl="Portfolio ↗" data-en="Portfolio ↗">Portfolio ↗</a>
-                <button onclick="openBioModal()" class="text-xs px-2 sm:px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition">O mnie</button>
-            </div>
-        </div>
-        <div class="t-statusbar hidden md:block">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-7 flex items-center justify-between gap-6 font-mono">
-                <div class="flex items-center gap-5 min-w-0"><span>~/3en4all/techm8</span><span>stack: python · local-ai · security · infra</span></div>
-                <div class="flex items-center gap-5 shrink-0"><span><span class="t-ok">●</span> pages: up</span><span id="t-clock">--:--:-- UTC</span></div>
-            </div>
-        </div>
-    </header>
-
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full space-y-12">
-        <section id="hero3d" class="relative rounded-3xl border border-brand-border overflow-hidden min-h-[78vh] lg:min-h-[86vh] flex items-end mb-6 bg-[#05070d]">
-    <style>
-        #hero3d .h3d-poster { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:70% 50%; opacity:.55; transition:opacity 1.2s ease; }
-        #hero3d.is-live .h3d-poster { opacity:0; }
-        #hero3d .h3d-canvas { position:absolute; inset:0; opacity:0; transition:opacity 1.2s ease; }
-        #hero3d.is-live .h3d-canvas { opacity:1; }
-        #hero3d .h3d-shade { position:absolute; inset:0; background:linear-gradient(90deg, rgba(5,7,13,.96) 0%, rgba(5,7,13,.78) 38%, rgba(5,7,13,.15) 72%, rgba(5,7,13,.35) 100%), linear-gradient(0deg, rgba(5,7,13,.9) 0%, transparent 45%); pointer-events:none; }
-        @media (max-width: 767px) { #hero3d .h3d-poster { object-position:62% 30%; opacity:.35; } }
-        @media (prefers-reduced-motion: reduce) { #hero3d .h3d-canvas { display:none; } }
-        /* Litery-klocki: tekst zostaje w .h3d-src dla czytników; warstwa k3 rysuje znaki przez attr(), bez węzłów tekstowych (tłumacz strony ich nie rusza). */
-        #hero3d h1.k3-on .h3d-src { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-        #hero3d .k3w { display:inline-block; white-space:nowrap; }
-        #hero3d .k3 { display:inline-block; }
-        #hero3d .k3 i { display:inline-block; font-style:normal; }
-        #hero3d .k3 i::before { content:attr(data-c); color:var(--c,#fff); text-shadow:1px 1px 0 var(--d,#555), 2px 2px 0 var(--d,#555), 3px 4px 6px rgba(0,0,0,.45); }
-        #hero3d .k3.sp { width:.28em; }
-    </style>
-    <img class="h3d-poster" src="assets/hero/plytka.jpg" alt="" aria-hidden="true" decoding="async" fetchpriority="high">
-    <div class="h3d-canvas" id="hero3d-canvas" aria-hidden="true"></div>
-    <div class="h3d-shade"></div>
-
-    <div class="hero-body relative z-10 w-full p-6 sm:p-10 lg:p-14 lg:pb-[7.5rem]">
-        <div class="t-titlebar font-mono max-w-4xl"><span><b>sys://techm8</b> / profile</span><span class="hidden sm:inline">pid 3en · rev 2026.11</span></div>
-        <div class="flex flex-wrap items-center gap-2 text-[10px] font-mono uppercase tracking-[0.14em]">
-            <span class="inline-flex items-center gap-2 text-cyan-300 bg-cyan-950/40 border border-cyan-500/30 px-3 py-1 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>System Architecture & Development</span>
-            <span class="text-emerald-300 border border-emerald-500/25 bg-emerald-500/5 rounded-full px-3 py-1">System online</span>
-        </div>
-
-        <a href="/" aria-label="TechM8 — strona główna" class="block mt-6 group max-w-4xl">
-            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-[-0.05em] text-white leading-[0.98]">
-                <span class="h3d-src"><span data-pl="Systemy, software" data-en="Systems, software">Systemy, software</span><br><span data-pl="i " data-en="and ">i </span><span class="bg-gradient-to-r from-emerald-300 via-cyan-300 to-violet-300 bg-clip-text text-transparent" data-pl="praktyczne AI." data-en="practical AI.">praktyczne AI.</span></span><span class="k3-layer" aria-hidden="true"></span><span class="t-cursor" aria-hidden="true"></span>
-            </h1>
-        </a>
-        <p class="hero-offer" data-pl="Aplikacje Windows w Microsoft Store i pomoc z KSeF dla małej firmy." data-en="Windows apps in the Microsoft Store and KSeF setup help for small businesses (in Polish).">Aplikacje Windows w Microsoft Store i pomoc z KSeF dla małej firmy.</p>
-        <p class="hero-lead clamp-phone text-gray-300 text-base sm:text-lg leading-7 max-w-2xl mt-6" data-pl="Łączę blisko 20 lat praktyki w IT z Pythonem, lokalnymi modelami AI, security i automatyzacją. Buduję własne narzędzia oraz pipeline'y — od infrastruktury i diagnostyki po deep research i publiczny software." data-en="I combine nearly 20 years of hands-on IT experience with Python, local AI models, security and automation. I build custom tools and pipelines — from infrastructure and diagnostics to deep research and public software.">Łączę blisko 20 lat praktyki w IT z Pythonem, lokalnymi modelami AI, security i automatyzacją. Buduję własne narzędzia oraz pipeline'y — od infrastruktury i diagnostyki po deep research i publiczny software.</p>
-
-        <nav aria-label="Skróty do sekcji" class="hero-tags dup-phone mt-6 flex flex-wrap gap-2 text-[10px] font-mono uppercase tracking-[0.12em]">
-            <a href="#projects" class="border border-emerald-500/25 bg-emerald-500/5 text-emerald-300 rounded-full px-3 py-1 hover:border-emerald-400/60 hover:text-emerald-200 transition">Public Software</a>
-            <a href="#projects" class="border border-cyan-500/25 bg-cyan-500/5 text-cyan-300 rounded-full px-3 py-1 hover:border-cyan-400/60 hover:text-cyan-200 transition">Local AI</a>
-            <a href="#projects" class="border border-emerald-500/25 bg-emerald-500/5 text-emerald-300 rounded-full px-3 py-1 hover:border-emerald-400/60 hover:text-emerald-200 transition">Security</a>
-            <a href="/nauka/" class="border border-cyan-500/25 bg-cyan-500/5 text-cyan-300 rounded-full px-3 py-1 hover:border-cyan-400/60 hover:text-cyan-200 transition" data-pl="Nauka" data-en="Science">Nauka</a>
-        </nav>
-
-        <div class="hero-cta mt-8 flex flex-wrap gap-3">
-            <a href="#projects" class="rounded-xl bg-emerald-500 text-black font-bold text-sm px-5 py-3 hover:bg-emerald-400 transition" data-pl="Zobacz projekty" data-en="See projects">Zobacz projekty</a>
-            <a href="/ksef.html" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition" data-pl="KSeF dla małej firmy" data-en="KSeF setup help (in Polish)">KSeF dla małej firmy</a>
-            <a href="/dla/biur-rachunkowych/" hreflang="pl" lang="pl" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition">Dla biur rachunkowych</a>
-            <a href="/for/accounting-firms/" hreflang="en" lang="en" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition">For accounting firms</a>
-            <a href="/dla/firm-remontowych/" hreflang="pl" lang="pl" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition">Dla firm remontowych</a>
-            <a href="/for/renovation-contractors/" hreflang="en" lang="en" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition">For renovation contractors</a>
-            <a href="/narzedzia/" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition" data-pl="Przydatne narzędzia" data-en="Useful tools">Przydatne narzędzia</a>
-            <a href="/kalkulatory/" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition" data-pl="Kalkulatory" data-en="Calculators">Kalkulatory</a>
-            <a href="/nauka/" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition" data-pl="Nauka i technologia" data-en="Science and technology">Nauka i technologia</a>
-        </div>
-    </div>
+    
+<link rel="stylesheet" href="/experience-35/style.css">
+<link rel="stylesheet" href="/experience-35/hub.css">
+<link rel="stylesheet" href="/experience-35/chapters.css">
+<link rel="stylesheet" href="/experience-35/poll.css">
+<link rel="icon" href="/experience-35/3en4all.svg">
+<body>
+<main>
+<div class="texture" aria-hidden="true"></div>
+<canvas aria-hidden="true"></canvas>
+<header>
+<button data-go="0" aria-label="Początek" class="brand"><svg aria-hidden="true" viewBox="38 121 886 752" width="36" fill="currentColor"><path d="M381 122 453 193 329 632 38 705Z"/><path d="M580 121 924 702 822 727 498 405Z"/><path d="M168 765 614 646 827 858 137 873Z"/></svg>3en4all</button>
+<nav aria-label="Rozdziały"></nav>
+<button id="motion" aria-pressed="true">Ruch <span>Ⅱ</span></button>
+<button id="menu" aria-expanded="false">Menu ☰</button>
+</header>
+<section>
+<div class="copy"><small>TechM8 &nbsp; / &nbsp; projekty autorskie</small>
+<h1>3en4all<i>.</i></h1>
+<p>Buduję aplikacje na Windows, łączę lokalne modele AI i tworzę symulacje kosmosu.</p>
+<button data-go="1" class="cta">Poznaj projekty <b>↓</b></button></div>
 </section>
-
-<section id="live-techm8">
-    <style>
-        #live-now .live-primary-title, #live-next .live-primary-title { font-size: .76rem; line-height: 1.1rem; margin-bottom: .25rem; }
-        #live-now p, #live-next p { font-size: .66rem; line-height: 1rem; }
-        #live-now .font-mono, #live-next .font-mono { font-size: .56rem; }
-        #live-now, #live-next { overflow-wrap: anywhere; }
-    </style>
-
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 min-w-0">
-        <div class="rounded-xl border border-amber-500/20 bg-brand-card/80 p-3.5 min-w-0">
-            <div class="text-[9px] font-mono uppercase tracking-[0.14em] text-gray-400">Mode</div>
-            <div class="mt-1.5 text-sm font-bold text-amber-300">BUILDING</div>
-            <div class="mt-1 text-[9px] text-gray-400">automation + local AI</div>
-        </div>
-
-        <div class="rounded-xl border border-cyan-500/20 bg-brand-card/80 p-3.5 min-w-0">
-            <div class="text-[9px] font-mono uppercase tracking-[0.14em] text-gray-400">Research</div>
-            <div class="mt-1.5 text-sm font-bold text-cyan-300">AUDITABLE</div>
-            <div class="mt-1 text-[9px] text-gray-400">evidence driven</div>
-        </div>
-
-        <a href="/software/phishing-inspector/" class="col-span-2 rounded-xl border border-emerald-500/25 bg-brand-card/80 p-4 group hover:border-emerald-500/45 transition-colors min-w-0">
-            <div class="text-[9px] font-mono uppercase tracking-[0.16em] text-emerald-300" data-pl="Aktualny release" data-en="Current release">Aktualny release</div>
-            <div class="mt-2 text-base sm:text-lg font-bold tracking-[-0.03em] text-white break-words">3EN ecosystem // active builds</div>
-            <div class="mt-3 flex flex-wrap gap-1.5 text-[8px] font-mono">
-                <span class="border border-emerald-500/25 text-emerald-300 rounded-full px-2 py-1">CONTENT + AI</span>
-                <span class="border border-cyan-500/25 text-cyan-300 rounded-full px-2 py-1">LOCAL-FIRST</span>
-                <span class="border border-amber-500/25 text-amber-300 rounded-full px-2 py-1">HUMAN-GATED</span>
-            </div>
-        </a>
-
-        <div class="live-primary-card rounded-xl border border-emerald-500/25 bg-brand-card/80 p-3.5 min-w-0 max-h-36 overflow-hidden cursor-pointer transition-all duration-300 hover:border-emerald-400/60 hover:bg-emerald-500/[0.04] hover:-translate-y-0.5" data-live-card="now">
-            <div class="flex items-center justify-between gap-2 mb-2">
-                <div class="text-[9px] font-mono text-emerald-400 uppercase tracking-[0.14em]">// NOW</div>
-                <span data-live-indicator class="text-[8px] font-mono text-emerald-300/60" data-pl="ROZWIŃ ↓" data-en="EXPAND ↓">ROZWIŃ ↓</span>
-            </div>
-            <div id="live-now" class="text-xs text-gray-400 min-w-0">Ładowanie aktualnego statusu...</div>
-        </div>
-
-        <div class="live-primary-card rounded-xl border border-cyan-500/25 bg-brand-card/80 p-3.5 min-w-0 max-h-36 overflow-hidden cursor-pointer transition-all duration-300 hover:border-cyan-400/60 hover:bg-cyan-500/[0.04] hover:-translate-y-0.5" data-live-card="next">
-            <div class="flex items-center justify-between gap-2 mb-2">
-                <div class="text-[9px] font-mono text-cyan-400 uppercase tracking-[0.14em]">// NEXT</div>
-                <span data-live-indicator class="text-[8px] font-mono text-cyan-300/60" data-pl="ROZWIŃ ↓" data-en="EXPAND ↓">ROZWIŃ ↓</span>
-            </div>
-            <div id="live-next" class="text-xs text-gray-400 min-w-0">Ładowanie kolejnych kroków...</div>
-        </div>
-
-        <div id="live-last-update" class="col-span-2 text-[9px] text-gray-400 font-mono text-right pr-1">Synchronizacja...</div>
-    </div>
+<section>
+<div class="copy"><small>01 &nbsp; / &nbsp; Laboratorium</small><h2>Projekty<i>_</i></h2>
+<div class="rows" id="projects"></div>
+<div class="actions"><a class="cta" href="#mapa">Otwórz Hub <b>↗</b></a><a href="#dziennik">Dziennik ↗</a></div></div>
 </section>
-        <div id="live" class="scroll-mt-24">
-<section class="border-y border-brand-border py-10">
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
-        <div>
-            <div class="flex items-center gap-3 mb-2">
-                <span class="relative flex h-3 w-3">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60"></span>
-                    <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-                </span>
-                <span class="text-xs font-mono uppercase tracking-[0.22em] text-emerald-400">Live TechM8</span>
-            </div>
-            <h2 id="live-heading" class="text-2xl md:text-3xl font-bold text-white" data-pl="Dziennik projektów" data-en="Project log">Dziennik projektów</h2>
-            <p id="live-intro" class="text-sm text-gray-400 mt-2 max-w-3xl" data-pl="Bieżący stan ekosystemu 3EN i ostatnie zmiany projektowe." data-en="Current state of the 3EN ecosystem and the latest project changes.">Bieżący stan ekosystemu 3EN i ostatnie zmiany projektowe.</p>
-        </div>
-    </div>
-
-    <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
-        <div id="project-log-card" class="tile-hover xl:col-span-3 bg-brand-card border border-brand-border rounded-2xl p-5 sm:p-6">
-            <div class="flex items-center justify-between gap-3 mb-4">
-                <div>
-                    <div class="text-[11px] font-mono text-emerald-400 uppercase tracking-wider">// PROJECT LOG</div>
-                    <h3 class="text-lg font-bold text-white mt-1">Activity Feed</h3>
-                </div>
-                <span class="text-[10px] text-gray-400 border border-brand-border rounded-full px-2.5 py-1">latest first</span>
-            </div>
-            <div id="live-project-log" class="space-y-4">
-                <div class="text-sm text-gray-400">Ładowanie dziennika...</div>
-            </div>
-            <div class="mt-5 pt-4 border-t border-brand-border/60 text-center">
-                <button id="project-log-more" type="button" class="hidden px-4 py-2 rounded-lg border border-emerald-500/30 text-emerald-300 text-xs font-mono hover:bg-emerald-500/10 hover:border-emerald-400/60 transition">
-                    <span data-more-label>Starsze wpisy ↓</span>
-                </button>
-            </div>
-        </div>
-
-        <div id="ai-pulse-card" hidden class="tile-hover tile-hover-cyan xl:col-span-2 bg-brand-card border border-brand-border rounded-2xl p-5 sm:p-6">
-            <div class="flex items-center gap-2 mb-4">
-                <span class="text-cyan-400">◉</span>
-                <div>
-                    <div class="text-[11px] font-mono text-cyan-400 uppercase tracking-wider">// AI PULSE</div>
-                    <h3 class="text-lg font-bold text-white mt-1">Ostatnie sygnały warte uwagi</h3>
-                </div>
-            </div>
-            <div id="live-ai-pulse" class="space-y-5">
-                <div class="text-sm text-gray-400">Ładowanie AI Pulse...</div>
-            </div>
-            <div class="mt-5 pt-4 border-t border-brand-border/60 text-center">
-                <button id="ai-pulse-more" type="button" class="hidden px-4 py-2 rounded-lg border border-cyan-500/30 text-cyan-300 text-xs font-mono hover:bg-cyan-500/10 hover:border-cyan-400/60 transition">
-                    <span data-more-label>Starsze aktualności ↓</span>
-                </button>
-            </div>
-        </div>
-    </div>
+<section>
+<div class="copy"><small>02 &nbsp; / &nbsp; Inicjatywa społeczna</small><h2>Sprzeciw<br><i>COVID-19</i></h2>
+<p>Trzy postulaty dotyczące obowiązku szczepień i nacisków. Poznaj inicjatywę i jej źródła.</p>
+<a class="cta" href="#sprzeciw">Postulaty i sondaż <b>↗</b></a></div>
 </section>
+<section>
+<div class="copy"><small>03 &nbsp; / &nbsp; Wybrane realizacje</small><h2>Portfolio</h2></div>
+<div class="gallery">
+<a href="#portfolio" data-gallery="Software"><img decoding="async" src="../assets/bloker-danych/3-wynik-bez-danych.png" alt=""><span>Aplikacje ↗</span></a>
+<a href="#portfolio" data-gallery="Nauka"><img decoding="async" src="../nauka/hole.webp" alt=""><span>Symulacje ↗</span></a>
+<a href="#portfolio" data-gallery="Web"><img decoding="async" src="../assets/renovations/rooms.webp" alt=""><span>Web ↗</span></a></div>
+<a class="cta" href="#portfolio">Całe portfolio <b>↗</b></a>
+</section>
+<section>
+<div class="copy"><small>04 &nbsp; / &nbsp; Usługi</small><h2>Dla firm<i>.</i></h2>
+<p>Od scalania arkuszy po wycenę remontu. Co w Twojej firmie wciąż trzeba robić ręcznie?</p>
+<a class="cta" href="#dla-firm">Dobierz rozwiązanie <b>↗</b></a></div>
+</section>
+<section>
+<div class="copy"><small>05 &nbsp; / &nbsp; O mnie</small><h2>Tu <i>TechM8.</i></h2>
+<p>Od historii Nowej Gadki po symulacje kosmosu. Lubię zamieniać to, co mnie ciekawi, w coś, co można samodzielnie odkrywać.</p>
+<a class="cta" href="#o-mnie">Poznaj moje projekty <b>↗</b></a></div>
+</section>
+<section>
+<div class="copy"><small>06 &nbsp; / &nbsp; Kontakt</small><h2>Porozmawiajmy<i>.</i></h2><p>Masz pomysł na projekt lub pytanie o aplikację? Napisz do mnie.</p>
+<a class="cta" href="#kontakt">Wybierz temat <b>↗</b></a></div>
+</section>
+<div id="hint" aria-hidden="true">Przesuń kursor po znaku</div>
+<footer><button id="prev" aria-label="Poprzednia sekcja">↑</button><button id="next">Przewiń ↓</button><div class="rail"></div><output></output><button class="compare" id="directory">Katalog ↗</button></footer>
+</main>
+<dialog id="viewer" aria-label="Podgląd"></dialog>
+<div id="hub" hidden role="region" aria-label="Hub projektów" tabindex="-1">
+ <div class="hubbar">
+  <a class="wordmark" href="#start" aria-label="3en4all — początek"><img src="/experience-35/3en4all.svg" alt="">3en4all</a>
+  <div class="modes" aria-label="Widok Huba">
+   <a href="#mapa">Konstelacja</a><a href="#karty">Karty</a><a href="#dziennik">Dziennik</a>
+  </div>
+  <a class="return" href="#projekty">← <span>Strona główna</span></a>
+ </div>
+ <div id="hubpage"></div>
 </div>
-        <div id="about" class="scroll-mt-24">
-﻿<section class="tile-hover bg-brand-card border border-brand-border rounded-xl p-6 sm:p-8 space-y-6">
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-brand-border pb-6">
-        <div>
-            <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2"><span class="t-sec" aria-hidden="true"></span><span class="t-deco text-emerald-500">//</span> <span data-pl="Architektura TechM8" data-en="TechM8 Architecture">Architektura TechM8</span></h2>
-            <p class="text-xs sm:text-sm text-gray-400 mt-1" data-pl="Public software, local AI, deep research, security i infrastruktura — z naciskiem na kontrolę, audyt i praktyczne wdrożenia." data-en="Public software, local AI, deep research, security and infrastructure — with an emphasis on control, auditing and practical implementation.">Public software, local AI, deep research, security i infrastruktura — z naciskiem na kontrolę, audyt i praktyczne wdrożenia.</p>
-        </div>
-        <div class="dup-phone flex flex-wrap items-center gap-2 md:justify-end md:max-w-md">
-            <a href="https://www.youtube.com/channel/UCcNvOYChIgAp_27uBIA1iDA" target="_blank" rel="noopener noreferrer" title="YouTube Tech PL" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0a0f1d] border border-brand-border text-gray-400 hover:text-emerald-400 hover:border-emerald-500/40 text-xs transition-all duration-200">YouTube Tech PL</a>
-            <a href="https://www.youtube.com/channel/UCOTvg7Vh9vxxj1EGTAKXRYw" target="_blank" rel="noopener noreferrer" title="YouTube Tech EN" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0a0f1d] border border-brand-border text-gray-400 hover:text-emerald-400 hover:border-emerald-500/40 text-xs transition-all duration-200">YouTube Tech EN</a>
-            <a href="https://www.youtube.com/channel/UCbNZ-qMGIM9j4KXk4W2wyKQ" target="_blank" rel="noopener noreferrer" title="YouTube Science PL" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0a0f1d] border border-brand-border text-gray-400 hover:text-emerald-400 hover:border-emerald-500/40 text-xs transition-all duration-200">YouTube Science PL</a>
-            <a href="https://www.youtube.com/channel/UCaa71X2cEyvyXnZyhE75WvQ" target="_blank" rel="noopener noreferrer" title="YouTube Science EN" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0a0f1d] border border-brand-border text-gray-400 hover:text-emerald-400 hover:border-emerald-500/40 text-xs transition-all duration-200">YouTube Science EN</a>
-            <a href="https://www.instagram.com/nabuchodonozor79pl/" target="_blank" rel="noopener noreferrer" title="Instagram PL" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0a0f1d] border border-brand-border text-gray-400 hover:text-emerald-400 hover:border-emerald-500/40 text-xs transition-all duration-200">Instagram PL</a>
-            <a href="https://www.instagram.com/nabuchodonozor79en/" target="_blank" rel="noopener noreferrer" title="Instagram EN" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0a0f1d] border border-brand-border text-gray-400 hover:text-emerald-400 hover:border-emerald-500/40 text-xs transition-all duration-200">Instagram EN</a>
-            <a href="https://www.threads.com/@nabuchodonozor79pl" target="_blank" rel="noopener noreferrer" title="Threads PL" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0a0f1d] border border-brand-border text-gray-400 hover:text-emerald-400 hover:border-emerald-500/40 text-xs transition-all duration-200">Threads PL</a>
-            <a href="https://www.threads.com/@nabuchodonozor79en" target="_blank" rel="noopener noreferrer" title="Threads EN" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0a0f1d] border border-brand-border text-gray-400 hover:text-emerald-400 hover:border-emerald-500/40 text-xs transition-all duration-200">Threads EN</a>
-            <a href="https://www.tiktok.com/@3en4all24domen" target="_blank" rel="noopener noreferrer" title="TikTok" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0a0f1d] border border-brand-border text-gray-400 hover:text-emerald-400 hover:border-emerald-500/40 text-xs transition-all duration-200">TikTok</a>
-        </div>
-    </div>
-    <div class="about-grid fold-phone grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-        <div class="rounded-xl border border-brand-border bg-[#0a0f1d]/60 p-4"><div class="text-emerald-300 font-semibold">Public Software</div><div class="text-gray-400 mt-1"><a href="https://apps.microsoft.com/detail/9MW1L4JPG8TD" target="_blank" rel="noopener" title="Phishing Inspector — Microsoft Store" class="underline decoration-dotted underline-offset-2 hover:text-emerald-300 transition">Phishing Inspector</a> / <a href="https://apps.microsoft.com/detail/9PL22RNLQZ9W" target="_blank" rel="noopener" title="BlokerDanych — Microsoft Store" class="underline decoration-dotted underline-offset-2 hover:text-emerald-300 transition">BlokerDanych</a></div></div>
-        <div class="rounded-xl border border-brand-border bg-[#0a0f1d]/60 p-4"><div class="text-cyan-300 font-semibold">Local AI</div><div class="text-gray-400 mt-1">ContentPipeline / GUIOperator</div></div>
-        <div class="rounded-xl border border-brand-border bg-[#0a0f1d]/60 p-4"><div class="text-amber-300 font-semibold">Deep Research</div><div class="text-gray-400 mt-1">AiResearchEngine / Job Scout</div></div>
-        <div class="rounded-xl border border-brand-border bg-[#0a0f1d]/60 p-4"><div class="text-emerald-300 font-semibold">Infrastructure</div><div class="text-gray-400 mt-1">OpenWrt / Docker / automation</div></div>
-    </div>
-    <p class="clamp-phone text-sm text-gray-400 leading-relaxed" data-pl="Wspólny mianownik tych projektów to lokalność i możliwość sprawdzenia, co system faktycznie zrobił. Model AI ma wspierać proces tam, gdzie wnosi wartość; operacje deterministyczne, walidacja, logowanie, testy i kontrola zmian pozostają osobnymi warstwami. Dzięki temu automatyzacja nie zamienia się w czarną skrzynkę." data-en="The common thread across these projects is locality and the ability to inspect what the system actually did. AI models support the process where they add value, while deterministic operations, validation, logging, testing and change control remain separate layers. This keeps automation from turning into a black box.">Wspólny mianownik tych projektów to lokalność i możliwość sprawdzenia, co system faktycznie zrobił. Model AI ma wspierać proces tam, gdzie wnosi wartość; operacje deterministyczne, walidacja, logowanie, testy i kontrola zmian pozostają osobnymi warstwami. Dzięki temu automatyzacja nie zamienia się w czarną skrzynkę.</p>
-    <div class="dup-phone flex flex-wrap items-center gap-3 pt-2">
-        <a href="#projects" class="px-4 py-2 font-mono text-xs sm:text-sm rounded-lg border border-emerald-500 bg-emerald-600 hover:bg-emerald-500 text-white font-medium transition-all"><span data-pl="[ Projekty ]" data-en="[ Projects ]">[ Projekty ]</span></a>
-        <a href="#insights" class="px-4 py-2 font-mono text-xs sm:text-sm rounded-lg border border-slate-600 bg-slate-800/60 hover:bg-slate-700 text-gray-200 transition-all"><span data-pl="[ Baza Wiedzy ]" data-en="[ Knowledge Base ]">[ Baza Wiedzy ]</span></a>
-        <a href="#contact" class="px-4 py-2 font-mono text-xs sm:text-sm rounded-lg border border-slate-600 bg-slate-800/60 hover:bg-slate-700 text-gray-200 transition-all"><span data-pl="[ Kontakt ]" data-en="[ Contact ]">[ Kontakt ]</span></a>
-    </div>
-</section>
-</div>
-        ﻿<section id="insights" class="space-y-6 scroll-mt-24">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2">
-        <div>
-            <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-cyan-300/80">Editorial / Knowledge</div>
-            <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white" data-pl="Tech Insights & Baza Wiedzy" data-en="Tech Insights & Knowledge Base">Tech Insights & Baza Wiedzy</h2>
-            <p class="clamp-phone text-sm text-gray-400 mt-2 max-w-3xl" data-pl="Artykuły wyrastające z realnych wdrożeń i testów: local AI, deep research, security, infrastruktura i praktyki, które pomagają utrzymać kontrolę nad coraz bardziej złożonymi systemami." data-en="Articles grounded in real builds and testing: local AI, deep research, security, infrastructure and practices that help keep increasingly complex systems under control.">Artykuły wyrastające z realnych wdrożeń i testów: local AI, deep research, security, infrastruktura i praktyki, które pomagają utrzymać kontrolę nad coraz bardziej złożonymi systemami.</p>
-        </div>
-    </div>
+<canvas id="flight" hidden aria-hidden="true"></canvas>
+<script src="/experience-35/catalog.js"></script>
+<script src="/experience-35/projects.js"></script>
+<script src="/experience-35/scroll.js"></script>
+<script src="/experience-35/material.js"></script>
 
-    <div id="articles-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div class="col-span-full text-center py-8 text-gray-400 text-xs">Ładowanie artykułów z bazy danych...</div>
-    </div>
-</section>
-        ﻿<section id="projects" class="space-y-6 scroll-mt-24">
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
-        <div>
-            <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-emerald-300/80">Systems / Builds / Local AI</div>
-            <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white" data-pl="Rejestr Projektów" data-en="Project Registry">Rejestr Projektów</h2>
-            <p class="clamp-phone text-sm text-gray-400 mt-2 max-w-3xl" data-pl="Działające narzędzia, lokalne systemy AI, automatyzacja, security i infrastruktura — od publicznego software'u po własne pipeline'y researchowe i homelab." data-en="Working tools, local AI systems, automation, security and infrastructure — from public software to custom research pipelines and homelab systems.">Działające narzędzia, lokalne systemy AI, automatyzacja, security i infrastruktura — od publicznego software'u po własne pipeline'y researchowe i homelab.</p>
-        </div>
-
-        <div class="relative w-full md:w-80">
-            <input type="text" id="search-input" oninput="filterProjects()" data-placeholder-pl="Szukaj projektu..." data-placeholder-en="Search projects..." placeholder="Szukaj projektu..." class="w-full bg-brand-card border border-brand-border rounded-xl px-4 py-2.5 text-xs text-gray-200 focus:outline-none focus:border-cyan-500/60 transition">
-        </div>
-    </div>
-
-    <div class="rounded-2xl border border-cyan-500/25 bg-gradient-to-br from-cyan-500/[0.07] via-brand-card to-violet-500/[0.05] p-5 sm:p-6">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-            <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2 mb-3">
-                    <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">Microsoft Store</span>
-                    <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300">Windows x64</span>
-                    <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-emerald-500/25 bg-emerald-500/5 text-emerald-300">Privacy / PDF</span>
-                </div>
-                <h3 class="text-xl sm:text-2xl font-bold text-white">BlokerDanych</h3>
-                <p class="clamp-phone mt-2 text-sm text-gray-400 max-w-3xl" data-pl="Lokalny anonimizator danych osobowych w PDF. Wykrywa m.in. nazwiska, PESEL, numery dokumentów, NIP, konta, telefony, e-maile i adresy, także w skanach (OCR). Wynik to prawdziwa redakcja: strony składane z obrazów, bez warstwy tekstowej i metadanych. Pliki nie opuszczają komputera." data-en="Local personal-data anonymizer for PDF files. It detects names, national ID numbers, document numbers, tax IDs, bank accounts, phone numbers, e-mails and addresses, including in scans (OCR). The output is true redaction: pages rebuilt from images, with no text layer or metadata. Files never leave your computer.">Lokalny anonimizator danych osobowych w PDF. Wykrywa m.in. nazwiska, PESEL, numery dokumentów, NIP, konta, telefony, e-maile i adresy, także w skanach (OCR). Wynik to prawdziwa redakcja: strony składane z obrazów, bez warstwy tekstowej i metadanych. Pliki nie opuszczają komputera.</p>
-            </div>
-            <div class="flex flex-wrap gap-3 shrink-0">
-                <a href="https://apps.microsoft.com/detail/9PL22RNLQZ9W" class="px-4 py-2.5 rounded-xl bg-emerald-500 text-black text-xs font-bold hover:bg-emerald-400 transition" target="_blank" rel="noopener">Microsoft Store</a>
-                <a href="/software/bloker-danych/" class="px-4 py-2.5 rounded-xl border border-brand-border text-cyan-300 text-xs hover:border-cyan-400/60 transition"><span data-pl="Strona projektu →" data-en="Project page →">Strona projektu →</span></a>
-                <a href="https://3en4all.github.io/blokerDanych-strona/prywatnosc/" class="px-4 py-2.5 rounded-xl border border-brand-border text-cyan-300 text-xs hover:border-cyan-400/60 transition" target="_blank" rel="noopener"><span data-pl="Polityka prywatności" data-en="Privacy policy">Polityka prywatności</span></a>
-            </div>
-        </div>
-    </div>
-
-    <div class="rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-emerald-500/[0.08] via-brand-card to-cyan-500/[0.05] p-5 sm:p-6">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-            <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2 mb-3">
-                    <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">Public Software</span>
-                    <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300">Windows x64</span>
-                    <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-violet-500/25 bg-violet-500/5 text-violet-300">PL / EN</span>
-                    <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-amber-500/25 bg-amber-500/5 text-amber-300">Microsoft Store</span>
-                </div>
-                <h3 class="text-xl sm:text-2xl font-bold text-white">Phishing Inspector</h3>
-                <p class="clamp-phone mt-2 text-sm text-gray-400 max-w-3xl" data-pl="Lokalne narzędzie Windows do analizy podejrzanych wiadomości e-mail, URL-i i załączników. Dostępne w Microsoft Store; wydanie v0.3.1-beta (PL / EN) dostępne także na GitHubie." data-en="Standalone Windows tool for inspecting suspicious emails, URLs and attachments. Available in the Microsoft Store; release v0.3.1-beta (PL / EN) is also downloadable from GitHub.">Lokalne narzędzie Windows do analizy podejrzanych wiadomości e-mail, URL-i i załączników. Dostępne w Microsoft Store; wydanie v0.3.1-beta (PL / EN) dostępne także na GitHubie.</p>
-            </div>
-            <div class="flex flex-wrap gap-3 shrink-0">
-                <a href="https://apps.microsoft.com/detail/9MW1L4JPG8TD" class="px-4 py-2.5 rounded-xl bg-emerald-500 text-black text-xs font-bold hover:bg-emerald-400 transition" target="_blank" rel="noopener">Microsoft Store</a>
-                <a href="/software/phishing-inspector/" class="px-4 py-2.5 rounded-xl border border-brand-border text-cyan-300 text-xs hover:border-cyan-400/60 transition"><span data-pl="Strona projektu →" data-en="Project page →">Strona projektu →</span></a>
-                <a href="https://github.com/3en4all/PhishingInspector" class="px-4 py-2.5 rounded-xl border border-brand-border text-gray-300 text-xs hover:border-gray-500 transition" target="_blank" rel="noopener">GitHub</a>
-            </div>
-        </div>
-    </div>
-
-    <div class="rounded-2xl border border-violet-500/25 bg-gradient-to-br from-violet-500/[0.07] via-brand-card to-cyan-500/[0.05] p-5 sm:p-6">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-            <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2 mb-3">
-                    <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300" data-pl="Kod na GitHubie" data-en="Source on GitHub">Kod na GitHubie</span>
-                    <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300">Windows x64</span>
-                    <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-violet-500/25 bg-violet-500/5 text-violet-300">.NET 10 / WPF</span>
-                    <span class="text-[10px] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full border border-amber-500/25 bg-amber-500/5 text-amber-300" data-pl="Microsoft Store" data-en="Microsoft Store">Microsoft Store</span>
-                </div>
-                <h3 class="text-xl sm:text-2xl font-bold text-white">sysMonBy3en4all</h3>
-                <p class="clamp-phone mt-2 text-sm text-gray-400 max-w-3xl" data-pl="Lekki monitor zasobów i lokalnych serwerów dla Windows (ok. 220 MB RAM, ok. 0,3% CPU). CPU na fizyczny rdzeń z tabelą procesów, GPU, RAM, dyski i sieć, panel lokalnych serwerów (np. Ollama), zdarzenia Windows z polskimi opisami oraz alerty progowe: temperatury, pamięć, wolne miejsce i zdrowie SSD/NVMe. Dostępny w Microsoft Store, z opcjonalnym dodatkiem Pro." data-en="A lightweight Windows resource and local-server monitor (about 220 MB RAM, about 0.3% CPU). Per-core CPU with a process table, GPU, RAM, disks and network, a local servers panel (e.g. Ollama), Windows events with plain descriptions, and threshold alerts for temperatures, memory, free disk space and SSD/NVMe health. Available in the Microsoft Store, with an optional Pro add-on.">Lekki monitor zasobów i lokalnych serwerów dla Windows (ok. 220 MB RAM, ok. 0,3% CPU). CPU na fizyczny rdzeń z tabelą procesów, GPU, RAM, dyski i sieć, panel lokalnych serwerów (np. Ollama), zdarzenia Windows z polskimi opisami oraz alerty progowe: temperatury, pamięć, wolne miejsce i zdrowie SSD/NVMe. Dostępny w Microsoft Store, z opcjonalnym dodatkiem Pro.</p>
-            </div>
-            <div class="flex flex-wrap gap-3 shrink-0">
-                <a href="https://apps.microsoft.com/detail/9NB3NNXCVT4W" class="px-4 py-2.5 rounded-xl bg-emerald-500 text-black text-xs font-bold hover:bg-emerald-400 transition" target="_blank" rel="noopener">Microsoft Store</a>
-            </div>
-        </div>
-    </div>
-
-    <div class="flex flex-wrap gap-2 text-xs" id="tag-filters">
-        <button onclick="setFilter('ALL')" class="tag-btn active-tag px-3 py-1.5 rounded-full border border-emerald-500 bg-emerald-500/20 text-emerald-300" data-pl="Wszystkie" data-en="All">Wszystkie</button>
-        <button onclick="setFilter('Local LLM')" class="tag-btn px-3 py-1.5 rounded-full border border-brand-border bg-brand-card text-gray-400 hover:border-gray-500">#Local LLM</button>
-        <button onclick="setFilter('AI Workflows')" class="tag-btn px-3 py-1.5 rounded-full border border-brand-border bg-brand-card text-gray-400 hover:border-gray-500">#AI Workflows</button>
-        <button onclick="setFilter('Python')" class="tag-btn px-3 py-1.5 rounded-full border border-brand-border bg-brand-card text-gray-400 hover:border-gray-500">#Python</button>
-        <button onclick="setFilter('Security')" class="tag-btn px-3 py-1.5 rounded-full border border-brand-border bg-brand-card text-gray-400 hover:border-gray-500">#Security</button>
-        <button onclick="setFilter('Docker')" class="tag-btn px-3 py-1.5 rounded-full border border-brand-border bg-brand-card text-gray-400 hover:border-gray-500">#Docker</button>
-        <button onclick="setFilter('Proxmox')" class="tag-btn px-3 py-1.5 rounded-full border border-brand-border bg-brand-card text-gray-400 hover:border-gray-500">#Proxmox</button>
-        <button onclick="setFilter('Raspberry Pi')" class="tag-btn px-3 py-1.5 rounded-full border border-brand-border bg-brand-card text-gray-400 hover:border-gray-500">#Raspberry Pi</button>
-    </div>
-
-    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div class="col-span-full text-center py-12 text-gray-400 text-xs">Ładowanie projektów z bazy danych...</div>
-    </div>
-</section>
-
-        <section id="automatyzacje" class="border-t border-brand-border pt-12 scroll-mt-24" aria-labelledby="growth-heading">
-            <h2 id="growth-heading" class="text-2xl sm:text-3xl font-bold text-white" data-pl="Automatyzacje w praktyce" data-en="Automation examples in Polish">Automatyzacje w praktyce</h2>
-            <p class="mt-2 text-gray-300" data-pl="Przetestuj przykładowy proces lub policz koszt trasy. Bez podawania danych firmy." data-en="Try a workflow or calculate a route cost. No company data needed.">Przetestuj przykładowy proces lub policz koszt trasy. Bez podawania danych firmy.</p>
-            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                <a href="/dla/sklepow-internetowych/" lang="pl" hreflang="pl" class="rounded-xl border border-white/15 bg-white/5 px-5 py-3 hover:border-cyan-400/60"><span class="text-sm text-emerald-300">Sklepy internetowe</span><br><strong class="text-white">Kontrola zamówień ↗</strong></a>
-                <a href="/dla/firm-transportowych/" lang="pl" hreflang="pl" class="rounded-xl border border-white/15 bg-white/5 px-5 py-3 hover:border-cyan-400/60"><span class="text-sm text-emerald-300">Firmy transportowe</span><br><strong class="text-white">Kalkulator kosztu kursu ↗</strong></a>
-                <a href="/dla/biur-nieruchomosci/" lang="pl" hreflang="pl" class="rounded-xl border border-white/15 bg-white/5 px-5 py-3 hover:border-cyan-400/60"><span class="text-sm text-emerald-300">Biura nieruchomości</span><br><strong class="text-white">Kontakty z portali w CRM ↗</strong></a>
-                <a href="/uslugi/automatyzacja-excel/" lang="pl" hreflang="pl" class="rounded-xl border border-white/15 bg-white/5 px-5 py-3 hover:border-cyan-400/60"><span class="text-sm text-emerald-300">Raporty Excel</span><br><strong class="text-white">Sprzedaż i zwroty z CSV ↗</strong></a>
-                <a href="/uslugi/automatyzacja-n8n/" lang="pl" hreflang="pl" class="rounded-xl border border-white/15 bg-white/5 px-5 py-3 hover:border-cyan-400/60"><span class="text-sm text-emerald-300">Automatyzacja n8n</span><br><strong class="text-white">Ponowienie po awarii CRM ↗</strong></a>
-            </div>
-        </section>
-
-        <nav class="space-y-3" aria-labelledby="growth-tools">
-            <h2 id="growth-tools" class="text-xl font-bold text-white" data-pl="Narzędzia i usługi dla firm" data-en="Business tools and services in Polish">Narzędzia i usługi dla firm</h2>
-            <div class="flex flex-wrap gap-3">
-                <a class="rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm text-white hover:border-cyan-400/60" href="/uslugi/import-produktow-xml-csv/" hreflang="pl" lang="pl">Import produktów XML i CSV ↗</a>
-                <a class="rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm text-white hover:border-cyan-400/60" href="/uslugi/baza-wiedzy-ai/" hreflang="pl" lang="pl">Firmowa baza wiedzy AI ↗</a>
-                <a class="rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm text-white hover:border-cyan-400/60" href="/uslugi/kalkulator-wyceny-online/" hreflang="pl" lang="pl">Kalkulator wyceny na stronę ↗</a>
-                <a class="rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm text-white hover:border-cyan-400/60" href="/uslugi/rezerwacje-online/" hreflang="pl" lang="pl">Rezerwacje online w salonie ↗</a>
-                <a class="rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm text-white hover:border-cyan-400/60" href="/uslugi/rolki-z-podcastu/" hreflang="pl" lang="pl">Rolki z podcastu ↗</a>
-            </div>
-        </nav>
-
-
-
-        <section id="youtube-api" class="border-t border-brand-border pt-12 scroll-mt-24">
-            <div class="bg-brand-card border border-brand-border rounded-2xl p-6">
-                <h2 class="text-xl font-bold text-white mb-2">3EN ContentPipeline</h2>
-                <p class="text-sm text-gray-400 mb-4">Local content-production and publishing workflow used with the 3EN4ALL channel. It uses YouTube API Services and Google OAuth 2.0 to access authorized channel information and upload content explicitly approved by the user.</p>
-                <div class="flex flex-wrap gap-3 text-sm">
-                    <a class="text-emerald-300 hover:text-emerald-200" href="/privacy.html">Privacy Policy</a>
-                    <a class="text-cyan-300 hover:text-cyan-200" href="/terms.html">Terms of Service</a>
-                    <a class="text-gray-400 hover:text-gray-300" href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>
-                    <a class="text-gray-400 hover:text-gray-300" href="https://policies.google.com/privacy">Google Privacy Policy</a>
-                </div>
-            </div>
-        </section>
-
-
-        <section id="tiktok-api" class="border-t border-brand-border pt-12 scroll-mt-24">
-            <div class="bg-brand-card border border-brand-border rounded-2xl p-6">
-                <h2 class="text-xl font-bold text-white mb-2">3EN Creator</h2>
-                <p class="text-sm text-gray-400 mb-4">Desktop workflow for preparing short-form video content and uploading approved files to TikTok as drafts for user review and publishing. It uses TikTok Login Kit and the TikTok Content Posting API with the minimal scopes <code>user.info.basic</code> and <code>video.upload</code>.</p>
-                <div class="flex flex-wrap gap-3 text-sm">
-                    <a class="text-emerald-300 hover:text-emerald-200" href="/3en-creator.html">3EN Creator</a>
-                    <a class="text-cyan-300 hover:text-cyan-200" href="/privacy.html">Privacy Policy</a>
-                    <a class="text-cyan-300 hover:text-cyan-200" href="/terms.html">Terms of Service</a>
-                </div>
-            </div>
-        </section>
-
-        ﻿﻿<section id="contact" class="tile-hover tile-hover-cyan rounded-2xl border border-brand-border bg-brand-card p-6 sm:p-8 space-y-6 glow-cyan scroll-mt-24">
-    <div class="border-b border-brand-border pb-4">
-        <h2 class="text-xl font-bold text-white flex items-center gap-2">
-            <span class="t-sec" aria-hidden="true"></span><span class="t-deco text-emerald-400">//</span> <span data-pl="Skontaktuj się" data-en="Contact">Skontaktuj się</span>
-        </h2>
-        <p class="text-xs text-gray-400 mt-1" data-pl="Napisz bezpośrednio na adres e-mail" data-en="Write directly via e-mail">Napisz bezpośrednio na adres e-mail</p>
-    </div>
-
-    <p class="text-sm text-gray-300"><span data-pl="Adres e-mail:" data-en="E-mail:">Adres e-mail:</span> <a href="mailto:kontakt@3en4all.com" class="text-[#00f2fe] hover:underline">kontakt@3en4all.com</a></p>
-
-    <!-- Social Media Links (TechM8) -->
-    <div class="contact-links pt-6 border-t border-brand-border flex flex-wrap items-center justify-center gap-3">
-        <a href="https://www.youtube.com/channel/UCcNvOYChIgAp_27uBIA1iDA" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg border border-[#00f2fe] text-[#00f2fe] hover:bg-[#00f2fe]/10 text-xs font-semibold transition duration-200">YouTube Tech PL</a>
-        <a href="https://www.youtube.com/channel/UCOTvg7Vh9vxxj1EGTAKXRYw" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg border border-[#00f2fe] text-[#00f2fe] hover:bg-[#00f2fe]/10 text-xs font-semibold transition duration-200">YouTube Tech EN</a>
-        <a href="https://www.youtube.com/channel/UCbNZ-qMGIM9j4KXk4W2wyKQ" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg border border-[#00f2fe] text-[#00f2fe] hover:bg-[#00f2fe]/10 text-xs font-semibold transition duration-200">YouTube Science PL</a>
-        <a href="https://www.youtube.com/channel/UCaa71X2cEyvyXnZyhE75WvQ" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg border border-[#00f2fe] text-[#00f2fe] hover:bg-[#00f2fe]/10 text-xs font-semibold transition duration-200">YouTube Science EN</a>
-        <a href="https://www.instagram.com/nabuchodonozor79pl/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg border border-[#00f2fe] text-[#00f2fe] hover:bg-[#00f2fe]/10 text-xs font-semibold transition duration-200">Instagram PL</a>
-        <a href="https://www.instagram.com/nabuchodonozor79en/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg border border-[#00f2fe] text-[#00f2fe] hover:bg-[#00f2fe]/10 text-xs font-semibold transition duration-200">Instagram EN</a>
-        <a href="https://www.threads.com/@nabuchodonozor79pl" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg border border-[#00f2fe] text-[#00f2fe] hover:bg-[#00f2fe]/10 text-xs font-semibold transition duration-200">Threads PL</a>
-        <a href="https://www.threads.com/@nabuchodonozor79en" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg border border-[#00f2fe] text-[#00f2fe] hover:bg-[#00f2fe]/10 text-xs font-semibold transition duration-200">Threads EN</a>
-        <a href="https://www.tiktok.com/@3en4all24domen" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg border border-[#00f2fe] text-[#00f2fe] hover:bg-[#00f2fe]/10 text-xs font-semibold transition duration-200">TikTok</a>
-    </div>
-</section>
-    </main>
-
-    <footer class="border-t border-brand-border bg-[#0a0f1d] py-6 text-center text-xs text-gray-400">
-        <div class="max-w-7xl mx-auto px-4 space-y-3">
-            <div class="flex flex-col sm:flex-row justify-between items-center gap-2">
-                <div>TechM8 &copy; 2026. Wszelkie prawa zastrzeżone.</div>
-                <div class="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-gray-400" title="Synthetic activity pulse"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400/80 animate-pulse"></span><span>Network Pulse // <span id="network-pulse-value" class="text-emerald-300">2 357</span></span></div>
-                <div class="text-gray-400">Engineered with Python, Supabase &amp; Tailwind</div>
-            </div>
-            <p class="mt-2 text-[11px] text-gray-400 leading-relaxed"><span data-pl="Serwer zapisuje krótkie logi techniczne bez adresu IP (przez 14 dni)." data-en="The server keeps short technical logs without IP addresses (for 14 days).">Serwer zapisuje krótkie logi techniczne bez adresu IP (przez 14 dni).</span> <a href="/prywatnosc.html" class="text-cyan-300 underline underline-offset-2 hover:text-cyan-200" data-pl="Prywatność" data-en="Privacy">Prywatność</a></p>
-            <p class="text-[11px] text-gray-400 leading-relaxed"><span data-pl="Poza głównym torem:" data-en="Off-topic:">Poza głównym torem:</span> <a href="https://3en4all.com/nowa-gadka/" class="text-gray-300 underline underline-offset-2 hover:text-cyan-300 transition" data-pl="Nowa Gadka — cyfrowa historia miejsca" data-en="Nowa Gadka — digital history of a place">Nowa Gadka — cyfrowa historia miejsca</a></p>
-        </div>
-    </footer>
-
-    <div class="fixed inset-x-0 bottom-3 z-50 px-3 pointer-events-none" aria-label="Szybka nawigacja TechM8">
-        <div class="techm8-dock pointer-events-auto max-w-2xl mx-auto rounded-2xl overflow-hidden">
-            <div class="h-[2px] bg-white/5"><div id="scroll-progress" class="h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-300" style="width:0%"></div></div>
-            <div class="h-11 px-2 sm:px-3 flex items-center justify-between gap-2 text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.12em]">
-                <div class="hidden sm:flex items-center gap-2 text-gray-400 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>TechM8 / live</div>
-                <nav class="flex items-center justify-center gap-1 sm:gap-2 flex-1" aria-label="Skróty dolnego paska"><a href="#live" class="px-2 py-1.5 rounded-lg text-emerald-300 hover:bg-emerald-500/10">Live</a><a href="#projects" class="px-2 py-1.5 rounded-lg text-cyan-300 hover:bg-cyan-500/10">Projects</a><a href="/nauka/" class="px-2 py-1.5 rounded-lg text-amber-300 hover:bg-amber-500/10" data-pl="Nauka" data-en="Science">Nauka</a></nav>
-                <button id="back-to-top" type="button" aria-label="Przewiń do góry" title="Do góry" class="w-8 h-8 rounded-xl border border-emerald-500/25 bg-emerald-500/5 text-emerald-300 hover:border-emerald-400/60 hover:bg-emerald-500/12 text-base leading-none">↑</button>
-            </div>
-        </div>
-    </div>
-
-    ﻿<!-- MODAL: BIO -->
-<div id="bio-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-brand-card border border-brand-border rounded-2xl max-w-2xl w-full p-6 sm:p-8 space-y-6 relative max-h-[90vh] overflow-y-auto custom-scrollbar">
-        <button onclick="closeBioModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-lg">&times;</button>
-        <div class="border-b border-brand-border pb-4">
-            <h3 class="text-xl font-bold text-white flex items-center gap-2"><span class="text-emerald-400">//</span> <span data-pl="Profil Zawodowy & Bio" data-en="Professional Profile & Bio">Profil Zawodowy & Bio</span></h3>
-            <p class="text-xs text-gray-400 mt-1" data-pl="Blisko 20 lat IT / Systems, Network, Python & Local AI" data-en="Nearly 20 years in IT / Systems, Network, Python & Local AI">Blisko 20 lat IT / Systems, Network, Python & Local AI</p>
-        </div>
-        <div class="space-y-4 text-xs text-gray-300 leading-relaxed">
-            <p data-pl="Administrator systemów i specjalista IT z blisko dwudziestoletnią praktyką w utrzymaniu infrastruktury, sieciach, wsparciu użytkowników i diagnostyce środowisk produkcyjnych. Obecny kierunek rozwoju łączy to doświadczenie z Pythonem, lokalnymi modelami AI, automatyzacją i security." data-en="Systems administrator and IT specialist with nearly two decades of hands-on experience in infrastructure operations, networking, user support and production-environment diagnostics. My current direction combines that background with Python, local AI models, automation and security.">Administrator systemów i specjalista IT z blisko dwudziestoletnią praktyką w utrzymaniu infrastruktury, sieciach, wsparciu użytkowników i diagnostyce środowisk produkcyjnych. Obecny kierunek rozwoju łączy to doświadczenie z Pythonem, lokalnymi modelami AI, automatyzacją i security.</p>
-            <p data-pl="W ramach TechM8 buduję własne narzędzia i pipeline'y: AiResearchEngine do audytowalnego deep researchu, AI-Hub do eksperymentów z lokalną infrastrukturą wielomodelową oraz Phishing Inspector — publiczne narzędzie Windows do analizy podejrzanych wiadomości. Wspólnym założeniem jest rozdzielenie pracy modelu od deterministycznej logiki, walidacji, logowania i testów." data-en="Within TechM8 I build custom tools and pipelines: AiResearchEngine for auditable deep research, AI-Hub for local multi-model infrastructure experiments, and Phishing Inspector — a public Windows utility for suspicious-email analysis. A common design principle is separating model-driven work from deterministic logic, validation, logging and testing.">W ramach TechM8 buduję własne narzędzia i pipeline'y: AiResearchEngine do audytowalnego deep researchu, AI-Hub do eksperymentów z lokalną infrastrukturą wielomodelową oraz Phishing Inspector — publiczne narzędzie Windows do analizy podejrzanych wiadomości. Wspólnym założeniem jest rozdzielenie pracy modelu od deterministycznej logiki, walidacji, logowania i testów.</p>
-            <div class="pt-2">
-                <h4 class="text-white font-semibold mb-2 text-sm border-b border-brand-border/50 pb-1" data-pl="Główne kompetencje:" data-en="Core competencies:">Główne kompetencje:</h4>
-                <div class="grid grid-cols-2 gap-2 text-gray-400">
-                    <div>• Windows Server / Active Directory</div>
-                    <div>• Networking / VLAN / OpenWrt</div>
-                    <div>• Python & API Integration</div>
-                    <div>• Local LLM / Ollama / RAG</div>
-                    <div>• Proxmox VE / Docker</div>
-                    <div>• Security / Automation / Audit</div>
-                </div>
-            </div>
-        </div>
-        <div class="pt-4 border-t border-brand-border flex justify-end"><button onclick="closeBioModal()" class="px-4 py-2 bg-brand-border hover:bg-gray-700 text-white rounded-lg text-xs transition" data-pl="Zamknij" data-en="Close">Zamknij</button></div>
-    </div>
-</div>
-
-<!-- MODAL: PROJEKT -->
-<div id="project-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-brand-card border border-brand-border rounded-2xl max-w-3xl w-full p-6 sm:p-8 space-y-6 relative max-h-[90vh] overflow-y-auto custom-scrollbar">
-        <button onclick="closeProjectModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-lg">&times;</button>
-        <div class="border-b border-brand-border pb-4"><span id="modal-tags" class="text-xs text-emerald-400 font-mono block mb-1"></span><h3 id="modal-title" class="text-2xl font-bold text-white"></h3></div>
-        <div class="space-y-4 text-xs text-gray-300 leading-relaxed"><p id="modal-description" class="whitespace-pre-line"></p><div class="pt-2"><h4 class="text-white font-semibold mb-2 text-sm" data-pl="Architektura / diagram rozwiązania:" data-en="Architecture / solution diagram:">Architektura / diagram rozwiązania:</h4><pre id="modal-diagram" class="bg-[#0a0f1d] border border-brand-border p-4 rounded-xl text-emerald-400 font-mono text-[11px] overflow-x-auto leading-tight"></pre></div></div>
-        <div class="pt-4 border-t border-brand-border flex justify-end"><button onclick="closeProjectModal()" class="px-4 py-2 bg-brand-border hover:bg-gray-700 text-white rounded-lg text-xs transition" data-pl="Zamknij" data-en="Close">Zamknij</button></div>
-    </div>
-</div>
-
-<!-- MODAL: ARTYKUŁ -->
-<div id="article-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-    <div class="bg-brand-card border border-brand-border rounded-2xl max-w-3xl w-full p-6 sm:p-8 space-y-6 relative max-h-[90vh] overflow-y-auto custom-scrollbar">
-        <button onclick="closeArticleModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-lg">&times;</button>
-        <div class="border-b border-brand-border pb-4 space-y-2"><div class="flex items-center justify-between text-xs text-emerald-400 font-mono"><span id="article-modal-tags"></span><span id="article-modal-time" class="text-gray-400"></span></div><h3 id="article-modal-title" class="text-2xl font-bold text-white"></h3></div>
-        <div class="space-y-4 text-xs text-gray-300 leading-relaxed whitespace-pre-line font-sans" id="article-modal-content"></div>
-        <div class="pt-4 border-t border-brand-border flex justify-end"><button onclick="closeArticleModal()" class="px-4 py-2 bg-brand-border hover:bg-gray-700 text-white rounded-lg text-xs transition" data-pl="Zamknij" data-en="Close">Zamknij</button></div>
-    </div>
-</div>
-
-    <script defer src="js/language.js?v=20261215-1"></script>
-    <script defer src="js/public-config.js"></script><script defer src="js/app.js?v=growth12b"></script>
-    <script defer src="js/data-language.js?v=20261024-t1"></script>
-    <script defer src="js/live.js?v=20261225-1"></script>
-    <script defer src="js/collapse.js?v=20261225-1"></script>
-    <script defer src="js/network-pulse.js?v=20261024-t1"></script>
-    <script defer src="js/hero-letters.js?v=20261107-1"></script>
-    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","@mkkellogg/gaussian-splats-3d":"https://cdn.jsdelivr.net/npm/@mkkellogg/gaussian-splats-3d@0.4.6/build/gaussian-splats-3d.module.js"}}</script>
-    <script type="module" src="js/hero3d.js?v=20261215-1"></script>
-    <script>
-        (() => {
-            const topButton = document.getElementById('back-to-top');
-            const progress = document.getElementById('scroll-progress');
-            if (topButton) topButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-            const clock = document.getElementById('t-clock');
-            const tick = () => { if (clock) clock.textContent = new Date().toISOString().slice(11, 19) + ' UTC'; };
-            tick();
-            setInterval(tick, 1000);
-            const updateScrollProgress = () => {
-                if (!progress) return;
-                const doc = document.documentElement;
-                const max = Math.max(1, doc.scrollHeight - window.innerHeight);
-                const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
-                progress.style.width = `${pct}%`;
-            };
-            updateScrollProgress();
-            window.addEventListener('scroll', updateScrollProgress, { passive: true });
-            window.addEventListener('resize', updateScrollProgress);
-        })();
-    </script>
-</body>
-</html>
+<script src="/experience-35/chapters.js?v=2"></script>
+<script src="/experience-35/hub.js"></script>
+<template id="links"><article><h2>Katalog</h2><div style="display:grid;gap:15px"><a href="/narzedzia/">Narzędzia ↗</a><a href="/kalkulatory/">Kalkulatory ↗</a><a href="/nauka/">Nauka ↗</a><a href="/software/bloker-danych/">BlokerDanych ↗</a><a href="/software/phishing-inspector/">Phishing Inspector ↗</a><a href="/ksef.html">KSeF ↗</a><a href="/3en-creator.html">3EN Creator ↗</a><a href="/prywatnosc.html">Prywatność ↗</a><a href="/privacy.html">Privacy ↗</a><a href="/terms.html">Terms ↗</a><a href="/for/accounting-firms/">Accounting firms ↗</a><a href="/for/renovation-contractors/">Renovation contractors ↗</a></div></article></template><noscript><div style="position:fixed;inset:0;background:#111;z-index:100;padding:25px;display:grid;overflow:auto"><a href="/narzedzia/">Narzędzia ↗</a><a href="/kalkulatory/">Kalkulatory ↗</a><a href="/nauka/">Nauka ↗</a><a href="/software/bloker-danych/">BlokerDanych ↗</a><a href="/software/phishing-inspector/">Phishing Inspector ↗</a><a href="/ksef.html">KSeF ↗</a><a href="/3en-creator.html">3EN Creator ↗</a><a href="/prywatnosc.html">Prywatność ↗</a><a href="/privacy.html">Privacy ↗</a><a href="/terms.html">Terms ↗</a><a href="/for/accounting-firms/">Accounting firms ↗</a><a href="/for/renovation-contractors/">Renovation contractors ↗</a><a href="https://poparcie.3en4all.com/">Wyjaśnić 2021–2022</a></div></noscript></body></html>
