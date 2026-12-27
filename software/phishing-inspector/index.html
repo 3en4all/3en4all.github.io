@@ -17,11 +17,12 @@
     <link rel="stylesheet" href="/css/fonts.css?v=20261215-1">
     <link rel="stylesheet" href="/css/tailwind.min.css?v=20261215-1">
     <style>[data-lang]{display:none} html[data-language="pl"] [data-lang="pl"],html[data-language="en"] [data-lang="en"]{display:revert}</style>
+<link rel="stylesheet" href="/css/home-link.css?v=1">
 </head>
 <body class="bg-[#0a0f1d] text-gray-200 font-mono min-h-screen selection:bg-emerald-500 selection:text-black">
 <header class="border-b border-[#30363d] bg-[#0a0f1d]/95 backdrop-blur sticky top-0 z-20">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-<a href="/" class="text-xl font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">TechM8<span class="text-emerald-500">//</span></a>
+<div class="home-group"><a href="/" class="text-xl font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">TechM8<span class="text-emerald-500">//</span></a><a class="home-link" href="/"><span aria-hidden="true">←</span><span data-lang="pl">Strona główna</span><span data-lang="en">Home</span></a></div>
 <div class="flex items-center gap-2">
 <div class="flex items-center rounded-lg border border-[#30363d] bg-[#0d1117] p-0.5 text-[10px] tracking-[0.12em]">
 <button id="lang-pl" onclick="setLanguage('pl')" class="px-2 py-1 rounded-md">PL</button><span class="text-gray-700">/</span><button id="lang-en" onclick="setLanguage('en')" class="px-2 py-1 rounded-md">EN</button>
