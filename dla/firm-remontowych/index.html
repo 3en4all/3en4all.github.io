@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strony dla firm remontowych – galeria i formularz wyceny | 3EN4ALL</title>
+  <meta name="description" content="Przesuń suwak przed i po, wypróbuj formularz zapytania o remont i sprawdź koszt strony WWW z galerią dla swojej ekipy.">
+  <link rel="canonical" href="https://3en4all.com/dla/firm-remontowych/">
+  <link rel="alternate" hreflang="pl" href="https://3en4all.com/dla/firm-remontowych/">
+  <link rel="alternate" hreflang="en" href="https://3en4all.com/for/renovation-contractors/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="3EN4ALL">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Strony dla firm remontowych – galeria i formularz wyceny | 3EN4ALL">
+  <meta property="og:description" content="Przesuń suwak przed i po, wypróbuj formularz zapytania o remont i sprawdź koszt strony WWW z galerią dla swojej ekipy.">
+  <meta property="og:url" content="https://3en4all.com/dla/firm-remontowych/">
+  <meta property="og:image" content="https://portfolio.3en4all.com/koncepcje/img/remonty.png">
+  <meta property="og:image:alt" content="Przykładowa strona firmy remontowej">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/renovations.css">
+  <script defer src="../../js/renovations.js"></script>
+  <script defer src="../../js/renovationQuote.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Przejdź do treści</a>
+  <header>
+    <nav class="wrap" aria-label="Nawigacja główna">
+      <a class="brand" href="../../">TechM8<span>//</span></a>
+      <div class="links">
+        <a href="#website">Cena strony WWW</a>
+        <a class="lang" href="../../for/renovation-contractors/" lang="en" hreflang="en" aria-label="English">EN</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Strony dla firm remontowych</p>
+          <h1>Pokaż, co zmienia <span>remont.</span></h1>
+          <p class="lead">Klient porównuje wnętrze przed pracami i po nich. W zapytaniu podaje miejscowość, metraż i termin, żeby Twoja ekipa mogła przygotować wycenę.</p>
+          <div class="actions">
+            <a class="btn" href="#quote" id="start-quote">Wypróbuj formularz <span aria-hidden="true">↓</span></a>
+            <a href="#website">Zobacz makietę WWW</a>
+          </div>
+        </div>
+        <figure id="gallery">
+          <div class="choices" role="group" aria-label="Wybierz pomieszczenie">
+            <button type="button" aria-pressed="true" data-room="kitchen" data-description="Kuchnia ze starą zabudową oraz po wymianie szafek na dębowe i oliwkowe.">Kuchnia</button>
+            <button type="button" aria-pressed="false" data-room="bathroom" data-description="Łazienka z wanną i różowymi płytkami oraz po montażu prysznica i jasnej okładziny.">Łazienka</button>
+            <button type="button" aria-pressed="false" data-room="living" data-description="Salon ze starym parkietem oraz po ułożeniu jodełki i zmianie wyposażenia.">Salon</button>
+          </div>
+          <div class="compare" data-room="kitchen">
+            <div class="scene" role="img" aria-label="Kuchnia ze starą zabudową oraz po wymianie szafek na dębowe i oliwkowe."></div>
+            <span class="tag before">Przed</span>
+            <span class="tag after">Po</span>
+            <span class="divider" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="48" aria-label="Porównaj wnętrze przed remontem i po remoncie" aria-describedby="hint">
+          </div>
+          <figcaption id="hint">Przesuń suwak lub użyj strzałek. Wnętrza to przykładowe wizualizacje AI.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="quote" id="quote">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Przykład dla klienta ekipy</p>
+          <h2>Zapytanie o wycenę remontu</h2>
+          <p>Podaj powierzchnię podłogi i opisz prace. Warto dopisać, czy trzeba usunąć stare materiały i kto kupi nowe.</p>
+          <p class="small">Formularz tworzy szkic w przeglądarce. Możesz go skopiować lub otworzyć w programie pocztowym i samodzielnie wybrać wykonawcę. Cenę remontu ustala wykonawca.</p>
+        </div>
+        <div>
+          <form id="quote-form" method="dialog">
+            <div class="fields">
+              <label>Miejscowość
+                <input name="town" required maxlength="80" placeholder="np. Gdańsk">
+              </label>
+              <label>Pomieszczenie
+                <select required name="room">
+                  <option value="">Wybierz</option>
+                  <option value="kitchen">Kuchnia</option>
+                  <option value="bathroom">Łazienka</option>
+                  <option value="living">Salon</option>
+                  <option value="other">Inne lub kilka pomieszczeń</option>
+                </select>
+              </label>
+              <label>Powierzchnia (m²)
+                <input name="area" inputmode="decimal" maxlength="10" required placeholder="np. 12,5">
+              </label>
+              <label>Preferowany termin
+                <input name="timing" maxlength="80" required placeholder="np. od połowy maja">
+              </label>
+              <label class="wide">Zakres prac (opcjonalnie)
+                <textarea name="details" maxlength="500" rows="3" placeholder="np. wymiana podłogi i malowanie ścian"></textarea>
+              </label>
+            </div>
+            <div class="actions">
+              <button type="submit" class="btn" disabled>Przygotuj zapytanie →</button>
+            </div>
+          </form>
+          <noscript>Włącz JavaScript, aby przygotować szkic.</noscript>
+          <div id="quote-result" hidden>
+            <label for="draft">Szkic do wykonawcy</label>
+            <textarea id="draft" rows="10" readonly></textarea>
+            <div class="actions">
+              <button id="copy" class="btn" type="button">Kopiuj szkic</button>
+              <a id="email">Otwórz w poczcie</a>
+            </div>
+            <p id="copy-status" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="website">
+      <div class="wrap split">
+        <a class="mock" href="https://portfolio.3en4all.com/?makieta=remonty#r-strony" hreflang="pl">
+          <img src="https://portfolio.3en4all.com/koncepcje/img/remonty.png" width="1280" height="800" loading="lazy" alt="Makieta strony firmy FACH.REMONTY">
+        </a>
+        <div>
+          <p class="eyebrow">Witryna dla Twojej ekipy</p>
+          <h2>Strona WWW z galerią i formularzem</h2>
+          <p>Własne zdjęcia realizacji, obszar dojazdu i formularz z testem dostarczenia wiadomości. W pakiecie Firma możesz wybrać rozbudowaną stronę przewijaną lub do pięciu podstron.</p>
+          <p><strong>Orientacyjna cena strony WWW · 1 490 zł</strong></p>
+          <p class="small">W konfiguratorze wybrano makietę remontową, galerię i formularz. Domena i hosting są rozliczane osobno.</p>
+          <div class="actions">
+            <a class="btn" href="https://portfolio.3en4all.com/services/websites.html?makieta=remonty&amp;scope=small&amp;form=1&amp;gallery=1#configurator">Skonfiguruj stronę WWW →</a>
+            <a href="https://portfolio.3en4all.com/?makieta=remonty#r-strony" hreflang="pl">Obejrzyj makietę</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="../../">TechM8<span>//</span></a>
+      <div class="links">
+        <a href="https://portfolio.3en4all.com/services/index.html">Wszystkie usługi</a>
+        <a href="../../prywatnosc.html" hreflang="pl">Prywatność</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

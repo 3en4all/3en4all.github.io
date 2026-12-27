@@ -37,6 +37,23 @@
         html { scroll-behavior: smooth; }
         html[lang="pl"] .hero-cta [hreflang="en"],
         html[lang="en"] .hero-cta [hreflang="pl"] { display: none; }
+        @media (max-width: 767px) {
+            .hero-cta {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: .5rem;
+            }
+            .hero-cta a {
+                display: grid;
+                place-items: center;
+                min-height: 44px;
+                padding: .5rem .375rem;
+                text-align: center;
+                text-wrap: balance;
+                overflow-wrap: anywhere;
+            }
+            .hero-cta a[href="#research"] { grid-column: 1 / -1; }
+        }
         .techm8-dock {
             background: rgba(7, 11, 20, .58);
             border: 1px solid rgba(75, 85, 99, .42);
@@ -127,6 +144,8 @@
             <a href="/ksef.html" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition" data-pl="KSeF dla małej firmy" data-en="KSeF setup help (in Polish)">KSeF dla małej firmy</a>
             <a href="/dla/biur-rachunkowych/" hreflang="pl" lang="pl" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition">Dla biur rachunkowych</a>
             <a href="/for/accounting-firms/" hreflang="en" lang="en" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition">For accounting firms</a>
+            <a href="/dla/firm-remontowych/" hreflang="pl" lang="pl" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition">Dla firm remontowych</a>
+            <a href="/for/renovation-contractors/" hreflang="en" lang="en" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition">For renovation contractors</a>
             <a href="#research" class="rounded-xl border border-white/15 bg-white/5 text-white text-sm px-5 py-3 hover:border-cyan-400/60 transition" data-pl="Lab & Research" data-en="Lab & Research">Lab & Research</a>
         </div>
     </div>
@@ -369,6 +388,18 @@
         <div class="col-span-full text-center py-12 text-gray-400 text-xs">Ładowanie projektów z bazy danych...</div>
     </div>
 </section>
+
+        <section id="automatyzacje" class="border-t border-brand-border pt-12 scroll-mt-24" aria-labelledby="growth-heading">
+            <h2 id="growth-heading" class="text-2xl sm:text-3xl font-bold text-white" data-pl="Automatyzacje w praktyce" data-en="Automation examples in Polish">Automatyzacje w praktyce</h2>
+            <p class="mt-2 text-gray-300" data-pl="Przetestuj przykładowy proces lub policz koszt trasy. Bez podawania danych firmy." data-en="Try a workflow or calculate a route cost. No company data needed.">Przetestuj przykładowy proces lub policz koszt trasy. Bez podawania danych firmy.</p>
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <a href="/dla/sklepow-internetowych/" lang="pl" hreflang="pl" class="rounded-xl border border-white/15 bg-white/5 px-5 py-3 hover:border-cyan-400/60"><span class="text-sm text-emerald-300">Sklepy internetowe</span><br><strong class="text-white">Kontrola zamówień ↗</strong></a>
+                <a href="/dla/firm-transportowych/" lang="pl" hreflang="pl" class="rounded-xl border border-white/15 bg-white/5 px-5 py-3 hover:border-cyan-400/60"><span class="text-sm text-emerald-300">Firmy transportowe</span><br><strong class="text-white">Kalkulator kosztu kursu ↗</strong></a>
+                <a href="/dla/biur-nieruchomosci/" lang="pl" hreflang="pl" class="rounded-xl border border-white/15 bg-white/5 px-5 py-3 hover:border-cyan-400/60"><span class="text-sm text-emerald-300">Biura nieruchomości</span><br><strong class="text-white">Kontakty z portali w CRM ↗</strong></a>
+                <a href="/uslugi/automatyzacja-excel/" lang="pl" hreflang="pl" class="rounded-xl border border-white/15 bg-white/5 px-5 py-3 hover:border-cyan-400/60"><span class="text-sm text-emerald-300">Raporty Excel</span><br><strong class="text-white">Sprzedaż i zwroty z CSV ↗</strong></a>
+                <a href="/uslugi/automatyzacja-n8n/" lang="pl" hreflang="pl" class="rounded-xl border border-white/15 bg-white/5 px-5 py-3 hover:border-cyan-400/60"><span class="text-sm text-emerald-300">Automatyzacja n8n</span><br><strong class="text-white">Ponowienie po awarii CRM ↗</strong></a>
+            </div>
+        </section>
 
         <section id="research" class="border-t border-brand-border pt-12 scroll-mt-24">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">

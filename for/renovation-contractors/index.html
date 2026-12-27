@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Websites for renovation contractors – gallery and quote form | 3EN4ALL</title>
+  <meta name="description" content="Compare before and after views, try a renovation enquiry form and check website pricing for your contracting business.">
+  <link rel="canonical" href="https://3en4all.com/for/renovation-contractors/">
+  <link rel="alternate" hreflang="pl" href="https://3en4all.com/dla/firm-remontowych/">
+  <link rel="alternate" hreflang="en" href="https://3en4all.com/for/renovation-contractors/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="3EN4ALL">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Websites for renovation contractors – gallery and quote form | 3EN4ALL">
+  <meta property="og:description" content="Compare before and after views, try a renovation enquiry form and check website pricing for your contracting business.">
+  <meta property="og:url" content="https://3en4all.com/for/renovation-contractors/">
+  <meta property="og:image" content="https://portfolio.3en4all.com/koncepcje/img/remonty.png">
+  <meta property="og:image:alt" content="Renovation contractor website concept">
+  <link rel="stylesheet" href="../../css/fonts.css">
+  <link rel="stylesheet" href="../../css/renovations.css">
+  <script defer src="../../js/renovations.js"></script>
+  <script defer src="../../js/renovationQuote.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="../../">TechM8<span>//</span></a>
+      <div class="links">
+        <a href="#website">Website pricing</a>
+        <a class="lang" href="../../dla/firm-remontowych/" lang="pl" hreflang="pl" aria-label="Polski">PL</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Websites for renovation contractors</p>
+          <h1>Show what a <span>renovation</span> can do.</h1>
+          <p class="lead">Let clients compare a room before and after your work. A short enquiry then gives your team the location, floor area and preferred dates for a quote.</p>
+          <div class="actions">
+            <a class="btn" href="#quote" id="start-quote">Try the quote form <span aria-hidden="true">↓</span></a>
+            <a href="#website">See the website design</a>
+          </div>
+        </div>
+        <figure id="gallery">
+          <div class="choices" role="group" aria-label="Choose a room">
+            <button type="button" aria-pressed="true" data-room="kitchen" data-description="A dated kitchen compared with its new oak and olive cabinetry.">Kitchen</button>
+            <button type="button" aria-pressed="false" data-room="bathroom" data-description="A pink tiled bathroom with a bath, then a walk-in shower and pale stone finishes.">Bathroom</button>
+            <button type="button" aria-pressed="false" data-room="living" data-description="A living room with worn parquet, then new herringbone flooring and furnishings.">Living room</button>
+          </div>
+          <div class="compare" data-room="kitchen">
+            <div class="scene" role="img" aria-label="A dated kitchen compared with its new oak and olive cabinetry."></div>
+            <span class="tag before">Before</span>
+            <span class="tag after">After</span>
+            <span class="divider" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="48" aria-label="Compare the room before and after renovation" aria-describedby="hint">
+          </div>
+          <figcaption id="hint">Drag the slider or use the arrow keys. The rooms are AI-generated illustrations.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="quote" id="quote">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Sample client enquiry</p>
+          <h2>Request a renovation quote</h2>
+          <p>Enter the floor area and describe the work. Mention any surfaces to strip out and who will supply the new materials.</p>
+          <p class="small">This form prepares a draft in your browser. Copy it or open it in your email app and choose a contractor. The contractor provides the renovation price.</p>
+        </div>
+        <div>
+          <form id="quote-form" method="dialog">
+            <div class="fields">
+              <label>Town or city
+                <input name="town" required maxlength="80" placeholder="e.g. Bristol">
+              </label>
+              <label>Room
+                <select required name="room">
+                  <option value="">Select</option>
+                  <option value="kitchen">Kitchen</option>
+                  <option value="bathroom">Bathroom</option>
+                  <option value="living">Living room</option>
+                  <option value="other">Other or multiple rooms</option>
+                </select>
+              </label>
+              <label>Floor area (m²)
+                <input name="area" inputmode="decimal" maxlength="10" required placeholder="e.g. 12.5">
+              </label>
+              <label>Preferred dates
+                <input name="timing" maxlength="80" required placeholder="e.g. from mid-May">
+              </label>
+              <label class="wide">Work required (optional)
+                <textarea name="details" maxlength="500" rows="3" placeholder="e.g. replace flooring and paint walls"></textarea>
+              </label>
+            </div>
+            <div class="actions">
+              <button type="submit" class="btn" disabled>Create enquiry →</button>
+            </div>
+          </form>
+          <noscript>Enable JavaScript to create a draft.</noscript>
+          <div id="quote-result" hidden>
+            <label for="draft">Draft for your contractor</label>
+            <textarea id="draft" rows="10" readonly></textarea>
+            <div class="actions">
+              <button id="copy" class="btn" type="button">Copy draft</button>
+              <a id="email">Open email app</a>
+            </div>
+            <p id="copy-status" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="website">
+      <div class="wrap split">
+        <a class="mock" href="https://portfolio.3en4all.com/?makieta=remonty#r-strony" hreflang="pl">
+          <img src="https://portfolio.3en4all.com/koncepcje/img/remonty.png" width="1280" height="800" loading="lazy" alt="Polish website mockup for FACH.REMONTY">
+        </a>
+        <div>
+          <p class="eyebrow">Your company website</p>
+          <h2>A website with a gallery and enquiry form</h2>
+          <p>Show your projects, service area and a contact form with tested email delivery. The Business package covers a long single page or up to five pages.</p>
+          <p><strong>Indicative website price · PLN 1,490</strong></p>
+          <p class="small">The configurator opens with the renovation layout, gallery and contact form selected. Domain and hosting are billed separately.</p>
+          <div class="actions">
+            <a class="btn" href="https://portfolio.3en4all.com/services/websitesEn.html?makieta=remonty&amp;scope=small&amp;form=1&amp;gallery=1#configurator">Configure your website →</a>
+            <a href="https://portfolio.3en4all.com/?makieta=remonty#r-strony" hreflang="pl">Preview in Polish</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="../../">TechM8<span>//</span></a>
+      <div class="links">
+        <a href="https://portfolio.3en4all.com/services/indexEn.html">All services</a>
+        <a href="../../prywatnosc.html" hreflang="pl">Privacy (PL)</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

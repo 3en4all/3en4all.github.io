@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatyzacja n8n z kontrolą błędów i ponowieniem | 3EN4ALL</title>
+<meta name="description" content="Zobacz, co zrobi przepływ n8n po awarii CRM. Przetestuj ponowienie zapisu i ochronę przed duplikatem na przykładzie formularza kontaktowego.">
+<link rel="canonical" href="https://3en4all.com/uslugi/automatyzacja-n8n/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:url" content="https://3en4all.com/uslugi/automatyzacja-n8n/">
+<meta property="og:title" content="Automatyzacja n8n z kontrolą błędów i ponowieniem | 3EN4ALL">
+<meta property="og:description" content="Zobacz, co zrobi przepływ n8n po awarii CRM. Przetestuj ponowienie zapisu i ochronę przed duplikatem na przykładzie formularza kontaktowego.">
+<link rel="stylesheet" href="/css/growth.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Automatyzacja n8n z kontrolą błędów i ponowieniem", "url": "https://3en4all.com/uslugi/automatyzacja-n8n/", "description": "Zobacz, co zrobi przepływ n8n po awarii CRM. Przetestuj ponowienie zapisu i ochronę przed duplikatem na przykładzie formularza kontaktowego.", "provider": {"@type": "Organization", "name": "3EN4ALL", "url": "https://3en4all.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "3EN4ALL", "item": "https://3en4all.com/"}, {"@type": "ListItem", "position": 2, "name": "Automatyzacja n8n", "item": "https://3en4all.com/uslugi/automatyzacja-n8n/"}]}]}</script>
+<script defer src="/js/growth.js"></script>
+</head>
+<body style="--accent:#74cdff">
+<a class="skip" href="#main">Przejdź do treści</a>
+<header><div class="wrap row"><a class="brand" href="/">TechM8<span>//</span></a>
+<nav aria-label="Na stronie"><a href="#proces">Jak to działa</a><a href="#faq">FAQ</a><a href="#wycena" class="outline">Wycena ↗</a></nav></div></header>
+<main id="main">
+<div class="hero wrap"><div class="intro">
+<div class="overline"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><path d="M7 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0 M7 12h3l4-6h3 M10 12l4 6h3 M22 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0 M22 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"/></svg>Automatyzacja n8n</div>
+<h1>Co zrobi n8n, <span>gdy CRM nie odpowie?</span></h1><p>Klient wysyła formularz. CRM przestaje odpowiadać. Zobacz, jak zachować zgłoszenie i sprawdzić, czy można bezpiecznie ponowić zapis.</p>
+<div class="actions"><a href="#demo" class="primary">Sprawdź na przykładzie ↓</a><a href="#wycena">Ile kosztuje wdrożenie?</a></div>
+</div>
+<section id="demo" aria-label="Formularz i CRM" tabindex="-1">
+<div class="row"><h2>Formularz i CRM</h2><span class="tag">Demo</span></div>
+<div class="cases" role="group" aria-label="Wybierz scenariusz"><button data-case="0" aria-pressed="true" aria-controls="result">Zapis</button><button data-case="1" aria-pressed="false" aria-controls="result">Awaria</button><button data-case="2" aria-pressed="false" aria-controls="result">Ponowienie</button></div><div id="result" aria-live="polite" aria-atomic="true"><div ><div class="flow"><span>Formularz 018</span><b aria-hidden="true">→</b><span>CRM potwierdza</span></div>
+ <strong>1 rekord w CRM</strong><p>Numer 018 powiązano z kartą klienta. Kolejne zgłoszenie z tym samym identyfikatorem wymaga sprawdzenia.</p></div><div hidden><div class="flow"><span>Formularz 018</span><b aria-hidden="true">→</b><span>Brak odpowiedzi</span></div>
+ <strong>Zachowaj w kolejce</strong><p>Po przekroczeniu czasu oczekiwania wynik zapisu jest nieznany. Zgłoszenie czeka na sprawdzenie połączenia.</p></div><div hidden><div class="flow"><span>Formularz 018</span><b aria-hidden="true">→</b><span>Znaleziono wpis</span></div>
+ <strong>Bez drugiej kopii</strong><p>Po powrocie CRM wyszukiwanie znajduje rekord 018. Przepływ zamyka sprawę bez ponownego tworzenia kontaktu.</p></div></div><small>Wybierz przykład. Symulacja działa w przeglądarce na fikcyjnych danych.</small>
+<noscript>Włącz JavaScript, aby zmienić przykład. Powyżej widać wynik dla danych początkowych.</noscript>
+</section></div>
+<section id="proces"><div class="wrap"><div class="eyebrow">Przebieg wdrożenia</div><h2>Od próbki do wyniku</h2><ol><li><h3>Zapisz zgłoszenie</h3><p>Formularz nadaje sprawie stały numer. Zanim n8n połączy się z CRM, zapisuje zgłoszenie w kolejce z czasem przyjęcia.</p></li><li><h3>Rozpoznaj rodzaj błędu</h3><p>Brak odpowiedzi wymaga sprawdzenia, czy rekord już powstał. Przy błędnym adresie e-mail kolejne próby nic nie zmienią. Potrzebna jest poprawka.</p></li><li><h3>Przetestuj powrót do pracy</h3><p>Na testowym koncie odłączamy CRM, a następnie przywracamy połączenie. Sprawdzamy liczbę rekordów, ślad prób i powiadomienie opiekuna.</p></li></ol></div></section>
+<div class="wrap lower">
+<section id="wycena"><div class="eyebrow">Orientacyjna wycena</div><h2>2 790 zł <small>za pakiet Proces</small></h2>
+<p>Pakiet Proces obejmuje do dwóch powiązanych przepływów i trzech integracji, obsługę błędów oraz ręczną akceptację. Dostęp do API, hosting i licencje ustalamy osobno.</p><label for="brief">Uzupełnij opis bez danych klientów</label>
+<textarea id="brief" rows="4" maxlength="1500">Formularz […] przekazuje miesięcznie […] zgłoszeń do CRM […], a po nieudanej próbie potrzebuję […].</textarea>
+<div class="actions"><button id="copy" hidden>Kopiuj opis</button><a class="primary" href="https://portfolio.3en4all.com/services/quote.html?service=automation">Otwórz wycenę ↗</a></div>
+<small id="notice" role="status">Wklej opis w formularzu wyceny. Nic nie wysyłamy automatycznie.</small>
+<a class="more" href="https://portfolio.3en4all.com/services/automation.html#pricing">Porównaj pakiety →</a></section>
+<section id="faq"><div class="eyebrow">FAQ</div><h2>Przed rozpoczęciem</h2><details><summary>Czy n8n sam wykluczy duplikaty?</summary><p>Potrzebny jest stały identyfikator oraz możliwość wyszukania lub warunkowego zapisu w systemie docelowym. Gdy API tego nie zapewnia, niepewne przypadki powinien sprawdzić człowiek.</p></details><details><summary>Czy można poprawić działający przepływ?</summary><p>Tak. Zacznij od schematu oraz przykładu nieudanej próby bez danych klientów, kluczy i haseł. Najpierw odtworzymy problem na kopii.</p></details><details><summary>Kto utrzymuje serwer?</summary><p>Przed wdrożeniem ustalamy miejsce uruchomienia, aktualizacje i odbiorcę alertów. Hosting, licencje i stały nadzór wymagają osobnych ustaleń.</p></details></section>
+</div>
+</main>
+<footer><div class="wrap"><h2>Inne zastosowania</h2><nav aria-label="Pozostałe przykłady"><a href="/dla/sklepow-internetowych/">Sklepy internetowe ↗</a><a href="/dla/firm-transportowych/">Firmy transportowe ↗</a><a href="/dla/biur-nieruchomosci/">Biura nieruchomości ↗</a><a href="/uslugi/automatyzacja-excel/">Raporty Excel ↗</a><a href="/dla/biur-rachunkowych/">Biura rachunkowe ↗</a></nav>
+<div class="row"><a href="/">← 3EN4ALL</a><a href="/prywatnosc.html">Prywatność</a></div></div></footer>
+</body></html>
