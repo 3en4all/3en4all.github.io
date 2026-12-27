@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System rezerwacji online dla salonu | 3EN4ALL</title>
+<meta name="description" content="Sprawdź, które wizyty zmieszczą się w grafiku salonu. Wybierz czas usługi, dodaj przerwę i zobacz, jaki termin zwolni się po odwołaniu wizyty.">
+<link rel="canonical" href="https://3en4all.com/uslugi/rezerwacje-online/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:url" content="https://3en4all.com/uslugi/rezerwacje-online/">
+<meta property="og:title" content="System rezerwacji online dla salonu | 3EN4ALL">
+<meta property="og:description" content="Sprawdź, które wizyty zmieszczą się w grafiku salonu. Wybierz czas usługi, dodaj przerwę i zobacz, jaki termin zwolni się po odwołaniu wizyty.">
+<link rel="stylesheet" href="/css/growth.css">
+<link rel="stylesheet" href="/css/growth11.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "System rezerwacji online dla salonu", "url": "https://3en4all.com/uslugi/rezerwacje-online/", "description": "Sprawdź, które wizyty zmieszczą się w grafiku salonu. Wybierz czas usługi, dodaj przerwę i zobacz, jaki termin zwolni się po odwołaniu wizyty.", "provider": {"@type": "Organization", "name": "3EN4ALL", "url": "https://3en4all.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "3EN4ALL", "item": "https://3en4all.com/"}, {"@type": "ListItem", "position": 2, "name": "Rezerwacje online", "item": "https://3en4all.com/uslugi/rezerwacje-online/"}]}]}</script>
+<script defer src="/js/growth11.js"></script>
+</head>
+<body style="--accent:#ffacbf">
+<a class="skip" href="#main">Przejdź do treści</a>
+<header><div class="wrap row"><a class="brand" href="/">TechM8<span>//</span></a>
+<nav aria-label="Na stronie"><a href="#proces">Jak to działa</a><a href="#faq">FAQ</a><a href="#wycena" class="outline">Wycena ↗</a></nav></div></header>
+<main id="main">
+<div class="hero wrap"><div class="intro">
+<div class="overline"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><path d="M3 5h18v16H3z M3 10h18 M8 2v6 M16 2v6 M8 15l3 3 5-6"/></svg>Rezerwacje online</div>
+<h1>Rezerwacje online <span>dla Twojego salonu</span></h1><p>Klientka odwołała godzinną wizytę. Czy w tym czasie zdążysz wykonać zabieg i przygotować stanowisko? Sprawdź, jaki termin możesz ponownie udostępnić.</p>
+<div class="actions"><a href="#demo" class="primary">Sprawdź na przykładzie ↓</a><a href="#wycena">Zapytaj o wycenę</a></div>
+</div>
+<section id="demo" data-tool="booking" aria-label="Kalendarz salonu" tabindex="-1">
+<div class="row"><h2>Kalendarz salonu</h2><span class="tag">Demo</span></div>
+<div class="inputs"><div class="pair"><label>Czas usługi<select id="duration"><option value="30">30 minut</option><option value="45" selected>45 minut</option><option value="60">60 minut</option></select></label>
+ <label>Przerwa po wizycie<select id="gap"><option value="0">Bez przerwy</option><option value="10" selected>10 minut</option><option value="20">20 minut</option></select></label></div>
+ <label class="choice"><input type="checkbox" checked id="cancel">Odwołano wizytę 10:00–11:00</label>
+ <div class="rail" aria-hidden="true"><div id="service"></div><div id="pause"></div></div><div class="legend"><span>10:00</span><span>10:30</span><span>11:00</span></div></div>
+ <div id="result" aria-live="polite" aria-atomic="true" hidden><strong></strong><p></p></div>
+ <small>Przykładowy grafik jednego stanowiska. Kolejna wizyta zaczyna się o 11:00. Demo nie rezerwuje terminu.</small>
+<noscript>Włącz JavaScript, aby zmienić przykład. Skorzystaj z opisu poniżej, aby przygotować zapytanie.</noscript>
+</section></div>
+<section id="proces"><div class="wrap"><div class="eyebrow">Etapy pracy</div><h2>Jak układamy grafik wizyt</h2><ol><li><h3>Rozpisz czas każdej usługi</h3><p>Na podstawie grafiku z typowego dnia ustalimy, ile trwa zabieg i ile minut po nim trzeba zostawić na przygotowanie stanowiska.</p></li><li><h3>Powiąż usługi ze stanowiskami</h3><p>Przypiszemy zabiegi do osób i potrzebnego sprzętu. Sprawdzimy, kiedy można przyjąć dwie osoby jednocześnie, a kiedy obie potrzebują tego samego fotela.</p></li><li><h3>Przetestuj zmianę planów</h3><p>Na przykładowym grafiku odwołamy wizytę i sprawdzimy, które usługi zmieszczą się przed kolejną rezerwacją. Powtórzymy próbę tuż przed zamknięciem salonu.</p></li></ol></div></section>
+<div class="wrap lower">
+<section id="wycena"><div class="eyebrow">Wycena indywidualna</div><h2>Opisz swój projekt</h2>
+<p>Wycena zależy od liczby stanowisk, reguł kalendarza i obecnego systemu zapisów. SMS, płatności i abonamenty dostawców wymagają odrębnych ustaleń.</p><label for="brief">Uzupełnij opis bez danych klientów</label>
+<textarea id="brief" rows="4" maxlength="1500">W salonie mamy […] stanowisk, prowadzimy grafik w […], a po usłudze trwającej […] minut potrzebujemy […] minut przerwy.</textarea>
+<div class="actions"><button id="copy" hidden>Kopiuj opis</button><a class="primary" href="https://portfolio.3en4all.com/services/quote.html?service=websites">Otwórz wycenę ↗</a></div>
+<small id="notice" role="status">Wklej opis w formularzu wyceny. Nic nie wysyłamy automatycznie.</small>
+<a class="more" href="https://portfolio.3en4all.com/services/websites.html#pricing">Porównaj pakiety →</a></section>
+<section id="faq"><div class="eyebrow">FAQ</div><h2>Przed rozpoczęciem</h2><details><summary>Czy rezerwacje można dodać do obecnej strony?</summary><p>Tak, jeśli strona pozwala osadzić kalendarz lub dodać odnośnik do zapisów. Na początek wystarczy adres strony i nazwa programu, w którym prowadzisz grafik.</p></details><details><summary>Dlaczego w wolnej godzinie nie mieści się godzinny zabieg?</summary><p>Jeśli po zabiegu potrzebujesz 10 minut na przygotowanie stanowiska, cały blok zajmuje 70 minut. W godzinnej luce zmieści się wtedy usługa trwająca do 50 minut.</p></details><details><summary>Co z wizytami umówionymi przez telefon?</summary><p>Recepcja może wpisywać je do tego samego kalendarza. Jeśli korzystasz z osobnego programu, sprawdzimy, czy udostępnia dane o zajętych terminach i jak często je aktualizuje.</p></details></section>
+</div>
+</main>
+<footer><div class="wrap"><h2>Inne zastosowania</h2><nav aria-label="Pozostałe przykłady"><a href="/uslugi/import-produktow-xml-csv/">Import produktów ↗</a><a href="/uslugi/baza-wiedzy-ai/">Baza wiedzy AI ↗</a><a href="/uslugi/kalkulator-wyceny-online/">Kalkulator na stronę ↗</a><a href="/uslugi/rolki-z-podcastu/">Montaż podcastów ↗</a><a href="/#automatyzacje">Wszystkie przykłady ↗</a></nav>
+<div class="row"><a href="/">← 3EN4ALL</a><a href="/prywatnosc.html">Prywatność</a></div></div></footer>
+</body></html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import produktów z hurtowni do sklepu z XML i CSV | 3EN4ALL</title>
+<meta name="description" content="Porównaj katalog sklepu z plikiem XML lub CSV z hurtowni. Zobacz, jak wykryć powtórzony kod SKU i zerową cenę przed aktualizacją produktów.">
+<link rel="canonical" href="https://3en4all.com/uslugi/import-produktow-xml-csv/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:url" content="https://3en4all.com/uslugi/import-produktow-xml-csv/">
+<meta property="og:title" content="Import produktów z hurtowni do sklepu z XML i CSV | 3EN4ALL">
+<meta property="og:description" content="Porównaj katalog sklepu z plikiem XML lub CSV z hurtowni. Zobacz, jak wykryć powtórzony kod SKU i zerową cenę przed aktualizacją produktów.">
+<link rel="stylesheet" href="/css/growth.css">
+<link rel="stylesheet" href="/css/growth11.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Import produktów z hurtowni do sklepu z XML i CSV", "url": "https://3en4all.com/uslugi/import-produktow-xml-csv/", "description": "Porównaj katalog sklepu z plikiem XML lub CSV z hurtowni. Zobacz, jak wykryć powtórzony kod SKU i zerową cenę przed aktualizacją produktów.", "provider": {"@type": "Organization", "name": "3EN4ALL", "url": "https://3en4all.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "3EN4ALL", "item": "https://3en4all.com/"}, {"@type": "ListItem", "position": 2, "name": "Import produktów", "item": "https://3en4all.com/uslugi/import-produktow-xml-csv/"}]}]}</script>
+<script defer src="/js/growth11.js"></script>
+</head>
+<body style="--accent:#61dfc3">
+<a class="skip" href="#main">Przejdź do treści</a>
+<header><div class="wrap row"><a class="brand" href="/">TechM8<span>//</span></a>
+<nav aria-label="Na stronie"><a href="#proces">Jak to działa</a><a href="#faq">FAQ</a><a href="#wycena" class="outline">Wycena ↗</a></nav></div></header>
+<main id="main">
+<div class="hero wrap"><div class="intro">
+<div class="overline"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M8 5l9 4"/></svg>Import produktów</div>
+<h1>Import produktów z hurtowni <span>w XML i CSV</span></h1><p>Hurtownia przesłała ten sam kod SKU dwa razy, a przy innym produkcie cena spadła do zera? Sprawdź, które zmiany można wprowadzić do katalogu sklepu.</p>
+<div class="actions"><a href="#demo" class="primary">Sprawdź na przykładzie ↓</a><a href="#wycena">Zapytaj o wycenę</a></div>
+</div>
+<section id="demo" data-tool="catalog" aria-label="Kontrola katalogu" tabindex="-1">
+<div class="row"><h2>Kontrola katalogu</h2><span class="tag">Demo</span></div>
+<div class="inputs"><div class="stock"><div><b>SKU</b><b>W sklepie</b><b>W pliku</b></div>
+ <div><span>LN-10</span><span>49 zł</span><span>52 zł</span></div>
+ <div><span>LN-11</span><span>65 zł</span><span id="repeat">68 i 69 zł</span></div>
+ <div><span>LN-12</span><span>82 zł</span><span id="zero">0 zł</span></div></div>
+ <label class="choice"><input type="checkbox" id="dedupe">Zostaw tylko cenę 69 zł dla LN-11</label>
+ <label class="choice"><input type="checkbox" id="restore">Popraw cenę LN-12 na 85 zł</label></div>
+ <div id="result" aria-live="polite" aria-atomic="true" hidden><strong></strong><p></p></div>
+ <small>Fikcyjne dane po odczycie pliku. Zmiany dotyczą tylko podglądu. Sklep nie jest podłączony.</small>
+<noscript>Włącz JavaScript, aby zmienić przykład. Skorzystaj z opisu poniżej, aby przygotować zapytanie.</noscript>
+</section></div>
+<section id="proces"><div class="wrap"><div class="eyebrow">Etapy pracy</div><h2>Pierwszy import do sklepu</h2><ol><li><h3>Dopasuj pola z hurtowni</h3><p>Na próbce XML lub CSV ustalimy, gdzie dostawca zapisuje kod produktu, cenę i dostępność. Sprawdzimy też, czy podaje kwoty netto czy brutto.</p></li><li><h3>Porównaj produkty po kodzie SKU</h3><p>Zestawimy dane dostawcy z katalogiem sklepu. Przy znanym kodzie pokażemy obecną i proponowaną wartość. Nowe kody trafią na osobną listę.</p></li><li><h3>Wybierz zmiany do importu</h3><p>Ustalimy, które pola hurtownia może aktualizować. Przetestujemy blokadę powtórzonych kodów i zerowych cen, a potem przygotujemy plik ze zmianami do zatwierdzenia.</p></li></ol></div></section>
+<div class="wrap lower">
+<section id="wycena"><div class="eyebrow">Wycena indywidualna</div><h2>Opisz swój projekt</h2>
+<p>Podaj format pliku, liczbę wariantów i nazwę platformy. Jednorazowe przygotowanie katalogu i cykliczna aktualizacja stanów mają inny zakres.</p><label for="brief">Uzupełnij opis bez danych klientów</label>
+<textarea id="brief" rows="4" maxlength="1500">Prowadzimy sklep na […], otrzymujemy z hurtowni plik […] z około […] produktami i chcemy aktualizować […] co […].</textarea>
+<div class="actions"><button id="copy" hidden>Kopiuj opis</button><a class="primary" href="https://portfolio.3en4all.com/services/quote.html?service=automation">Otwórz wycenę ↗</a></div>
+<small id="notice" role="status">Wklej opis w formularzu wyceny. Nic nie wysyłamy automatycznie.</small>
+<a class="more" href="https://portfolio.3en4all.com/services/automation.html#pricing">Porównaj pakiety →</a></section>
+<section id="faq"><div class="eyebrow">FAQ</div><h2>Przed rozpoczęciem</h2><details><summary>Czy do demonstracji potrzebuję pliku z hurtowni?</summary><p>Nie. Demo porównuje gotowe przykłady po kodzie SKU. Możesz zobaczyć, co blokuje zmianę, bez przesyłania pliku i łączenia się ze sklepem.</p></details><details><summary>Co jeśli sklep i hurtownia mają różne kody SKU?</summary><p>Możemy przygotować tabelę powiązań na podstawie wspólnego kodu EAN lub wskazanych par produktów. Przy kilku możliwych dopasowaniach poprosimy o wybór właściwego wariantu.</p></details><details><summary>Czy zerowy stan magazynowy też zablokuje zmianę?</summary><p>Stan magazynowy i cenę sprawdzamy osobno. Zero sztuk może oznaczać wyprzedany produkt. Ustalimy, czy sklep ma wtedy zmienić dostępność, zachowując dotychczasową cenę.</p></details></section>
+</div>
+</main>
+<footer><div class="wrap"><h2>Inne zastosowania</h2><nav aria-label="Pozostałe przykłady"><a href="/uslugi/baza-wiedzy-ai/">Baza wiedzy AI ↗</a><a href="/uslugi/kalkulator-wyceny-online/">Kalkulator na stronę ↗</a><a href="/uslugi/rezerwacje-online/">Rezerwacje online ↗</a><a href="/uslugi/rolki-z-podcastu/">Montaż podcastów ↗</a><a href="/#automatyzacje">Wszystkie przykłady ↗</a></nav>
+<div class="row"><a href="/">← 3EN4ALL</a><a href="/prywatnosc.html">Prywatność</a></div></div></footer>
+</body></html>

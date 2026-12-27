@@ -1,0 +1,31 @@
+/* Supplements the shared Growth layout */
+.inputs{display:grid;gap:12px;margin:22px 0 16px}
+.inputs label,.compare,.stock{font-size:15px;font-weight:600;min-width:0}
+.inputs select{display:block;width:100%;margin-top:6px;border:1px solid #526783;border-radius:8px;padding:11px 8px;background:#080f1c;color:inherit;font:16px "Segoe UI",sans-serif}
+.pair,.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair input{font-size:16px;padding:9px}
+.choice{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid #40516a;background:#111e31;border-radius:10px;cursor:pointer}
+.choice:has(:checked){border-color:var(--accent);background:#091522}
+.choice input{width:20px;height:20px;margin:0;accent-color:var(--accent);flex:none}
+.clip b,.compare b{display:block;color:var(--accent);font:600 14px/1.6 var(--mono)}
+.compare b{font-size:18px}
+.clip span{font-weight:400}
+.stock>div{display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.stock>div>:last-child{color:var(--accent);text-align:right}
+.rail{display:flex;background:#39485e;height:12px;border-radius:12px;overflow:hidden}
+.rail>*{flex:none;background:var(--accent)}
+#cuts span+span{border-left:3px solid #101b2d}
+#pause{background:repeating-linear-gradient(45deg,#d9e2f2 0 3px,#65768a 3px 6px)}
+.inputs .legend{margin:0;color:#d4dfef}
+#result p{min-height:0}
+#demo[data-tool] small{font-size:14px}
+@media(max-width:1100px) and (min-width:941px),(max-width:500px){
+.pair{grid-template-columns:1fr}
+.inputs select{font-size:15px}
+.inputs label,.stock,.compare{font-size:14px}
+}
+@media(max-width:370px){
+.inputs select{font-size:13px}
+.compare b{font-size:15px}
+.stock>div{gap:4px}
+}
