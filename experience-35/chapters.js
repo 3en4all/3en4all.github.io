@@ -99,6 +99,8 @@ const chapters=(()=>{
    open(`<article class="lightbox"><div class="lightArt">${cover(src)}</div><div class="caption"><div><small>${cat} · ${index+1} / ${list.length}</small><h2>${title}</h2><p>${description||project.short}</p><small class="tech">${format} · ${tech}</small></div>
    <div class="slideLinks">${link(project?'Projekt w Hubie':'Otwórz realizację',project?'#projekt/'+target:target)}
    ${list.length>1?'<button aria-label="Poprzednia realizacja">←</button><button aria-label="Następna realizacja">→</button>':''}</div></div></article>`,true)
+   // Same tab: embedded browsers block new ones, and Back returns to the portfolio.
+   viewer.querySelector('.slideLinks a').removeAttribute('target')
    viewer.scrollTop=0
    const buttons=viewer.querySelectorAll('.slideLinks button')
    buttons.forEach((b,i)=>b.onclick=()=>preview(index+(i?1:-1)))
