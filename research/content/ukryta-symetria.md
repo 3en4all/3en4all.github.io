@@ -4,28 +4,71 @@ description: "Czy u zarania Wszechświata istniała idealna symetria? Pierwotna 
 tags: ["#fizykakwantowa", "#kosmologia", "#symetria"]
 ---
 
-> **Kluczowe Koncepcje & Hipotezy Niszowe**
+> **Co wiemy, a co jest hipotezą**
 >
-> - **Pierwotna Supersiła (Epoka Plancka):** w skali 10⁻⁴³ s cztery oddziaływania tworzyły spójną grupę symetrii (np. E₈ lub SO(10)).
-> - **Fałszywa próżnia i kryształ czasoprzestrzeni:** spontaniczne łamanie symetrii jako krystalizacja czasoprzestrzeni wyzwalająca inflację kosmologiczną.
-> - **Twierdzenie Emmy Noether & kosmologiczna asymetria:** złamanie symetrii CPT oraz bariogeneza poprzez egzotyczne defekty topologiczne (monopole 't Hoofta-Polyakova).
+> - **Potwierdzone:** symetria oddziaływań elektromagnetycznych i słabych jest złamana, a odpowiada za to pole Higgsa.
+> - **Hipoteza:** przy jeszcze wyższych energiach łączą się z nimi oddziaływania silne (teorie wielkiej unifikacji, np. SU(5) lub SO(10)).
+> - **Spekulacja:** w epoce Plancka, przed upływem ok. 10⁻⁴³ s, dołączała do nich także grawitacja, tworząc jedną **Supersiłę**.
 
-Czy u zarania wszystkiego, co znamy, istniała idealna symetria? Fizycy od lat podejrzewają, że zanim pojawiły się cząstki elementarne, galaktyki, czas i przestrzeń, Wszechświat był doskonałą, harmonijną strukturą – unikalnym stanem, w którym grawitacja, oddziaływania silne, słabe oraz elektromagnetyzm stanowiły manifestację pojedynczej, algebraicznej **Supersiły**. Wraz z ekspansją i chłodzeniem ta symetria uległa gwałtownemu złamaniu, tworząc zróżnicowaną rzeczywistość, jaką dziś obserwujemy.
+Czy u zarania wszystkiego, co znamy, istniała idealna symetria? Wielu fizyków podejrzewa, że cztery oddziaływania, które dziś wyglądają zupełnie inaczej, były kiedyś przejawami jednego. Wraz z rozszerzaniem się i stygnięciem Wszechświata symetria miała się łamać, etap po etapie. Jeden z tych etapów znamy z doświadczeń. Pozostałe są na razie hipotezami.
 
-## Złamanie symetrii, stan fałszywej próżni i powstanie materii
+## Czym jest symetria w fizyce?
 
-W fizyce kwantowej symetria oznacza niezmienność praw natury wobec określonych przekształceń układu. Jednak to właśnie spontaniczne złamanie symetrii (SSB) – zjawisko opisane za pomocą potencjału „meksykańskiego kapelusza” – odpowiada za nadanie cząstkom masy poprzez mechanizm Higgsa.
+Kula wygląda tak samo po każdym obrocie. Fizycy mówią o symetrii w podobnym sensie: coś zmieniamy, a prawa natury pozostają takie same. Doświadczenie wykonane jutro albo w innym mieście powinno podlegać tym samym prawom co dzisiejsze.
 
-Przejście ze stanu prawdziwej symetrii do stanu złamanego wiązało się z tzw. przejściem fazowym fałszywej próżni. Gdy pole skalarne Higgsa „stoczyło się” ze szczytu potencjału do lokalnego minimum, uwolniona gigantyczna energia wyzwoliła fazę ultraszybkiej inflacji kosmologicznej. Hipoteza krystalizacji próżni sugeruje, że nasza czasoprzestrzeń mogła w tym momencie „zastygnąć” w określonej geometrii, podobnie jak woda zamarzająca w lód, tworząc unikalne stałe fizyczne.
+W 1918 roku Emmy Noether opublikowała twierdzenie, które łączy takie symetrie z zasadami zachowania:
 
-## Topologiczne osobliwości: monopole magnetyczne i relikty pierwotne
+- niezmienność praw w czasie daje zachowanie energii,
+- niezmienność przy przesunięciu w przestrzeni daje zachowanie pędu,
+- niezmienność przy obrocie daje zachowanie momentu pędu.
 
-Niszowa, intrygująca hipoteza z zakresu Teorii Wielkiej Unifikacji (GUT) wskazuje, że podczas niedoskonałego łamania symetrii w pierwotnym Wszechświecie musiały powstać defekty topologiczne – m.in. niezwykle ciężkie monopole magnetyczne 't Hoofta-Polyakova oraz struny kosmiczne.
+Z tej ostatniej zasady korzysta łyżwiarka, która przyciąga ręce i zaczyna szybciej wirować.
 
-Gdzie się podziały te relikty? Zgodnie z wyliczeniami kosmologów, faza inflacji drastycznie rozcieńczyła ich gęstość, jednak pojedyncze monopole mogą wciąż przemykać przez Układ Słoneczny. Co ciekawe, reakcja monopola z materią mogłaby wywoływać spontaniczny rozpad protonu (tzw. efekt Rubakowa-Callana), stanowiąc bezpośredni dowód na dawne istnienie pierwotnej Supersiły.
+## Jak łamie się symetrię?
 
-## Twierdzenie Emmy Noether, CPT i ukryta strzałka czasu
+Ołówek ustawiony na czubku nie wyróżnia żadnego kierunku. Gdy się przewróci, wskaże jeden, choć prawa fizyki żadnego nie faworyzowały. To spontaniczne złamanie symetrii. Równania pozostają symetryczne, a stan, w którym znalazł się układ, już nie.
 
-Genialne matematyczne twierdzenie Emmy Noether dowodzi, że każdej ciągłej symetrii w przyrodzie odpowiada ściśle zachowana wielkość: symetria przesunięcia w czasie to zachowanie energii, a rotacyjna – momentu pędu.
+Podobnie zachowuje się pole Higgsa. Jego energię rysuje się jako „meksykański kapelusz”: symetryczny szczyt pośrodku i dolinę dookoła. W gorącym, młodym Wszechświecie pole było średnio równe zeru. Około 10⁻¹² sekundy po Wielkim Wybuchu osiadło w dolinie. Oddziaływania elektromagnetyczne i słabe rozdzieliły się, a cząstki W i Z zyskały masę. Foton pozostał bezmasowy.
 
-Jednak na poziomie kwantowym symetria CPT (Cząstka-Antycząstka, Parzystość Przestrzenna, Odwrócenie Czasu) sugeruje fascynującą możliwość: asymetria materii i antymaterii we Wszechświecie (bariogeneza) mogła powstać w wyniku subtelnego łamania symetrii CP w pierwszych pikosekundach po Wielkim Wybuchu. Ten proces na zawsze wyznaczył nieodwracalną strzałkę czasu, spychając antymaterię w kosmiczny niebyt i umożliwiając powstawanie gwiazd, planet oraz złożonych form życia.
+Ten etap potwierdzają doświadczenia. W lipcu 2012 roku eksperymenty ATLAS i CMS w CERN ogłosiły odkrycie cząstki o masie około 125 GeV, zgodnej z bozonem Higgsa.
+
+## Inflacja i fałszywa próżnia
+
+Według teorii inflacji Wszechświat w ułamku sekundy gwałtownie się powiększył. Mogło to napędzać pole uwięzione w stanie o wysokiej energii, zwanym fałszywą próżnią, albo pole powoli staczające się do minimum. Zwykle przyjmuje się, że było to osobne, nieznane jeszcze pole, nazywane inflatonem. Istnieją modele, w których tę rolę gra pole Higgsa, ale nie mają potwierdzenia.
+
+Przejścia fazowe często porównuje się do zamarzania wody. Ciecz wygląda tak samo we wszystkich kierunkach, a kryształ lodu ma wyróżnione osie. Tak samo traci się symetrię w przejściach fazowych młodego Wszechświata, choć czasoprzestrzeń nie skrystalizowała przy tym dosłownie.
+
+## Monopole, których nikt nie znalazł
+
+Magnes przecięty na pół daje dwa mniejsze magnesy, każdy z biegunem północnym i południowym. Teorie wielkiej unifikacji przewidują jednak istnienie pojedynczych biegunów, czyli monopoli magnetycznych. W 1974 roku opisali je niezależnie Gerard 't Hooft i Aleksandr Polyakov. Miałyby powstać przy łamaniu symetrii jako defekty podobne do skaz w krysztale.
+
+Taki monopol ważyłby około 10¹⁷ do 10¹⁸ GeV, czyli mniej więcej mikrogram. Jak na cząstkę to bardzo dużo, bo proton ma niecały 1 GeV. Żaden akcelerator go nie wytworzy.
+
+Obliczenia bez inflacji dają tyle monopoli, że już dawno powinniśmy je zauważyć. Inflacja rozrzedziłaby je tak bardzo, że w obserwowanej części Wszechświata mogłoby nie być prawie żadnego. Dotychczasowe poszukiwania nie przyniosły ani jednej potwierdzonej obserwacji.
+
+Gdyby monopol przeleciał przez zwykłą materię, w niektórych modelach mógłby powodować rozpad protonów. To efekt Rubakowa-Callana, którego także się szuka.
+
+## Czy proton jest wieczny?
+
+Teorie wielkiej unifikacji można sprawdzać bez cofania się do Wielkiego Wybuchu. Większość z nich przewiduje, że proton kiedyś się rozpadnie. Wystarczy więc obserwować bardzo dużo protonów naraz.
+
+Robi to japoński detektor Super-Kamiokande, wielki podziemny zbiornik czystej wody. Do 2018 roku nie zauważył ani jednego rozpadu protonu na pozyton i pion. Wynika z tego, że średni czas życia dla takiego rozpadu przekracza 2,4 × 10³⁴ lat. Najprostsza teoria tego typu, minimalna SU(5), przewidywała około 10³¹ lat i została wykluczona. Inne wersje nadal są możliwe.
+
+## Dlaczego istnieje materia?
+
+Wielki Wybuch powinien wytworzyć tyle samo materii i antymaterii, a one zniknęłyby we wzajemnej anihilacji. Przetrwała niewielka nadwyżka materii i z niej zbudowane są galaktyki, planety i my.
+
+Jednym z warunków powstania nadwyżki jest złamanie symetrii CP, czyli drobna różnica w zachowaniu cząstek i antycząstek. Taką różnicę widać w doświadczeniach. W 2025 roku eksperyment LHCb po raz pierwszy zaobserwował ją w rozpadach barionów, rodziny cząstek obejmującej protony i neutrony. Wyniosła około 2,5%.
+
+Złamanie CP znane z Modelu Standardowego jest o wiele rzędów wielkości za słabe, żeby wyjaśnić przewagę materii. Coś jeszcze musiało zadziałać i nie wiadomo co.
+
+Szersza symetria CPT, która oprócz zamiany cząstek na antycząstki i odbicia lustrzanego obejmuje odwrócenie czasu, do tej pory przeszła wszystkie testy.
+
+## Źródła
+
+- [N. Byers: twierdzenie Emmy Noether i jego historia (arXiv)](https://arxiv.org/abs/physics/9807044)
+- [CERN: co wyróżnia bozon Higgsa](https://home.cern/science/physics/higgs-boson/what)
+- [Particle Data Group: monopole magnetyczne, przegląd 2024 (PDF)](https://pdg.lbl.gov/2024/reviews/rpp2024-rev-mag-monopole-searches.pdf)
+- [Super-Kamiokande: poszukiwanie rozpadu protonu, 2020 (arXiv)](https://arxiv.org/abs/2010.16098)
+- [LHCb: złamanie symetrii CP w rozpadach barionów, 2025 (arXiv)](https://arxiv.org/abs/2503.16954)
+- [CERN: nowy element zagadki materii i antymaterii](https://home.cern/news/news/physics/new-piece-matter-antimatter-puzzle)

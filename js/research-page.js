@@ -42,7 +42,8 @@
             .replace(/</g, '&lt;')
             .replace(/>/g, '&gt;')
             .replace(/\*\*(.+?)\*\*/g, '<strong class="text-white">$1</strong>')
-            .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-black/30 text-brand-cyan">$1</code>');
+            .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-black/30 text-brand-cyan">$1</code>')
+            .replace(/\[([^\]]+)\]\((https:\/\/[^\s"')]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline underline-offset-2 hover:text-cyan-200">$1</a>');
     }
 
     function renderMarkdown(md) {
