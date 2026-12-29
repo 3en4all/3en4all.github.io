@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /research/content/
 
 Sitemap: https://3en4all.com/sitemap.xml
