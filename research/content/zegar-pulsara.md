@@ -1,5 +1,5 @@
 ---
-title: "Zegar pulsara – najdokładniejsze tyknięcia we Wszechświecie"
+title: "Zegar pulsara – jak gwiazdy odmierzają czas"
 description: "Pulsary milisekundowe jako kosmiczne zegary: skąd bierze się ich regularność i jak pomagają badać fale grawitacyjne."
 tags: ["#astrofizyka", "#grawitacja", "#czas"]
 ---
