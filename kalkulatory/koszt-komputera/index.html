@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://3en4all.com/kalkulatory/koszt-komputera/">
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/narzedzia/style.css">
-<link rel="stylesheet" href="/kalkulatory/style.css">
-<script defer src="/kalkulatory/app.js"></script>
+<link rel="stylesheet" href="/kalkulatory/style.css?v=2">
+<script defer src="/kalkulatory/app.js?v=2"></script>
 </head><body data-calc="koszt-komputera">
 <header><nav class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3EN4ALL</a><a class="active" href="/kalkulatory/">Kalkulatory</a><a href="/narzedzia/">Narzędzia</a><a href="/nauka/">Nauka</a><a class="home" href="/">← Strona główna</a></nav></header>
 <main>
@@ -25,6 +25,13 @@
 </div>
 <div class="panel results"><small>Wynik na żywo</small><div id="result" aria-live="polite"></div><button id="copy">Kopiuj wynik</button><span id="feedback" role="status"></span></div></div>
 <h2>Jak to liczymy?</h2><p>Sumujemy energię z obu części doby. Jeśli wyłączasz komputer po pracy, wpisz 0 W w polu mocy w pozostałym czasie. Użyj średniego poboru z gniazdka, a nie mocy znamionowej zasilacza. Cena za kWh jest przykładowa. Wpisz własną stawkę zmienną. Kwoty nie obejmują opłat stałych.</p>
+<div class="guide">
+<h2>Do czego służy</h2><p>Kalkulator pokazuje, ile kosztuje prąd zużywany przez jeden komputer w skali doby, 30 dni i roku. Przydaje się, gdy zastanawiasz się, czy wyłączać sprzęt na noc, albo chcesz porównać stację roboczą z laptopem przed zakupem.</p>
+<h2>Przykład krok po kroku</h2><ol><li>Praca: 250 W × 8 h = 2000 Wh, czyli 2 kWh.</li><li>Spoczynek: 40 W × 16 h = 640 Wh, czyli 0,64 kWh.</li><li>Razem na dobę: 2,64 kWh.</li><li>Koszt doby: 2,64 kWh × 1,10 zł = 2,90 zł po zaokrągleniu.</li><li>Koszt 30 dni: 87,12 zł. Koszt 365 dni: 1059,96 zł.</li></ol>
+<h2>Skąd wziąć dane</h2><p>Moc najlepiej zmierzyć miernikiem energii wpinanym w gniazdko. Zanotuj odczyt przy typowej pracy i drugi, gdy komputer stoi bezczynnie albo śpi. Jeśli chcesz uwzględnić monitor, podłącz go do tego samego miernika przez listwę. Cenę za kWh weź z rachunku: zsumuj wszystkie składniki naliczane za każdą kilowatogodzinę, także dystrybucyjne, w kwotach brutto.</p>
+<h2>Typowe błędy</h2><ul><li>Wpisanie mocy zasilacza z etykiety. Zasilacz 650 W nie pobiera stale 650 W.</li><li>Liczenie 24 godzin pracy, gdy komputer na noc jest wyłączony. W takim przypadku w polu spoczynku wpisz 0 W.</li><li>Użycie samej ceny energii bez dystrybucji, co zaniża wynik.</li></ul>
+<h2>Pytania i odpowiedzi</h2><h3>Czy uśpienie zamiast wyłączenia dużo kosztuje?</h3><p>To zależy od sprzętu. Zmierz pobór w uśpieniu i wpisz go w polu mocy w pozostałym czasie. Różnica między tym wynikiem a wynikiem z zerem to koszt uśpienia.</p><h3>Jak policzyć komputer używany tylko w dni robocze?</h3><p>Skorzystaj z kalkulatora zużycia prądu. Tam podajesz liczbę dni, więc możesz wpisać 21 dni pracy w miesiącu.</p><h3>Czy wynik obejmuje opłaty stałe na rachunku?</h3><p>Nie. Liczony jest wyłącznie koszt zależny od zużytych kilowatogodzin.</p>
+</div>
 <h2>Powiązane kalkulatory</h2><div class="row related"><a href="/kalkulatory/zuzycie-pradu/">Zużycie prądu →</a><a href="/kalkulatory/koszt-serwera/">Domowy serwer 24/7 →</a></div>
 </section></main>
 <footer class="wrap"><a href="/">← Strona główna</a><a href="/prywatnosc.html">Prywatność</a> © 3EN4ALL</footer>

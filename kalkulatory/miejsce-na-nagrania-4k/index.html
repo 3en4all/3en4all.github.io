@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://3en4all.com/kalkulatory/miejsce-na-nagrania-4k/">
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/narzedzia/style.css">
-<link rel="stylesheet" href="/kalkulatory/style.css">
-<script defer src="/kalkulatory/app.js"></script>
+<link rel="stylesheet" href="/kalkulatory/style.css?v=2">
+<script defer src="/kalkulatory/app.js?v=2"></script>
 </head><body data-calc="miejsce-na-nagrania-4k">
 <header><nav class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3EN4ALL</a><a class="active" href="/kalkulatory/">Kalkulatory</a><a href="/narzedzia/">Narzędzia</a><a href="/nauka/">Nauka</a><a class="home" href="/">← Strona główna</a></nav></header>
 <main>
@@ -25,6 +25,14 @@
 </div>
 <div class="panel results"><small>Wynik na żywo</small><div id="result" aria-live="polite"></div><button id="copy">Kopiuj wynik</button><span id="feedback" role="status"></span></div></div>
 <h2>Jak to liczymy?</h2><p>Rozdzielczość 4K nie określa rozmiaru nagrania. Podaj średni bitrate obrazu i dźwięku łącznie. Dodajemy zapas do przewidywanej objętości plików, zakładając ten sam czas pracy każdej kamery. Jednostki MB i GB są dziesiętne, MiB i GiB są binarne.</p>
+<div class="guide">
+<h2>Do czego służy</h2><p>Kalkulator pomaga dobrać karty pamięci i dyski przed nagraniem wywiadu, wydarzenia albo podcastu. Liczy miejsce dla jednej kamery i dla całego zestawu, z zapasem.</p>
+<h2>Przykład krok po kroku</h2><ol><li>100 Mb/s to 12,5 MB na sekundę.</li><li>12,5 MB × 3600 s = 45 000 MB, czyli 45 GB na kamerę.</li><li>Dwie kamery: 90 GB.</li><li>Zapas 20% to 18 GB, razem 108 GB, czyli około 100,583 GiB.</li></ol>
+<h2>Skąd wziąć dane</h2><p>Bitrate podaje instrukcja kamery przy każdym trybie zapisu. Możesz też nagrać minutową próbkę i sprawdzić bitrate we właściwościach pliku lub w programie MediaInfo. Dźwięk zapisywany osobnym rejestratorem doliczaj oddzielnie. Czas nagrania przyjmij z marginesem na próby i przedłużenie spotkania.</p>
+<h2>Typowe błędy</h2><ul><li>Wpisanie megabajtów na sekundę w polu opisanym w Mb/s. Jeśli kamera podaje MB/s, pomnóż wartość przez 8.</li><li>Kupno karty dokładnie na styk. Dostępna pojemność po sformatowaniu jest pokazywana binarnie i wygląda na mniejszą.</li><li>Założenie, że karta o wystarczającej pojemności ma też wystarczającą prędkość zapisu. Sprawdź wymagania kamery.</li></ul>
+<h2>Pytania i odpowiedzi</h2><h3>Ile miejsca potrzebuję na kopię materiału?</h3><p>Każda dodatkowa kopia to jeszcze raz tyle co wynik „Wszystkie nagrania”, plus zapas.</p><h3>Czy kamery mogą mieć różne bitrate?</h3><p>Kalkulator zakłada jednakowe. Przy różnych policz każdą osobno z liczbą kamer równą 1.</p><h3>Dlaczego plik z kamery bywa podzielony na części?</h3><p>Zależy to od kamery i systemu plików karty. FAT32 nie przyjmuje pojedynczych plików większych niż 4 GiB.</p>
+<h3>Czy zapas 20% wystarczy?</h3><p>To przykładowa wartość. Przy wydarzeniu, którego nie da się powtórzyć, przyjmij większy zapas i miej drugą kartę pod ręką.</p>
+</div>
 <h2>Powiązane kalkulatory</h2><div class="row related"><a href="/kalkulatory/rozmiar-filmu/">Rozmiar filmu →</a><a href="/kalkulatory/bitrate-wideo/">Bitrate wideo →</a></div>
 </section></main>
 <footer class="wrap"><a href="/">← Strona główna</a><a href="/prywatnosc.html">Prywatność</a> © 3EN4ALL</footer>

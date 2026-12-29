@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://3en4all.com/kalkulatory/bitrate-wideo/">
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/narzedzia/style.css">
-<link rel="stylesheet" href="/kalkulatory/style.css">
-<script defer src="/kalkulatory/app.js"></script>
+<link rel="stylesheet" href="/kalkulatory/style.css?v=2">
+<script defer src="/kalkulatory/app.js?v=2"></script>
 </head><body data-calc="bitrate-wideo">
 <header><nav class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3EN4ALL</a><a class="active" href="/kalkulatory/">Kalkulatory</a><a href="/narzedzia/">Narzędzia</a><a href="/nauka/">Nauka</a><a class="home" href="/">← Strona główna</a></nav></header>
 <main>
@@ -25,6 +25,14 @@
 </div>
 <div class="panel results"><small>Wynik na żywo</small><div id="result" aria-live="polite"></div><button id="copy">Kopiuj wynik</button><span id="feedback" role="status"></span></div></div>
 <h2>Jak to liczymy?</h2><p>Od limitu pliku odejmujemy rezerwę. Pozostałe bity dzielimy przez czas filmu i odejmujemy bitrate audio. Zaokrąglamy w dół do pełnych kb/s. Przy zmiennym bitrate sprawdź końcowy plik przed wysyłką. Jednostki MB i GB są dziesiętne, MiB i GiB są binarne.</p>
+<div class="guide">
+<h2>Do czego służy</h2><p>Gdy serwis, formularz albo poczta przyjmuje pliki tylko do określonego rozmiaru, kalkulator podaje, jaki bitrate obrazu ustawić przy eksporcie.</p>
+<h2>Przykład krok po kroku</h2><ol><li>Limit 500 MB minus rezerwa 3% daje 485 MB, czyli 3880 Mb.</li><li>Film trwa 600 s: 3880 Mb ÷ 600 s = około 6466,7 kb/s.</li><li>Po odjęciu dźwięku 192 kb/s zostaje 6274,7 kb/s.</li><li>Zaokrąglenie w dół: 6274 kb/s.</li><li>Przewidywany plik: 484,95 MB.</li></ol>
+<h2>Skąd wziąć dane</h2><p>Limit znajdziesz w regulaminie lub pomocy serwisu. Sprawdź, czy chodzi o MB, czy MiB. Jeśli nie ma pewności, wybierz MB, bo to ostrożniejszy wariant. Długość filmu odczytaj z osi czasu programu, a bitrate dźwięku z ustawień eksportu.</p>
+<h2>Typowe błędy</h2><ul><li>Ustawienie zerowej rezerwy i przekroczenie limitu o kilka megabajtów.</li><li>Traktowanie wyniku jako gwarancji przy zmiennym bitrate. Po eksporcie sprawdź rozmiar pliku.</li><li>Zbyt niski bitrate dla wysokiej rozdzielczości. Lepiej wtedy zmniejszyć rozdzielczość albo skrócić film.</li></ul>
+<h2>Pytania i odpowiedzi</h2><h3>Co gdy kalkulator mówi, że limit nie wystarcza?</h3><p>Dźwięk z rezerwą zajmuje już cały limit. Skróć film, obniż bitrate dźwięku albo zwiększ limit.</p><h3>Czy dwa przebiegi kodowania pomagają?</h3><p>Kodowanie dwuprzebiegowe zwykle trafia bliżej zadanego średniego bitrate niż jeden przebieg.</p><h3>Jak przeliczyć wynik na ustawienie w Mb/s?</h3><p>Kalkulator pokazuje go obok, w wierszu „W megabitach”.</p>
+<h3>Czy mogę liczyć kilka klipów naraz?</h3><p>Tak, jeśli trafią do jednego pliku: wpisz ich łączną długość. Osobne pliki z osobnymi limitami policz po kolei.</p>
+</div>
 <h2>Powiązane kalkulatory</h2><div class="row related"><a href="/kalkulatory/miejsce-na-nagrania-4k/">Miejsce na nagrania 4K →</a><a href="/kalkulatory/rozmiar-filmu/">Rozmiar filmu →</a></div>
 </section></main>
 <footer class="wrap"><a href="/">← Strona główna</a><a href="/prywatnosc.html">Prywatność</a> © 3EN4ALL</footer>

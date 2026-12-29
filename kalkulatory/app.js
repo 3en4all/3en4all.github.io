@@ -74,8 +74,27 @@ function calculate(id,[a,b,c,d,e],units){
     }
   }
 }
+// Dane przykładu w adresie: #d=50,300,90&u=GB,Mb/s
+function packState(values,units){
+  const u=units.filter(Boolean);
+  return 'd='+values.join(',')+(u.length?'&u='+u.join(','):'');
+}
+function readState(hash){
+  const p=new URLSearchParams(hash.slice(1)),d=p.get('d');
+  return d?{values:d.split(','),units:(p.get('u')||'').split(',')}:null;
+}
 function calculator(){
   const fields=all('.field'),inputs=all('.field input'),result=$('#result');
+  const share=document.createElement('button');share.id='share';share.textContent='Kopiuj link z danymi';
+  $('#copy').after(share);
+  function load(){
+    const state=readState(location.hash);
+    if(!state||state.values.length!==inputs.length)return;
+    inputs.forEach((input,i)=>input.value=state.values[i]);
+    all('.field select').forEach((select,i)=>{
+      if([...select.options].some(o=>o.value===state.units[i]))select.value=state.units[i];
+    });
+  }
   function update(){
     result.replaceChildren();$('#feedback').textContent='';
     try{
@@ -91,10 +110,10 @@ function calculator(){
         if(i)row.className='line';
         key.textContent=label;val.textContent=value;row.append(key,val);result.append(row);
       }
-      $('#copy').hidden=false;
+      $('#copy').hidden=share.hidden=false;
     }catch(err){
       const p=document.createElement('p');p.className='warning';p.textContent=err.message;result.append(p);
-      $('#copy').hidden=true;
+      $('#copy').hidden=share.hidden=true;
     }
   }
   $('.calc').addEventListener('input',update);
@@ -112,7 +131,13 @@ function calculator(){
       $('#feedback').textContent='Zaznaczono wynik. Skopiuj go ręcznie.';
     }
   };
-  update();window.addEventListener('pageshow',update);
+  share.onclick=async()=>{
+    const url=location.origin+location.pathname+'#'+packState(inputs.map(i=>i.value),all('.field select').map(s=>s.value));
+    try{await navigator.clipboard.writeText(url);$('#feedback').textContent='Skopiowano link.';}
+    catch{history.replaceState(null,'',url);$('#feedback').textContent='Skopiuj adres z paska przeglądarki.';}
+  };
+  load();update();window.addEventListener('pageshow',update);
+  window.addEventListener('hashchange',()=>{load();update()});
 }
 if(typeof document!=='undefined') document.body.dataset.calc?calculator():catalogue();
-if(typeof module!=='undefined')module.exports={calculate,duration};
+if(typeof module!=='undefined')module.exports={calculate,duration,packState,readState};

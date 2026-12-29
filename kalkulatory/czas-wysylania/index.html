@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://3en4all.com/kalkulatory/czas-wysylania/">
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/narzedzia/style.css">
-<link rel="stylesheet" href="/kalkulatory/style.css">
-<script defer src="/kalkulatory/app.js"></script>
+<link rel="stylesheet" href="/kalkulatory/style.css?v=2">
+<script defer src="/kalkulatory/app.js?v=2"></script>
 </head><body data-calc="czas-wysylania">
 <header><nav class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3EN4ALL</a><a class="active" href="/kalkulatory/">Kalkulatory</a><a href="/narzedzia/">Narzędzia</a><a href="/nauka/">Nauka</a><a class="home" href="/">← Strona główna</a></nav></header>
 <main>
@@ -25,6 +25,14 @@
 </div>
 <div class="panel results"><small>Wynik na żywo</small><div id="result" aria-live="polite"></div><button id="copy">Kopiuj wynik</button><span id="feedback" role="status"></span></div></div>
 <h2>Jak to liczymy?</h2><p>Sumujemy rozmiary plików i dzielimy przez efektywną prędkość wysyłania. Wynik nie obejmuje dodatkowego czasu inicjowania połączeń ani przetwarzania plików przez usługę. Jednostki MB i GB są dziesiętne, MiB i GiB są binarne.</p>
+<div class="guide">
+<h2>Do czego służy</h2><p>Kalkulator służy do planowania wysyłki paczki plików: zdjęć dla klienta, materiału z nagrania albo kopii do chmury. Podajesz liczbę plików i ich średni rozmiar, więc nie musisz wcześniej liczyć sumy.</p>
+<h2>Przykład krok po kroku</h2><ol><li>20 plików × 250 MB = 5000 MB, czyli 5 GB.</li><li>Łącze 50 Mb/s wykorzystane w 80% daje 40 Mb/s, czyli 5 MB/s.</li><li>5000 MB ÷ 5 MB/s = 1000 s.</li><li>To 16 min 40 s. Przy pełnej prędkości byłoby 13 min 20 s.</li></ol>
+<h2>Skąd wziąć dane</h2><p>Zaznacz pliki w menedżerze i odczytaj ich liczbę oraz łączny rozmiar, a potem podziel rozmiar przez liczbę. Prędkość wysyłania sprawdź testem łącza. W wielu domowych usługach jest wyraźnie niższa od prędkości pobierania, więc nie przepisuj jej z nazwy pakietu.</p>
+<h2>Typowe błędy</h2><ul><li>Wpisanie prędkości pobierania zamiast wysyłania.</li><li>Pominięcie tego, że Windows podaje rozmiary binarne. Dla liczb z Eksploratora wybierz MiB lub GiB.</li><li>Planowanie wysyłki bez zapasu czasu przy słabym Wi-Fi.</li></ul>
+<h2>Pytania i odpowiedzi</h2><h3>Czy wiele małych plików wysyła się wolniej?</h3><p>Często tak, bo każdy plik wymaga osobnego otwarcia transferu. Kalkulator tego nie dolicza. Spakowanie plików w archiwum zmniejsza ten narzut.</p><h3>Czy w trakcie wysyłania mogę normalnie pracować?</h3><p>Tak, ale pełne obciążenie wysyłania potrafi spowolnić wideorozmowy. Niższy procent wykorzystania łącza da bardziej ostrożny wynik.</p><h3>Co z czasem przetwarzania w usłudze wideo?</h3><p>Nie jest wliczony. Serwis może przetwarzać plik jeszcze po zakończeniu wysyłania.</p>
+<h3>Jak policzyć pliki o bardzo różnych rozmiarach?</h3><p>Wpisz 1 jako liczbę plików, a w polu rozmiaru łączną wielkość całej paczki.</p>
+</div>
 <h2>Powiązane kalkulatory</h2><div class="row related"><a href="/kalkulatory/czas-pobierania/">Czas pobierania →</a></div>
 </section></main>
 <footer class="wrap"><a href="/">← Strona główna</a><a href="/prywatnosc.html">Prywatność</a> © 3EN4ALL</footer>

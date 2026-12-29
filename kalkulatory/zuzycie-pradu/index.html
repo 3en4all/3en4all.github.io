@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://3en4all.com/kalkulatory/zuzycie-pradu/">
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/narzedzia/style.css">
-<link rel="stylesheet" href="/kalkulatory/style.css">
-<script defer src="/kalkulatory/app.js"></script>
+<link rel="stylesheet" href="/kalkulatory/style.css?v=2">
+<script defer src="/kalkulatory/app.js?v=2"></script>
 </head><body data-calc="zuzycie-pradu">
 <header><nav class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3EN4ALL</a><a class="active" href="/kalkulatory/">Kalkulatory</a><a href="/narzedzia/">Narzędzia</a><a href="/nauka/">Nauka</a><a class="home" href="/">← Strona główna</a></nav></header>
 <main>
@@ -26,6 +26,13 @@
 </div>
 <div class="panel results"><small>Wynik na żywo</small><div id="result" aria-live="polite"></div><button id="copy">Kopiuj wynik</button><span id="feedback" role="status"></span></div></div>
 <h2>Jak to liczymy?</h2><p>Mnożymy moc przez liczbę urządzeń i czas pracy w godzinach. Dzielimy wynik przez 1000, aby otrzymać kWh. Dla sprzętu, który włącza się cyklicznie, podaj rzeczywisty czas działania. Cena za kWh jest przykładowa. Wpisz własną stawkę zmienną. Kwoty nie obejmują opłat stałych.</p>
+<div class="guide">
+<h2>Do czego służy</h2><p>Tu policzysz energię zużytą przez dowolne urządzenie albo kilka jednakowych: monitory, żarówki, routery, ładowarki. Wynik obejmuje wybrany przez Ciebie okres, od jednego dnia do kilku lat.</p>
+<h2>Przykład krok po kroku</h2><ol><li>Trzy urządzenia po 60 W to razem 180 W.</li><li>180 W × 5 h = 900 Wh, czyli 0,9 kWh na dobę.</li><li>0,9 kWh × 30 dni = 27 kWh.</li><li>27 kWh × 1,10 zł = 29,70 zł.</li></ol>
+<h2>Skąd wziąć dane</h2><p>Moc znajdziesz na tabliczce znamionowej lub w instrukcji, ale bywa to wartość maksymalna. Dokładniejszy odczyt da miernik w gniazdku. Przy urządzeniach, które włączają się cyklicznie, jak lodówka czy grzejnik z termostatem, odczytaj z miernika kWh z kilku dni i przelicz je na średnią moc: kWh × 1000 ÷ liczba godzin pomiaru. Wtedy jako czas pracy wpisz 24 h.</p>
+<h2>Typowe błędy</h2><ul><li>Mylenie watów z kilowatogodzinami. Wat opisuje chwilowy pobór, kilowatogodzina zużytą energię.</li><li>Wpisanie czasu, przez który urządzenie jest podłączone, zamiast czasu, przez który faktycznie pracuje.</li><li>Sumowanie urządzeń o różnej mocy w jednym obliczeniu. Policz je osobno i dodaj wyniki.</li></ul>
+<h2>Pytania i odpowiedzi</h2><h3>Jak przeliczyć prąd w amperach na waty?</h3><p>Dla odbiorników w gniazdku sam iloczyn napięcia i natężenia daje moc pozorną, która może być wyższa od pobieranej. Lepiej zmierzyć moc miernikiem.</p><h3>Czy tryb czuwania ma znaczenie?</h3><p>Policz go osobno: wpisz moc czuwania i 24 godziny minus czas pracy. Przy wielu urządzeniach suma bywa zauważalna.</p><h3>Mam dwie taryfy, co wpisać w cenie?</h3><p>Policz zużycie z każdej strefy osobno z jej stawką i dodaj kwoty.</p>
+</div>
 <h2>Powiązane kalkulatory</h2><div class="row related"><a href="/kalkulatory/koszt-komputera/">Koszt pracy komputera →</a><a href="/kalkulatory/koszt-serwera/">Domowy serwer 24/7 →</a></div>
 </section></main>
 <footer class="wrap"><a href="/">← Strona główna</a><a href="/prywatnosc.html">Prywatność</a> © 3EN4ALL</footer>

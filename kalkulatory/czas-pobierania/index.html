@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://3en4all.com/kalkulatory/czas-pobierania/">
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/narzedzia/style.css">
-<link rel="stylesheet" href="/kalkulatory/style.css">
-<script defer src="/kalkulatory/app.js"></script>
+<link rel="stylesheet" href="/kalkulatory/style.css?v=2">
+<script defer src="/kalkulatory/app.js?v=2"></script>
 </head><body data-calc="czas-pobierania">
 <header><nav class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3EN4ALL</a><a class="active" href="/kalkulatory/">Kalkulatory</a><a href="/narzedzia/">Narzędzia</a><a href="/nauka/">Nauka</a><a class="home" href="/">← Strona główna</a></nav></header>
 <main>
@@ -24,6 +24,14 @@
 </div>
 <div class="panel results"><small>Wynik na żywo</small><div id="result" aria-live="polite"></div><button id="copy">Kopiuj wynik</button><span id="feedback" role="status"></span></div></div>
 <h2>Jak to liczymy?</h2><p>Liczbę bitów dzielimy przez faktyczną prędkość. 1 MB to 8 Mb. Przy prędkości zmierzonej w trakcie pobierania ustaw wykorzystanie łącza na 100%. Jednostki MB i GB są dziesiętne, MiB i GiB są binarne.</p>
+<div class="guide">
+<h2>Do czego służy</h2><p>Sprawdzisz tu, ile potrwa pobranie gry, kopii zapasowej albo obrazu systemu przy Twoim łączu. Wynik pokazuje też czas przy pełnej prędkości z umowy, więc widać, ile zabiera niepełne wykorzystanie łącza.</p>
+<h2>Przykład krok po kroku</h2><ol><li>50 GB to 50 000 MB, czyli 400 000 Mb.</li><li>Łącze 300 Mb/s wykorzystane w 90% daje 270 Mb/s.</li><li>400 000 Mb ÷ 270 Mb/s = około 1481 s.</li><li>To 24 min 41 s. Przy pełnych 300 Mb/s byłoby 22 min 13 s.</li></ol>
+<h2>Skąd wziąć dane</h2><p>Rozmiar pliku odczytasz w sklepie z grami, na stronie pobierania albo w menedżerze plików. Prędkość najlepiej zmierzyć testem łącza na komputerze podłączonym kablem. Jeśli program do pobierania pokazuje wartość w MB/s, wybierz tę jednostkę i ustaw wykorzystanie łącza na 100%.</p>
+<h2>Typowe błędy</h2><ul><li>Pomylenie Mb/s z MB/s. Megabajt to osiem megabitów, więc wynik różni się ośmiokrotnie.</li><li>Przyjęcie prędkości z reklamy usługi zamiast zmierzonej.</li><li>Mieszanie GB i GiB. Windows liczy rozmiary binarnie, ale opisuje je jako GB, dlatego dla rozmiaru z Eksploratora wybierz GiB.</li></ul>
+<h2>Pytania i odpowiedzi</h2><h3>Dlaczego pobieranie trwa dłużej niż w wyniku?</h3><p>Ograniczeniem może być serwer, sieć Wi-Fi, wolny dysk albo inne urządzenia korzystające z łącza. Obniż procent wykorzystania łącza.</p><h3>Czy 90% to dobra wartość domyślna?</h3><p>To założenie przykładowe. Po pierwszym większym pobraniu porównaj czas z wynikiem i dopasuj procent.</p><h3>Jak policzyć czas dla łącza gigabitowego?</h3><p>Wybierz jednostkę Gb/s i wpisz 1. Sprawdź też, czy dysk docelowy nadąża z zapisem.</p>
+<h3>Czy mogę wysłać komuś wynik?</h3><p>Tak. Przycisk „Kopiuj link z danymi” zapisuje wpisane wartości w adresie strony, a odbiorca zobaczy to samo obliczenie.</p>
+</div>
 <h2>Powiązane kalkulatory</h2><div class="row related"><a href="/kalkulatory/czas-wysylania/">Czas wysyłania →</a></div>
 </section></main>
 <footer class="wrap"><a href="/">← Strona główna</a><a href="/prywatnosc.html">Prywatność</a> © 3EN4ALL</footer>
