@@ -1,6 +1,8 @@
 const $ = selector => document.querySelector(selector);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let english = localStorage.getItem('techm8-language') === 'en';
+let english = false;
+// Browsers may block storage. The language then lasts until the page is left.
+try { english = localStorage.getItem('techm8-language') === 'en'; } catch {}
 const tr = (pl,en) => english ? en : pl;
 function language(){
   document.documentElement.lang = tr('pl','en');
@@ -18,7 +20,7 @@ function language(){
 }
 $('#lang').onclick=()=>{
   english=!english;
-  localStorage.setItem('techm8-language',tr('pl','en'));
+  try { localStorage.setItem('techm8-language',tr('pl','en')); } catch {}
   language();
 };
 language();
