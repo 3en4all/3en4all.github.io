@@ -7,8 +7,8 @@
 <meta name="description" content="Sprawdź składnię, dodaj wcięcia lub usuń zbędne odstępy. Bezpłatnie, lokalnie w przeglądarce.">
 <link rel="canonical" href="https://3en4all.com/narzedzia/formatowanie-json/">
 <link rel="stylesheet" href="/css/fonts.css">
-<link rel="stylesheet" href="/narzedzia/style.css">
-<script defer src="/narzedzia/app.js"></script>
+<link rel="stylesheet" href="/narzedzia/style.css?v=3">
+<script defer src="/narzedzia/app.js?v=3"></script>
 </head><body data-tool="formatowanie-json">
 <header><nav class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3EN4ALL</a><a href="/narzedzia/" class="active">Narzędzia</a><a href="/nauka/">Nauka</a><a class="home" href="/">← Strona główna</a></nav></header>
 <main><section class="wrap detail" data-group="Dane">
@@ -17,6 +17,14 @@
 <div class="panel"><div id="work"></div><div role="alert" id="error"></div><div role="status" id="status"></div></div>
 <div class="privacy"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v5q0 7-9 11Q3 18 3 11V6z M8 12l3 3 5-6"/></svg> Dane są przetwarzane tylko w tej karcie przeglądarki.</div>
 <h2>Jak korzystać?</h2><p>Wklej obiekt lub tablicę. Po sprawdzeniu składni narzędzie zmienia wyłącznie odstępy poza napisami, dzięki czemu zachowuje długie liczby i kolejność kluczy.</p>
+<div class="guide">
+<h2>Do czego służy</h2><p>Narzędzie przydaje się, gdy dostajesz z API albo z pliku konfiguracyjnego JSON zapisany w jednym długim wierszu i chcesz go przeczytać. Działa też w drugą stronę: zwarty zapis usuwa zbędne odstępy przed wklejeniem danych do formularza lub zmiennej.</p>
+<h2>Jak użyć</h2><ol><li>Wklej dane w pole „Źródłowy JSON” albo wstaw przykład.</li><li>Wybierz 2 spacje, 4 spacje lub zapis zwarty.</li><li>Kliknij „Formatuj JSON”, a potem skopiuj wynik lub pobierz plik dane.json.</li></ol>
+<h2>Przykład krok po kroku</h2><p>Na wejściu jest jeden wiersz:</p><ol><li>{"a":1,"b":[true,null]}</li><li>Po formatowaniu z wcięciem 2 spacji każdy klucz i element tablicy trafia do osobnego wiersza.</li><li>Po dwukropku pojawia się spacja, na przykład "a": 1.</li><li>Zapis zwarty przywraca postać z pierwszego punktu.</li></ol>
+<h2>Ograniczenia</h2><ul><li>Przyjmuje do 2 milionów znaków. Gdy sformatowany wynik byłby bardzo duży, narzędzie poprosi o zapis zwarty.</li><li>Sprawdza składnię JSON, ale nie porównuje danych ze schematem.</li><li>Komentarze i przecinek po ostatnim elemencie nie są częścią JSON, więc spowodują błąd.</li></ul>
+<h2>Typowe błędy</h2><ul><li>Pojedyncze apostrofy zamiast cudzysłowów wokół nazw i napisów.</li><li>Nazwy kluczy bez cudzysłowów, przepisane z kodu JavaScript.</li><li>Wklejenie kilku obiektów jeden pod drugim bez objęcia ich tablicą.</li></ul>
+<h2>Pytania i odpowiedzi</h2><h3>Czy długie numery zostaną zaokrąglone?</h3><p>Nie. Narzędzie zmienia wyłącznie odstępy poza napisami, więc cyfry zostają takie, jakie wkleisz.</p><h3>Czy kolejność kluczy się zmieni?</h3><p>Nie, zostaje zgodna ze źródłem.</p><h3>Czy mogę wkleić dane z haseł lub tokenów?</h3><p>Przetwarzanie odbywa się w karcie przeglądarki i nic nie jest wysyłane. Mimo to nie pokazuj sekretów na udostępnianym ekranie.</p>
+</div>
 <a class="back" href="/narzedzia/">Zobacz pozostałe narzędzia →</a>
 </section></main>
 <footer class="wrap"><a href="/">← Strona główna</a><a href="/prywatnosc.html">Prywatność</a> © 3EN4ALL</footer>

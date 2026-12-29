@@ -90,3 +90,11 @@ nav{gap:15px;font-size:14px;min-height:62px}.brand{margin-right:auto;font-size:1
 .privacy{font-size:12px}.metrics,.two{grid-template-columns:1fr 1fr}.title{gap:9px}.detail>p{font-size:16px}
 }
 @media(max-width:590px){.grid,.two{grid-template-columns:minmax(0,1fr)}.grid{gap:13px}.card h2{margin-top:15px}.row{gap:9px}button,.download{font-size:14px;padding:10px 12px}.detail{padding-top:25px}.title .icon{width:40px;height:40px}}
+.guide{max-width:760px;margin:8px 0 34px}
+.detail .guide h2{margin:34px 0 12px;font-size:clamp(21px,2.2vw,26px)}
+.guide h3{font-size:17px;margin:20px 0 6px}
+.guide ol,.guide ul{color:var(--dim);padding-left:22px;margin:0}
+.guide li{margin:6px 0;overflow-wrap:anywhere}
+.guide p{overflow-wrap:anywhere}
+.detail>h2{margin:30px 0 10px;font-size:clamp(21px,2.2vw,26px)}
+input[type=file]{max-width:100%;min-width:0}

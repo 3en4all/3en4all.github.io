@@ -222,7 +222,7 @@ function compare(){
 function photos(){
   const resize=tool==='zmiana-rozmiaru-zdjec',convert=tool==='webp-jpg';
   const accepted=convert?'image/webp':'image/jpeg,image/png,image/webp';
-  const opts=resize?'<label>Szerokość w pikselach<input type="number" min="1" max="8192"></label>':
+  const opts=resize?'<label>Szerokość w pikselach<input type="number" min="1" max="8192"></label><label>Format wyniku<select><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></label>':
     (convert?'':'<label>Format<select><option value="image/webp">WebP</option><option value="image/jpeg">JPG</option></select></label>')+
     '<label>Jakość <span id="quality">80%</span><input type="range" min="1" max="100" value="80"></label>';
   work.innerHTML='<label>Wybierz obraz '+(convert?'WebP':'JPG, PNG lub WebP')+'<input type="file" accept="'+accepted+'"></label><div class="row">'+opts+'</div><div class="row"><button id="make" class="primary">'+(resize?'Zmień rozmiar':convert?'Konwertuj na JPG':'Kompresuj')+'</button>'+sampleButton+'</div><div class="two"><div><p id="before"></p><img class="result" alt="Oryginał" hidden></div><div><p id="after"></p><img class="result" alt="Wynik" hidden></div></div><div><button hidden id="save">Pobierz obraz</button></div>';
@@ -269,7 +269,7 @@ function photos(){
     const w=resize?width.valueAsNumber:original.naturalWidth;
     const h=Math.max(1,Math.round(original.naturalHeight*w/original.naturalWidth));
     requireValue(Number.isInteger(w)&&w>0&&w<=8192&&h<=8192&&w*h<=32000000,'Wymiary wyniku muszą mieścić się w zakresie 1–8192 px i do 32 megapikseli.');
-    const type=resize?'image/png':convert?'image/jpeg':$('select').value;
+    const type=convert?'image/jpeg':$('select').value;
     const c=document.createElement('canvas');c.width=w;c.height=h;
     const ctx=c.getContext('2d');
     if(type==='image/jpeg'){ctx.fillStyle='white';ctx.fillRect(0,0,w,h)}

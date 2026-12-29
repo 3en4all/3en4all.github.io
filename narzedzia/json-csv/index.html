@@ -7,8 +7,8 @@
 <meta name="description" content="Przygotuj tabelę z listy obiektów JSON do arkusza. Bezpłatnie, lokalnie w przeglądarce.">
 <link rel="canonical" href="https://3en4all.com/narzedzia/json-csv/">
 <link rel="stylesheet" href="/css/fonts.css">
-<link rel="stylesheet" href="/narzedzia/style.css">
-<script defer src="/narzedzia/app.js"></script>
+<link rel="stylesheet" href="/narzedzia/style.css?v=3">
+<script defer src="/narzedzia/app.js?v=3"></script>
 </head><body data-tool="json-csv">
 <header><nav class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3EN4ALL</a><a href="/narzedzia/" class="active">Narzędzia</a><a href="/nauka/">Nauka</a><a class="home" href="/">← Strona główna</a></nav></header>
 <main><section class="wrap detail" data-group="Dane">
@@ -17,6 +17,15 @@
 <div class="panel"><div id="work"></div><div role="alert" id="error"></div><div role="status" id="status"></div></div>
 <div class="privacy"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v5q0 7-9 11Q3 18 3 11V6z M8 12l3 3 5-6"/></svg> Dane są przetwarzane tylko w tej karcie przeglądarki.</div>
 <h2>Jak korzystać?</h2><p>Podaj tablicę obiektów o prostych wartościach. Zagnieżdżone pola zapiszemy jako tekst JSON. Do identyfikatorów dłuższych niż 15 cyfr używaj napisów. Eksport dodaje BOM UTF-8 i poprzedza potencjalne formuły apostrofem.</p>
+<div class="guide">
+<h2>Do czego służy</h2><p>Konwerter zamienia listę obiektów JSON, na przykład odpowiedź z API lub eksport z aplikacji, w tabelę do Excela, LibreOffice albo Arkuszy Google.</p>
+<h2>Jak użyć</h2><ol><li>Wklej tablicę obiektów.</li><li>Wybierz separator: średnik pasuje do polskich ustawień Excela, przecinek do większości innych programów.</li><li>Kliknij „Konwertuj na CSV” i pobierz plik tabela.csv.</li></ol>
+<h2>Przykład krok po kroku</h2><p>Dla przykładu dostępnego pod przyciskiem:</p><ol><li>Wejście: [{"miasto":"Łódź","liczba":12},{"miasto":"Gdańsk","liczba":7}]</li><li>Pierwszy wiersz to nagłówki: "miasto";"liczba"</li><li>Drugi: "Łódź";"12"</li><li>Trzeci: "Gdańsk";"7"</li></ol>
+<h2>Ograniczenia</h2><ul><li>Do 2 milionów znaków i 500 000 komórek.</li><li>Zagnieżdżone obiekty i tablice zostają w komórce jako tekst JSON.</li><li>Brakujące pole w którymś obiekcie daje pustą komórkę.</li></ul>
+<h2>Typowe błędy</h2><ul><li>Wklejenie pojedynczego obiektu bez nawiasów kwadratowych.</li><li>Zapisanie numerów dłuższych niż 15 cyfr jako liczb. Tracą dokładność, więc trzymaj je jako napisy.</li><li>Otwieranie pliku z przecinkiem w Excelu z polskimi ustawieniami, przez co całość trafia do jednej kolumny.</li></ul>
+<h2>Pytania i odpowiedzi</h2><h3>Dlaczego przed niektórymi wartościami jest apostrof?</h3><p>Napis zaczynający się od =, +, - lub @ arkusz mógłby uznać za formułę. Apostrof temu zapobiega.</p><h3>Czy polskie znaki się zachowają?</h3><p>Pobrany plik ma znacznik UTF-8, który pomaga Excelowi je rozpoznać.</p><h3>Jak zrobić odwrotnie?</h3><p>Skorzystaj z narzędzia CSV na JSON.</p>
+<h3>Czy kolumny zachowają kolejność?</h3><p>Kolumny pojawiają się w kolejności, w jakiej narzędzie pierwszy raz napotyka klucze w kolejnych obiektach. Jeśli zależy Ci na innym układzie, przestaw je potem w arkuszu.</p>
+</div>
 <a class="back" href="/narzedzia/">Zobacz pozostałe narzędzia →</a>
 </section></main>
 <footer class="wrap"><a href="/">← Strona główna</a><a href="/prywatnosc.html">Prywatność</a> © 3EN4ALL</footer>

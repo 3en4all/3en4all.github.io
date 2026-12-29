@@ -7,8 +7,8 @@
 <meta name="description" content="Wygeneruj do 100 identyfikatorów UUID v4 jednocześnie. Bezpłatnie, lokalnie w przeglądarce.">
 <link rel="canonical" href="https://3en4all.com/narzedzia/generator-uuid/">
 <link rel="stylesheet" href="/css/fonts.css">
-<link rel="stylesheet" href="/narzedzia/style.css">
-<script defer src="/narzedzia/app.js"></script>
+<link rel="stylesheet" href="/narzedzia/style.css?v=3">
+<script defer src="/narzedzia/app.js?v=3"></script>
 </head><body data-tool="generator-uuid">
 <header><nav class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3EN4ALL</a><a href="/narzedzia/" class="active">Narzędzia</a><a href="/nauka/">Nauka</a><a class="home" href="/">← Strona główna</a></nav></header>
 <main><section class="wrap detail" data-group="Generatory">
@@ -17,6 +17,15 @@
 <div class="panel"><div id="work"></div><div role="alert" id="error"></div><div role="status" id="status"></div></div>
 <div class="privacy"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v5q0 7-9 11Q3 18 3 11V6z M8 12l3 3 5-6"/></svg> Dane są przetwarzane tylko w tej karcie przeglądarki.</div>
 <h2>Jak korzystać?</h2><p>Wybierz liczbę identyfikatorów. Każdy UUID v4 powstaje lokalnie za pomocą crypto.randomUUID i trafia do osobnego wiersza.</p>
+<div class="guide">
+<h2>Do czego służy</h2><p>UUID to 128-bitowy identyfikator, którego używa się w bazach danych, plikach konfiguracyjnych i testach, gdy potrzebny jest unikalny numer bez centralnego licznika.</p>
+<h2>Jak użyć</h2><ol><li>Wpisz liczbę identyfikatorów od 1 do 100.</li><li>Kliknij „Generuj UUID”.</li><li>Skopiuj listę lub pobierz plik uuid.txt.</li></ol>
+<h2>Przykład krok po kroku</h2><p>Identyfikator w wersji 4 wygląda tak: 3f2b8c14-9a6e-4d21-b7c5-0e8f1a2d6b93.</p><ol><li>Ma 36 znaków: 32 cyfry szesnastkowe i 4 łączniki.</li><li>Grupy liczą 8, 4, 4, 4 i 12 znaków.</li><li>Pierwsza cyfra trzeciej grupy to 4, czyli numer wersji.</li><li>Pozostałe 122 bity są losowe.</li></ol>
+<h2>Ograniczenia</h2><ul><li>Tylko wersja 4. Nie ma wersji 7 z zakodowanym czasem.</li><li>Jednorazowo do 100 sztuk.</li><li>Lista nie jest zapamiętywana.</li></ul>
+<h2>Typowe błędy</h2><ul><li>Traktowanie UUID jako hasła lub tokenu dostępu.</li><li>Ręczne skracanie identyfikatora, co zwiększa ryzyko powtórzeń.</li><li>Liczenie na to, że sortowanie UUID v4 odtworzy kolejność dodawania.</li></ul>
+<h2>Pytania i odpowiedzi</h2><h3>Czy dwa identyfikatory mogą się powtórzyć?</h3><p>Teoretycznie tak, ale przy 122 losowych bitach prawdopodobieństwo jest w zwykłych zastosowaniach pomijalne.</p><h3>Czy wielkość liter ma znaczenie?</h3><p>Cyfry szesnastkowe można zapisać małymi lub wielkimi literami. Trzymaj się jednego zapisu w całym systemie.</p><h3>Czy UUID nadaje się na klucz w bazie?</h3><p>Tak, przy czym losowa kolejność bywa mniej korzystna dla indeksów niż liczby rosnące.</p>
+<h3>Do czego przyda się lista na raz?</h3><p>Na przykład do wypełnienia testowej bazy albo przygotowania identyfikatorów dla kilku rekordów w pliku konfiguracyjnym. Pobrany plik ma po jednym identyfikatorze w wierszu.</p>
+</div>
 <a class="back" href="/narzedzia/">Zobacz pozostałe narzędzia →</a>
 </section></main>
 <footer class="wrap"><a href="/">← Strona główna</a><a href="/prywatnosc.html">Prywatność</a> © 3EN4ALL</footer>

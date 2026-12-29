@@ -7,8 +7,8 @@
 <meta name="description" content="Zamień link lub tekst w kod QR i pobierz go jako PNG. Bezpłatnie, lokalnie w przeglądarce.">
 <link rel="canonical" href="https://3en4all.com/narzedzia/generator-qr/">
 <link rel="stylesheet" href="/css/fonts.css">
-<link rel="stylesheet" href="/narzedzia/style.css">
-<script defer src="/narzedzia/qr.js"></script><script defer src="/narzedzia/app.js"></script>
+<link rel="stylesheet" href="/narzedzia/style.css?v=3">
+<script defer src="/narzedzia/qr.js"></script><script defer src="/narzedzia/app.js?v=3"></script>
 </head><body data-tool="generator-qr">
 <header><nav class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3EN4ALL</a><a href="/narzedzia/" class="active">Narzędzia</a><a href="/nauka/">Nauka</a><a class="home" href="/">← Strona główna</a></nav></header>
 <main><section class="wrap detail" data-group="Generatory">
@@ -17,6 +17,14 @@
 <div class="panel"><div id="work"></div><div role="alert" id="error"></div><div role="status" id="status"></div></div>
 <div class="privacy"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v5q0 7-9 11Q3 18 3 11V6z M8 12l3 3 5-6"/></svg> Dane są przetwarzane tylko w tej karcie przeglądarki.</div>
 <h2>Jak korzystać?</h2><p>Podaj adres z https://, aby telefon rozpoznał odnośnik. Kod jest statyczny i zawiera dokładnie wpisaną treść. Przed drukiem zeskanuj go telefonem.</p>
+<div class="guide">
+<h2>Do czego służy</h2><p>Kod QR pozwala przenieść adres strony z papieru na telefon: na wizytówce, ulotce, naklejce na sprzęcie czy w sali spotkań. Powstaje lokalnie i nie prowadzi przez żaden pośredni adres.</p>
+<h2>Jak użyć</h2><ol><li>Wpisz adres lub tekst.</li><li>Wybierz poziom korekcji błędów.</li><li>Kliknij „Generuj kod QR” i pobierz plik PNG.</li></ol>
+<h2>Przykład krok po kroku</h2><p>Dla przykładowego adresu https://3en4all.com/ i korekcji średniej:</p><ol><li>Adres ma 20 bajtów.</li><li>Mieści się w kodzie o boku 25 modułów.</li><li>Wokół narzędzie dodaje biały margines o szerokości 4 modułów.</li><li>Pobrany obraz ma 924 × 924 px.</li></ol>
+<h2>Ograniczenia</h2><ul><li>Pole przyjmuje do 2953 znaków, a przy wyższej korekcji albo polskich literach zmieści się mniej.</li><li>Kod jest czarno-biały, bez logo w środku.</li><li>Jest statyczny: po wydrukowaniu nie zmienisz adresu, do którego prowadzi.</li></ul>
+<h2>Typowe błędy</h2><ul><li>Adres bez https://, przez co telefon może potraktować go jak zwykły tekst.</li><li>Obcięcie białego marginesu przy projektowaniu ulotki.</li><li>Druk bardzo długiego adresu w małym rozmiarze. Skróć adres albo powiększ kod.</li></ul>
+<h2>Pytania i odpowiedzi</h2><h3>Który poziom korekcji wybrać?</h3><p>Średni wystarcza na czystym wydruku. Wyższy ma sens, gdy kod może się zabrudzić lub zarysować, ale gęstość kodu rośnie.</p><h3>Czy kod kiedyś wygaśnie?</h3><p>Sam kod nie. Przestanie działać użytecznie, jeśli zniknie strona pod zapisanym adresem.</p><h3>Czy mogę zakodować dane sieci Wi-Fi?</h3><p>Możesz wpisać tekst w formacie WIFI:T:WPA;S:nazwa;P:hasło;; rozpoznawanym przez wiele telefonów. Sprawdź skanowanie przed drukiem.</p>
+</div>
 <a class="back" href="/narzedzia/">Zobacz pozostałe narzędzia →</a>
 </section></main>
 <footer class="wrap"><a href="/">← Strona główna</a><a href="/prywatnosc.html">Prywatność</a> © 3EN4ALL</footer>
