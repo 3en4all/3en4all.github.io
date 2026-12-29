@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator VAT netto brutto | 3EN4ALL</title>
+<meta name="description" content="Przelicz netto na brutto i brutto na netto przy stawce VAT 23%, 8%, 5% lub innej. Kwota podatku z dokładnością do grosza.">
+<link rel="canonical" href="https://3en4all.com/kalkulatory/vat-netto-brutto/">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/narzedzia/style.css?v=4">
+<link rel="stylesheet" href="/kalkulatory/style.css?v=3">
+<script defer src="/kalkulatory/app.js?v=3"></script>
+</head><body data-calc="vat-netto-brutto">
+<header><nav class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3EN4ALL</a><a class="active" href="/kalkulatory/">Kalkulatory</a><a href="/narzedzia/">Narzędzia</a><a href="/nauka/">Nauka</a><a class="home" href="/">← Strona główna</a></nav></header>
+<main>
+<section class="wrap detail" data-group="Firma">
+<a class="back" href="/kalkulatory/">← Wszystkie kalkulatory</a>
+<div class="title"><span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 14l6-6M9.500 8.500h.01M14.500 13.500h.01"/></svg></span><h1>VAT netto i brutto</h1></div><p>Przelicz kwotę netto na brutto lub odwrotnie.</p>
+<div class="calc">
+<div class="panel"><div class="bar"><h2>Dane wejściowe</h2><button id="reset">Przywróć przykład</button></div>
+<div class="field"><label for="v0">Kwota</label><div><input id="v0" type="number" step="any" inputmode="decimal" min="0" max="1000000000" value="1000" required><span>zł</span></div></div>
+<div class="field"><label for="v1">Stawka VAT</label><div><input id="v1" type="number" step="any" inputmode="decimal" min="0" max="100" value="23" required><span>%</span></div></div>
+<div class="field"><label for="v2">Kierunek</label><div><select id="v2"><option>Od netto</option><option>Od brutto</option></select></div></div>
+</div>
+<div class="panel results"><small>Wynik na żywo</small><div id="result" aria-live="polite"></div><button id="copy">Kopiuj wynik</button><span id="feedback" role="status"></span></div></div>
+<h2>Jak to liczymy?</h2><p>Od netto: podatek to kwota netto razy stawka, zaokrąglony do grosza, a brutto to suma. Od brutto: netto to brutto podzielone przez 1 plus stawka, zaokrąglone do grosza, a podatek to różnica.</p>
+<div class="guide">
+<h2>Do czego służy</h2><p>Do szybkiego przeliczenia ceny z oferty, paragonu albo cennika, gdy znasz tylko jedną z dwóch kwot.</p>
+<h2>Przykład krok po kroku</h2><ol><li>Od netto: 1000 zł × 23% = 230 zł podatku.</li><li>Brutto: 1000 zł + 230 zł = 1230 zł.</li><li>Od brutto: 1000 zł ÷ 1,23 = 813,01 zł netto.</li><li>Podatek: 1000 zł − 813,01 zł = 186,99 zł.</li></ol>
+<h2>Skąd wziąć dane</h2><p>Stawkę sprawdź na fakturze albo u księgowego. Podstawowa w Polsce to 23%, obniżone to 8% i 5%, a niektóre czynności mają 0% lub zwolnienie.</p>
+<h2>Typowe błędy</h2><ul><li>Liczenie netto przez odjęcie 23% od brutto. Daje to 770 zł zamiast 813,01 zł dla kwoty 1000 zł.</li><li>Przyjęcie stawki 23% dla towaru o innej stawce.</li><li>Sumowanie zaokrągleń z wielu pozycji i porównywanie z fakturą liczoną od sumy.</li></ul>
+<h2>Pytania i odpowiedzi</h2><h3>Czy kalkulator zastępuje księgowego?</h3><p>Nie. Liczy tylko arytmetykę i nie rozstrzyga, jaka stawka obowiązuje.</p><h3>Dlaczego faktura różni się o grosz?</h3><p>Program może liczyć VAT od sumy pozycji albo dla każdej pozycji osobno.</p><h3>Jak wpisać zwolnienie z VAT?</h3><p>Ustaw stawkę 0%. Kwota brutto będzie równa netto.</p>
+</div>
+<h2>Powiązane kalkulatory</h2><div class="row related"><a href="/kalkulatory/zuzycie-pradu/">Zużycie prądu →</a><a href="/kalkulatory/koszt-komputera/">Koszt pracy komputera →</a></div>
+</section></main>
+<footer class="wrap"><a href="/">← Strona główna</a><a href="/prywatnosc.html">Prywatność</a> © 3EN4ALL</footer>
+</body></html>

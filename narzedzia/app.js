@@ -292,5 +292,6 @@ switch(tool){
   case 'licznik-znakow':countText();break;
   case 'porownanie-tekstow':compare();break;
   case 'formatowanie-json':case 'json-csv':dataTool();break;
+  case 'suma-kontrolna':case 'csv-json':case 'usuwanie-metadanych':break; // nowe.js
   default:photos();
 }

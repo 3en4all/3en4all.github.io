@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator czasu pracy na UPS | 3EN4ALL</title>
+<meta name="description" content="Oszacuj czas podtrzymania UPS z obciążenia, napięcia i pojemności akumulatorów oraz sprawności.">
+<link rel="canonical" href="https://3en4all.com/kalkulatory/czas-pracy-ups/">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/narzedzia/style.css?v=4">
+<link rel="stylesheet" href="/kalkulatory/style.css?v=3">
+<script defer src="/kalkulatory/app.js?v=3"></script>
+</head><body data-calc="czas-pracy-ups">
+<header><nav class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3EN4ALL</a><a class="active" href="/kalkulatory/">Kalkulatory</a><a href="/narzedzia/">Narzędzia</a><a href="/nauka/">Nauka</a><a class="home" href="/">← Strona główna</a></nav></header>
+<main>
+<section class="wrap detail" data-group="Energia">
+<a class="back" href="/kalkulatory/">← Wszystkie kalkulatory</a>
+<div class="title"><span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h14v10H4zM21 10v4M11.500 9l-2.500 3h3l-2.500 3"/></svg></span><h1>Czas pracy na UPS</h1></div><p>Oszacuj, jak długo zasilacz awaryjny podtrzyma sprzęt.</p>
+<div class="calc">
+<div class="panel"><div class="bar"><h2>Dane wejściowe</h2><button id="reset">Przywróć przykład</button></div>
+<div class="field"><label for="v0">Obciążenie</label><div><input id="v0" type="number" step="any" inputmode="decimal" min="1" max="100000" value="300" required><span>W</span></div></div>
+<div class="field"><label for="v1">Napięcie jednego akumulatora</label><div><input id="v1" type="number" step="any" inputmode="decimal" min="1" max="1000" value="12" required><span>V</span></div></div>
+<div class="field"><label for="v2">Pojemność jednego akumulatora</label><div><input id="v2" type="number" step="any" inputmode="decimal" min="0.1" max="10000" value="9" required><span>Ah</span></div></div>
+<div class="field"><label for="v3">Liczba akumulatorów</label><div><input id="v3" type="number" step="1" inputmode="decimal" min="1" max="200" value="1" required><span>szt.</span></div></div>
+<div class="field"><label for="v4">Sprawność przetwornicy</label><div><input id="v4" type="number" step="any" inputmode="decimal" min="1" max="100" value="85" required><span>%</span></div></div>
+<div class="field"><label for="v5">Dostępna część pojemności</label><div><input id="v5" type="number" step="any" inputmode="decimal" min="1" max="100" value="50" required><span>%</span></div></div>
+</div>
+<div class="panel results"><small>Wynik na żywo</small><div id="result" aria-live="polite"></div><button id="copy">Kopiuj wynik</button><span id="feedback" role="status"></span></div></div>
+<h2>Jak to liczymy?</h2><p>Energia akumulatorów to napięcie razy pojemność razy ich liczba. Mnożymy ją przez sprawność i dostępną część pojemności, a potem dzielimy przez obciążenie. To przybliżenie, które nie zastępuje tabeli czasów producenta.</p>
+<div class="guide">
+<h2>Do czego służy</h2><p>Sprawdzisz, czy zasilacz awaryjny zdąży podtrzymać router na czas przerwy albo dać serwerowi chwilę na bezpieczne wyłączenie.</p>
+<h2>Przykład krok po kroku</h2><ol><li>Akumulator 12 V i 9 Ah to 108 Wh.</li><li>Po uwzględnieniu sprawności 85% i połowy pojemności zostaje 45,9 Wh.</li><li>45,9 Wh ÷ 300 W = 0,153 godziny.</li><li>To około 9 min 11 s.</li></ol>
+<h2>Skąd wziąć dane</h2><p>Napięcie i pojemność odczytasz z akumulatora lub instrukcji UPS. Obciążenie zmierz miernikiem w gniazdku. Domyślne 50% to ostrożne założenie dla szybkiego rozładowania; przy małym obciążeniu dostępna część bywa większa.</p>
+<h2>Typowe błędy</h2><ul><li>Wpisanie mocy UPS w VA jako obciążenia sprzętu.</li><li>Liczenie na pełną pojemność z etykiety przy dużym poborze.</li><li>Pominięcie zużycia akumulatora. Po kilku latach trzyma krócej niż nowy.</li></ul>
+<h2>Pytania i odpowiedzi</h2><h3>Dlaczego instrukcja podaje inny czas?</h3><p>Producent mierzy konkretny model. Jeśli ma tabelę dla Twojego obciążenia, to ona jest właściwa.</p><h3>Czy połowa obciążenia daje dokładnie dwa razy dłużej?</h3><p>Kalkulator tak przyjmuje. W praktyce akumulator przy mniejszym prądzie oddaje zwykle więcej, więc czas bywa dłuższy.</p><h3>Czy mogę dołożyć większy akumulator?</h3><p>Tylko jeśli producent UPS to dopuszcza. Ładowarka i obudowa mogą nie być na to przygotowane.</p>
+</div>
+<h2>Powiązane kalkulatory</h2><div class="row related"><a href="/kalkulatory/koszt-serwera/">Domowy serwer 24/7 →</a><a href="/kalkulatory/zuzycie-pradu/">Zużycie prądu →</a></div>
+</section></main>
+<footer class="wrap"><a href="/">← Strona główna</a><a href="/prywatnosc.html">Prywatność</a> © 3EN4ALL</footer>
+</body></html>

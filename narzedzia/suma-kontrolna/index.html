@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suma kontrolna SHA-256 pliku online | 3EN4ALL</title>
+<meta name="description" content="Policz sumę SHA-256 pliku w przeglądarce i porównaj z wartością od wydawcy. Plik nie jest wysyłany.">
+<link rel="canonical" href="https://3en4all.com/narzedzia/suma-kontrolna/">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/narzedzia/style.css?v=4">
+<script defer src="/narzedzia/app.js?v=4"></script>
+<script defer src="/narzedzia/nowe.js?v=1"></script>
+</head><body data-tool="suma-kontrolna">
+<header><nav class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3EN4ALL</a><a href="/narzedzia/" class="active">Narzędzia</a><a href="/nauka/">Nauka</a><a class="home" href="/">← Strona główna</a></nav></header>
+<main><section class="wrap detail" data-group="Dane">
+<a class="back" href="/narzedzia/">← Wszystkie narzędzia</a>
+<div class="title"><span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg></span><h1>Suma kontrolna SHA-256</h1></div><p>Policz SHA-256 pliku i porównaj z sumą od wydawcy.</p>
+<div class="panel"><div id="work"></div><div role="alert" id="error"></div><div role="status" id="status"></div></div>
+<div class="privacy"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v5q0 7-9 11Q3 18 3 11V6z M8 12l3 3 5-6"/></svg> Dane są przetwarzane tylko w tej karcie przeglądarki.</div>
+<div class="guide">
+<h2>Do czego służy</h2><p>Suma kontrolna to skrót zawartości pliku. Jeśli pobierasz instalator, obraz systemu albo kopię zapasową i wydawca podaje SHA-256, możesz sprawdzić, czy dotarł do Ciebie ten sam plik.</p>
+<h2>Jak użyć</h2><ol><li>Wybierz plik z dysku.</li><li>Wklej sumę podaną przez wydawcę, jeśli ją masz.</li><li>Odczytaj komunikat o zgodności albo skopiuj sumę.</li></ol>
+<h2>Przykład krok po kroku</h2><p>Przycisk „Wstaw przykład” liczy sumę napisu 3EN4ALL (7 bajtów):</p><ol><li>Wynik to 7c8627cc1db2534c909b5faf327df50858b57cccc932842a1b5f02a6541441c2.</li><li>Ma 64 znaki szesnastkowe, czyli 256 bitów.</li><li>Zmiana choćby jednej litery w źródle daje zupełnie inny ciąg.</li><li>Ta sama zawartość zawsze daje ten sam wynik, niezależnie od nazwy pliku.</li></ol>
+<h2>Ograniczenia</h2><ul><li>Plik do 500 MB, bo przeglądarka wczytuje go w całości do pamięci.</li><li>Obsługiwany jest tylko SHA-256. Sum MD5 i SHA-1 narzędzie nie liczy.</li><li>Wymaga strony otwartej przez HTTPS.</li></ul>
+<h2>Typowe błędy</h2><ul><li>Porównywanie sumy z innym algorytmem niż SHA-256.</li><li>Pobranie sumy z tego samego niepewnego miejsca co plik. Najlepiej weź ją ze strony wydawcy.</li><li>Uznanie zgodnej sumy za dowód, że program jest bezpieczny. Potwierdza tylko, że plik jest identyczny z opisanym.</li></ul>
+<h2>Pytania i odpowiedzi</h2><h3>Sumy się różnią. Co zrobić?</h3><p>Nie uruchamiaj pliku. Pobierz go ponownie z oficjalnej strony i porównaj jeszcze raz.</p><h3>Czy w Windows mogę to zrobić bez strony?</h3><p>Tak, w PowerShell poleceniem Get-FileHash. Wielkość liter w wyniku nie ma znaczenia.</p><h3>Czy plik opuszcza komputer?</h3><p>Nie. Sumę liczy przeglądarka na Twoim urządzeniu.</p>
+</div>
+<h2>Powiązane narzędzia</h2><div class="row related"><a href="/narzedzia/porownanie-tekstow/">Porównywarka tekstów →</a><a href="/narzedzia/generator-hasel/">Generator haseł →</a></div>
+<a class="back" href="/narzedzia/">Zobacz pozostałe narzędzia →</a>
+</section></main>
+<footer class="wrap"><a href="/">← Strona główna</a><a href="/prywatnosc.html">Prywatność</a> © 3EN4ALL</footer>
+</body></html>

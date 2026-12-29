@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator pojemności RAID 0, 1, 5, 6 i 10 | 3EN4ALL</title>
+<meta name="description" content="Kalkulator pojemności RAID 0, 1, 5, 6 i 10: miejsce użytkowe w TB i TiB oraz odporność na awarie dysków.">
+<link rel="canonical" href="https://3en4all.com/kalkulatory/pojemnosc-raid/">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/narzedzia/style.css?v=4">
+<link rel="stylesheet" href="/kalkulatory/style.css?v=3">
+<script defer src="/kalkulatory/app.js?v=3"></script>
+</head><body data-calc="pojemnosc-raid">
+<header><nav class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3EN4ALL</a><a class="active" href="/kalkulatory/">Kalkulatory</a><a href="/narzedzia/">Narzędzia</a><a href="/nauka/">Nauka</a><a class="home" href="/">← Strona główna</a></nav></header>
+<main>
+<section class="wrap detail" data-group="Sprzęt">
+<a class="back" href="/kalkulatory/">← Wszystkie kalkulatory</a>
+<div class="title"><span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/></svg></span><h1>Pojemność RAID</h1></div><p>Sprawdź, ile miejsca zostanie z dysków w macierzy.</p>
+<div class="calc">
+<div class="panel"><div class="bar"><h2>Dane wejściowe</h2><button id="reset">Przywróć przykład</button></div>
+<div class="field"><label for="v0">Liczba dysków</label><div><input id="v0" type="number" step="1" inputmode="decimal" min="2" max="100" value="4" required><span>szt.</span></div></div>
+<div class="field"><label for="v1">Pojemność jednego dysku</label><div><input id="v1" type="number" step="any" inputmode="decimal" min="0.001" max="100000" value="8" required><select aria-label="Jednostka dla pola Pojemność jednego dysku"><option>TB</option><option>GB</option></select></div></div>
+<div class="field"><label for="v2">Poziom RAID</label><div><select id="v2"><option>RAID 5</option><option>RAID 0</option><option>RAID 1</option><option>RAID 6</option><option>RAID 10</option></select></div></div>
+</div>
+<div class="panel results"><small>Wynik na żywo</small><div id="result" aria-live="polite"></div><button id="copy">Kopiuj wynik</button><span id="feedback" role="status"></span></div></div>
+<h2>Jak to liczymy?</h2><p>RAID 0 sumuje wszystkie dyski. RAID 1 ma pojemność jednego. RAID 5 traci na nadmiarowość jeden dysk, RAID 6 dwa, a RAID 10 połowę. Przyjmujemy dyski o równej pojemności. TB to bilion bajtów, TiB to 2 do potęgi 40 bajtów.</p>
+<div class="guide">
+<h2>Do czego służy</h2><p>Przed zakupem dysków do NAS-a lub serwera sprawdzisz, ile miejsca faktycznie dostaniesz i ile dysków może przestać działać.</p>
+<h2>Przykład krok po kroku</h2><ol><li>Cztery dyski po 8 TB to razem 32 TB.</li><li>RAID 5 przeznacza pojemność jednego dysku na nadmiarowość, czyli 8 TB.</li><li>Zostają 24 TB.</li><li>System pokaże to jako około 21,828 TiB.</li><li>Macierz przetrwa awarię jednego dysku.</li></ol>
+<h2>Skąd wziąć dane</h2><p>Pojemność przepisz z etykiety lub karty katalogowej dysku. Przy różnych dyskach klasyczny RAID liczy wszystkie jak najmniejszy, więc wpisz pojemność najmniejszego.</p>
+<h2>Typowe błędy</h2><ul><li>Traktowanie RAID jako kopii zapasowej. Nie chroni przed skasowaniem plików, włamaniem ani pożarem.</li><li>Zdziwienie, że system pokazuje mniejszą liczbę niż pudełko. Różnica wynika z jednostek.</li><li>Planowanie bez miejsca na system plików i migawki.</li></ul>
+<h2>Pytania i odpowiedzi</h2><h3>Czy wynik uwzględnia system plików?</h3><p>Nie. System plików i ustawienia NAS zajmą jeszcze część miejsca.</p><h3>Dlaczego RAID 10 gwarantuje tylko jeden dysk?</h3><p>Może przetrwać więcej awarii, jeśli trafią w różne pary. Awaria obu dysków z jednej pary niszczy macierz.</p><h3>Czy to działa dla RAIDZ?</h3><p>Pojemność RAIDZ1 i RAIDZ2 jest zbliżona do RAID 5 i 6, ale ZFS ma własne narzuty.</p>
+</div>
+<h2>Powiązane kalkulatory</h2><div class="row related"><a href="/kalkulatory/koszt-serwera/">Domowy serwer 24/7 →</a><a href="/kalkulatory/czas-pracy-ups/">Czas pracy na UPS →</a></div>
+</section></main>
+<footer class="wrap"><a href="/">← Strona główna</a><a href="/prywatnosc.html">Prywatność</a> © 3EN4ALL</footer>
+</body></html>

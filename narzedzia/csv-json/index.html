@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konwerter CSV na JSON online | 3EN4ALL</title>
+<meta name="description" content="Konwertuj CSV na JSON w przeglądarce: średnik, przecinek lub tabulator, pliki UTF-8 i Windows-1250.">
+<link rel="canonical" href="https://3en4all.com/narzedzia/csv-json/">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/narzedzia/style.css?v=4">
+<script defer src="/narzedzia/app.js?v=4"></script>
+<script defer src="/narzedzia/nowe.js?v=1"></script>
+</head><body data-tool="csv-json">
+<header><nav class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3EN4ALL</a><a href="/narzedzia/" class="active">Narzędzia</a><a href="/nauka/">Nauka</a><a class="home" href="/">← Strona główna</a></nav></header>
+<main><section class="wrap detail" data-group="Dane">
+<a class="back" href="/narzedzia/">← Wszystkie narzędzia</a>
+<div class="title"><span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 10h16M4 15h16M10 4v16"/></svg></span><h1>CSV na JSON</h1></div><p>Zamień tabelę z arkusza w listę obiektów JSON.</p>
+<div class="panel"><div id="work"></div><div role="alert" id="error"></div><div role="status" id="status"></div></div>
+<div class="privacy"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v5q0 7-9 11Q3 18 3 11V6z M8 12l3 3 5-6"/></svg> Dane są przetwarzane tylko w tej karcie przeglądarki.</div>
+<div class="guide">
+<h2>Do czego służy</h2><p>Narzędzie przydaje się przy imporcie danych z arkusza do aplikacji, skryptu albo API. Pierwszy wiersz staje się nazwami pól, a każdy następny jednym obiektem.</p>
+<h2>Jak użyć</h2><ol><li>Wybierz plik CSV albo wklej dane.</li><li>Sprawdź separator i kodowanie. Jeśli polskie litery są zniekształcone, wybierz Windows-1250.</li><li>Kliknij „Konwertuj na JSON”, potem skopiuj wynik lub pobierz plik.</li></ol>
+<h2>Przykład krok po kroku</h2><p>Przykład pod przyciskiem ma średniki i włączoną zamianę liczb:</p><ol><li>Wejście: miasto;liczba;kod, a niżej Łódź;12;007 oraz Gdańsk;7;010.</li><li>Powstają 2 rekordy.</li><li>Pole liczba staje się liczbą 12 i 7.</li><li>Pole kod zostaje napisem „007” i „010”, bo zaczyna się od zera.</li></ol>
+<h2>Ograniczenia</h2><ul><li>Plik do 5 MB i do 2 milionów znaków.</li><li>Daty i kwoty z przecinkiem dziesiętnym zostają napisami.</li><li>Pusty nagłówek dostaje nazwę kolumna z numerem, a powtórzony dopisek z numerem kolumny.</li></ul>
+<h2>Typowe błędy</h2><ul><li>Zły separator, przez co cały wiersz ląduje w jednym polu.</li><li>Włączona zamiana liczb dla identyfikatorów, które mają być tekstem.</li><li>Plik z dodatkowym tytułem nad wierszem nagłówków.</li></ul>
+<h2>Pytania i odpowiedzi</h2><h3>Czy pole może zawierać średnik lub nowy wiersz?</h3><p>Tak, jeśli jest ujęte w cudzysłów. Arkusze robią to same przy zapisie do CSV.</p><h3>Czy mogę wgrać plik XLSX?</h3><p>Nie. Zapisz arkusz jako CSV i dopiero wtedy wybierz plik.</p><h3>Co z wierszem, który ma za dużo pól?</h3><p>Narzędzie zatrzyma się i poda jego numer, licząc wiersz nagłówków jako pierwszy.</p>
+</div>
+<h2>Powiązane narzędzia</h2><div class="row related"><a href="/narzedzia/json-csv/">JSON na CSV →</a><a href="/narzedzia/formatowanie-json/">Formatowanie JSON →</a></div>
+<a class="back" href="/narzedzia/">Zobacz pozostałe narzędzia →</a>
+</section></main>
+<footer class="wrap"><a href="/">← Strona główna</a><a href="/prywatnosc.html">Prywatność</a> © 3EN4ALL</footer>
+</body></html>
