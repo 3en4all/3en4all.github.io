@@ -1,0 +1,10 @@
+.advice{padding-block:clamp(36px,5vw,64px)}
+.advice .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 48px}
+.advice h2{font-size:clamp(23px,2.4vw,30px);line-height:1.2;margin:28px 0 14px}
+.advice h3{font-size:18px;line-height:1.3;margin:20px 0 6px}
+.advice ul{margin:0;padding-left:22px;color:var(--muted)}
+.advice li{margin:8px 0}
+.advice p{margin:0;max-width:75ch;color:var(--muted)}
+.advice .related{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:24px}
+.advice .related a{font-weight:600}
+.advice li::before{content:none}
