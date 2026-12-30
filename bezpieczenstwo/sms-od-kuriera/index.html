@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fałszywy SMS od kuriera | 3EN4ALL</title>
+<meta name="description" content="Sprawdź dopłatę do przesyłki i zgłoś podejrzany SMS na 8080.">
+<link rel="canonical" href="https://3en4all.com/bezpieczenstwo/sms-od-kuriera/">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/narzedzia/style.css?v=4">
+<link rel="stylesheet" href="/bezpieczenstwo/style.css?v=3">
+<script defer src="/bezpieczenstwo/app.js"></script>
+</head><body data-guide="sms-od-kuriera">
+<header><nav class="wrap"><a class="brand" href="/"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>3EN4ALL</a><a class="active" href="/bezpieczenstwo/">Bezpieczeństwo</a><a href="/narzedzia/">Narzędzia</a><a href="/nauka/">Nauka</a><a class="home" href="/">← Strona główna</a></nav></header>
+<main>
+<article class="wrap guide" data-group="Oszustwa">
+<a class="back" href="/bezpieczenstwo/">← Wszystkie poradniki</a>
+<div class="tag"><span class="icon"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg></span><small>Oszustwa</small></div>
+<h1>Fałszywy SMS od kuriera</h1><p class="leadtext">„Brakuje numeru mieszkania. Popraw adres do 18.00, inaczej paczka wróci do nadawcy”. Nawet jeśli czekasz na paczkę, sprawdź jej status poza wiadomością.</p>
+<div class="columns"><div class="steps"><section><h2><span>01</span>Sprawdź zamówienie u źródła</h2><p>Otwórz historię zakupów w sklepie. Porównaj przewoźnika i numer przesyłki z informacjami w oficjalnej aplikacji kurierskiej. Jeśli przesyłki nie widać, skontaktuj się ze sklepem przez konto, na którym powstało zamówienie.</p></section>
+<section><h2><span>02</span>Zwróć uwagę na zmianę celu</h2><p>Wiadomość mówi o adresie, lecz formularz żąda numeru karty, daty ważności i kodu zabezpieczającego? Przerwij. Mała kwota dopłaty może odwracać uwagę od tego, jakie dane przekazujesz. Nazwa nadawcy i miejsce SMS-a w wątku wcześniejszych powiadomień nie potwierdzają jego autentyczności.</p></section>
+<section><h2><span>03</span>Przekaż oryginał do CERT Polska</h2><p>W Polsce użyj funkcji przekazania wiadomości i wyślij SMS zawierający podejrzany link na numer 8080. Zachowaj treść wraz z adresem strony. Jeśli telefon nie pozwala przekazać SMS-a, skorzystaj z formularza zgłoszenia incydentu.</p></section>
+
+<section><h2>Czego nie robić</h2><ul><li>Nie otwieraj linku, żeby sprawdzić, czy paczka istnieje.</li><li>Nie instaluj aplikacji z pliku wskazanego w SMS-ie.</li><li>Nie przepisuj kodu z banku do formularza dopłaty.</li></ul></section>
+<section><h2>Na przyszłość</h2><p>Zainstaluj aplikacje przewoźników ze sklepu systemowego i tam śledź przesyłki. Uprzedź domowników, którzy odbierają paczki, jak wygląda taka próba.</p></section>
+<details><summary>Czy prawdziwe SMS-y w tym samym wątku wystarczą?</summary><p>Nie. Telefon może połączyć wiadomości na podstawie wyświetlanej nazwy nadawcy. Zweryfikuj konkretną przesyłkę w aplikacji przewoźnika.</p></details>
+<details><summary>Link został otwarty, ale nic nie wpisano. Czy to wystarczy zamknąć?</summary><p>Zamknij kartę i sprawdź, czy nic się nie pobrało ani nie zainstalowało. Zachowaj SMS do zgłoszenia.</p></details>
+<details><summary>Dopłata wynosiła tylko kilka złotych. Czy to problem?</summary><p>Tak, jeśli zostały podane dane karty lub kod. Kwota na ekranie mogła być inna niż ta zatwierdzana w banku. Zadzwoń do banku.</p></details>
+<section class="refs"><h2>Źródła i instrukcje</h2><ul><li><a href="https://moje.cert.pl/komunikaty/2025/68/nieudana-proba-dostarczenia-przesylki-brakujace-dane-uwazaj-na-oszustow/" rel="noreferrer">CERT Polska · Fałszywe wiadomości o przesyłce ↗</a></li><li><a href="https://cert.pl/kontakt/" rel="noreferrer">CERT Polska · Kanały zgłoszeń ↗</a></li><li><a href="https://wiedza.cert.pl/sciezki-postepowania/wycieki-danych/" rel="noreferrer">CERT Polska · Po wycieku danych ↗</a></li></ul></section></div>
+<aside><div class="panel"><div class="checktitle"><h2>Lista kontrolna</h2><output aria-live="polite">0/3</output></div>
+<progress max="3" value="0" aria-label="Postęp listy"></progress>
+<label><input type="checkbox" autocomplete="off">Status paczki sprawdzony poza SMS-em</label><label><input type="checkbox" autocomplete="off">Dane karty pozostały prywatne lub bank został powiadomiony</label><label><input type="checkbox" autocomplete="off">Podejrzany SMS przekazany na 8080</label><button id="reset">Wyczyść zaznaczenia</button></div>
+<div class="links"><a class="report" href="https://incydent.cert.pl/" rel="noreferrer">Zgłoś incydent do CERT Polska ↗</a></div><h2>Czytaj dalej</h2><div class="links"><a href="/bezpieczenstwo/podejrzany-link/">Podejrzany link. Co zrobić po kliknięciu? →</a><a href="/bezpieczenstwo/falszywy-sklep/">Jak rozpoznać fałszywy sklep? →</a></div></aside></div>
+</article></main>
+<footer class="wrap"><a href="/">← Strona główna</a><a href="/prywatnosc.html">Prywatność</a> © 3EN4ALL</footer>
+</body></html>
