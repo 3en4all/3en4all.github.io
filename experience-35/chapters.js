@@ -2,6 +2,7 @@ const chapters=(()=>{
  const names={sprzeciw:'Sprzeciw',portfolio:'Portfolio','dla-firm':'Dla firm','o-mnie':'O mnie',kontakt:'Kontakt'}
  const colors={sprzeciw:'#a1251d',portfolio:'#ffb06e','dla-firm':'#00654c','o-mnie':'#8c361a',kontakt:'#c4afff'}
  const services=[
+  ['ksef','KSeF na start','Zaczynam wystawiać faktury w KSeF','Zaloguj się i wystaw pierwszą fakturę z moją pomocą. Pracujemy zdalnie, przy Twoim komputerze.'],
   ['automatyzacja-excel','Automatyzacja Excela','Scalam arkusze i przygotowuję raporty','Połącz pliki i przygotuj powtarzalny raport bez ręcznego przepisywania wierszy.'],
   ['automatyzacja-n8n','Automatyzacja n8n','Przenoszę dane pomiędzy aplikacjami','Połącz formularze, pocztę i systemy firmowe w jeden przepływ zadań.'],
   ['baza-wiedzy-ai','Baza wiedzy AI','Szukam odpowiedzi w dokumentach','Przeszukuj instrukcje i procedury za pomocą pytań w języku naturalnym.'],
@@ -10,6 +11,7 @@ const chapters=(()=>{
   ['rezerwacje-online','Rezerwacje online','Ustalam terminy z klientami','Pokaż klientom wolne terminy i ułatw im wybór spotkania.'],
   ['rolki-z-podcastu','Rolki z podcastu','Wycinam fragmenty długich nagrań','Przygotuj krótkie pionowe fragmenty z napisami do publikacji w mediach społecznościowych.']
  ]
+ const servicePath=slug=>slug==='ksef'?'/ksef.html':'/uslugi/'+slug+'/'
  const branches=[['biur-nieruchomosci','Biura nieruchomości'],['biur-rachunkowych','Biura rachunkowe'],['firm-remontowych','Firmy remontowe'],['firm-transportowych','Transport'],['sklepow-internetowych','Sklepy internetowe']]
  const gallery=[
   ['Nauka','Układ Słoneczny','../nauka/solar.webp','/nauka/uklad-sloneczny/','Porównaj ruch planet na orbitach wokół Słońca.'],
@@ -131,10 +133,11 @@ const chapters=(()=>{
   <div class="finder"><div><h2>Co zajmuje Ci czas?</h2>
   <div class="problems">${services.map(([,title,problem],i)=>`<button data-problem="${i}">${problem} <span>→</span></button>`).join('')}</div></div>
   <div class="solution" aria-live="polite"></div></div>
-  <h2>Usługi</h2><div class="serviceGrid">${services.map(([slug,title])=>link(title,'/uslugi/'+slug+'/')).join('')}</div>
+  <h2>Usługi</h2><div class="serviceGrid">${services.map(([slug,title])=>link(title,servicePath(slug))).join('')}</div>
   <h2>Branże</h2><div class="serviceGrid">${branches.map(([slug,title])=>link(title,'/dla/'+slug+'/')).join('')}</div>`
   const choices=page.querySelectorAll('[data-problem]')
   const examples=[
+   ['Kalkulator VAT netto i brutto','/kalkulatory/vat-netto-brutto/'],
    ['Konwerter JSON do CSV','/narzedzia/json-csv/'],
    ['Job Scout · praca z pocztą','#projekt/job-scout'],
    ['Przeszukiwanie dokumentów','#projekt/rag'],
@@ -143,12 +146,12 @@ const chapters=(()=>{
    ['Oferta dla biur nieruchomości','/dla/biur-nieruchomosci/'],
    ['ContentPipeline · montaż','#projekt/content-pipeline']
   ]
-  const prompts=['Ile plików łączysz i jakie kolumny powinien zawierać raport?','Co rozpoczyna zadanie i w którym systemie ma pojawić się wynik?','Jakie dokumenty przeszukujesz i o co pytasz najczęściej?','Z jakiego formatu korzysta dostawca i jak często zmienia ceny?','Co wpływa na cenę i kiedy obowiązuje rabat?','Ile osób obsługuje kalendarz i jak długo trwa spotkanie?','Jak długi jest odcinek i ile klipów chcesz z niego uzyskać?']
+  const prompts=['Czym zajmuje się firma i czy wystawiała już fakturę w KSeF?','Ile plików łączysz i jakie kolumny powinien zawierać raport?','Co rozpoczyna zadanie i w którym systemie ma pojawić się wynik?','Jakie dokumenty przeszukujesz i o co pytasz najczęściej?','Z jakiego formatu korzysta dostawca i jak często zmienia ceny?','Co wpływa na cenę i kiedy obowiązuje rabat?','Ile osób obsługuje kalendarz i jak długo trwa spotkanie?','Jak długi jest odcinek i ile klipów chcesz z niego uzyskać?']
   function choose(i){
    const [slug,title,,desc]=services[i]
    for(const b of choices)b.setAttribute('aria-pressed',+b.dataset.problem===i)
-   page.querySelector('.solution').innerHTML=`<div class="eyebrow">Propozycja · 0${i+1} / 07</div><h2>${title}</h2><p>${desc}</p><p><strong>Na początek</strong> · ${prompts[i]}</p>
-   <div class="resources">${link('Zobacz usługę','/uslugi/'+slug+'/')}<a data-topic="${title}" href="#kontakt">Zapytaj o usługę →</a></div><div class="relatedWork"><small>Powiązane materiały</small>${link(...examples[i])}</div>`
+   page.querySelector('.solution').innerHTML=`<div class="eyebrow">Propozycja · 0${i+1} / 0${services.length}</div><h2>${title}</h2><p>${desc}</p><p><strong>Na początek</strong> · ${prompts[i]}</p>
+   <div class="resources">${link('Zobacz usługę',servicePath(slug))}<a data-topic="${title}" href="#kontakt">Zapytaj o usługę →</a></div><div class="relatedWork"><small>Powiązane materiały</small>${link(...examples[i])}</div>`
   }
   choose(state.problem||0)
   for(const button of choices)button.onclick=()=>{
