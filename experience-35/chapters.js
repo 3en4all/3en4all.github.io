@@ -180,7 +180,7 @@ const chapters=(()=>{
   const options=['Współpraca','Inicjatywa społeczna','Pytanie o aplikację','Portfolio','Inna sprawa',...services.map(s=>s[1])]
   const topic=options.includes(state.topic)?state.topic:options[0]
   page.innerHTML=heading('06','Porozmawiajmy','Opisz, co chcesz stworzyć albo które zadanie zajmuje Ci za dużo czasu. Możesz skopiować adres i przygotować szkic wiadomości.',emblem)+`
-  <div class="contactGrid"><div><div class="eyebrow">E-mail</div><strong id="mail">kontakt@3en4all.com</strong>
+  <div class="contactGrid"><div><div class="eyebrow">E-mail</div><a id="mail" href="mailto:kontakt@3en4all.com">kontakt@3en4all.com</a>
   <button class="action" id="copyMail">Kopiuj adres</button><div id="copyStatus" role="status"></div>
   <div class="profiles"><a href="https://github.com/3en4all" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
   <a href="https://www.youtube.com/channel/UCcNvOYChIgAp_27uBIA1iDA" target="_blank" rel="noopener noreferrer">YouTube PL ↗</a><a href="https://www.youtube.com/channel/UCOTvg7Vh9vxxj1EGTAKXRYw" target="_blank" rel="noopener noreferrer">YouTube EN ↗</a>
@@ -189,11 +189,12 @@ const chapters=(()=>{
   <label>Cel kontaktu<select id="purpose">${options.map(o=>`<option ${o===topic?'selected':''}>${esc(o)}</option>`).join('')}</select></label>
   <label>Temat<input id="subject" readonly></label>
   <label>Treść<textarea id="message" rows="3" maxlength="800" spellcheck="false" autocomplete="off" placeholder="Opisz swój pomysł"></textarea></label>
-  <output id="remaining" for="message">0 / 800</output><p>Skopiuj tekst do swojej poczty przed wyjściem z działu. Szkic nie jest wysyłany.</p>
-  <button id="previewMessage" class="action">Podgląd wiadomości ↗</button></div></div>`
+  <output id="remaining" for="message">0 / 800</output><p>Przycisk „Otwórz w poczcie” przenosi temat i treść do Twojego programu pocztowego. Ta strona nie wysyła szkicu.</p>
+  <div class="composeActions"><a id="mailDraft" class="action">Otwórz w poczcie ↗</a><button id="previewMessage" class="action">Podgląd wiadomości ↗</button></div></div></div>`
   const select=page.querySelector('#purpose'),subject=page.querySelector('#subject'),body=page.querySelector('#message')
-  body.oninput=()=>{page.querySelector("#remaining").textContent=body.value.length+" / 800"}
-  select.onchange=()=>{state.topic=select.value;subject.value='3en4all · '+select.value;body.placeholder=services.some(s=>s[1]===select.value)?"Jak dziś wykonujesz to zadanie? Co chcesz usprawnić?":"Opisz swój pomysł bez danych osobowych"}
+  const draft=()=>{page.querySelector('#mailDraft').href='mailto:kontakt@3en4all.com?subject='+encodeURIComponent(subject.value)+(body.value?'&body='+encodeURIComponent(body.value.replace(/\n/g,'\r\n')):'')}
+  body.oninput=()=>{page.querySelector("#remaining").textContent=body.value.length+" / 800";draft()}
+  select.onchange=()=>{state.topic=select.value;subject.value='3en4all · '+select.value;body.placeholder=services.some(s=>s[1]===select.value)?"Jak dziś wykonujesz to zadanie? Co chcesz usprawnić?":"Opisz swój pomysł bez danych osobowych";draft()}
   select.onchange()
   page.querySelector('#copyMail').onclick=async()=>{
    const address=page.querySelector('#mail'),feedback=page.querySelector('#copyStatus')

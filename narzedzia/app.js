@@ -12,7 +12,7 @@ function catalogue(){
     const words=norm(field.value.trim()).split(/\s+/);
     let count=0;
     for(const card of cards){
-      const text=norm(card.textContent+' '+card.pathname);
+      const text=norm(card.textContent+' '+card.pathname+' '+(card.dataset.keywords||''));
       card.hidden=(category!=='Wszystkie'&&card.dataset.group!==category)||!words.every(w=>text.includes(w));
       if(!card.hidden) count++;
     }

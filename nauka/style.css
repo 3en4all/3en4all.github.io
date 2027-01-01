@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{color-scheme:dark;--a:#76efea;--line:#243346;--dim:#b3c2d4}
+:root{--orbit:url(orbit.webp);color-scheme:dark;--a:#76efea;--line:#243346;--dim:#b3c2d4}
 body{margin:0;background:#060c17;color:#f5f8ff;font:16px/1.5 "Segoe UI",Arial,sans-serif}
 .wrap{width:min(1180px,88%);margin:auto}
 a{color:inherit;text-decoration:none}
@@ -18,7 +18,8 @@ nav{min-height:76px;font-weight:600;font-size:15px;gap:28px}
 .links{gap:34px;margin:auto}
 .home{color:var(--dim);font-size:14px}
 #lang,.card b{border-radius:8px;padding:6px 11px;font:13px 'JetBrains Mono',monospace}
-.hero{position:relative;isolation:isolate;background:linear-gradient(90deg,#030915ed 1%,#040c1899 33%,transparent 62%),url(orbit.webp) center 51%/cover;overflow:hidden;border-bottom:1px solid var(--line)}
+@media(max-width:760px){:root{--orbit:url(orbitSmall.webp)}}
+.hero{position:relative;isolation:isolate;background:linear-gradient(90deg,#030915ed 1%,#040c1899 33%,transparent 62%),var(--orbit) center 51%/cover;overflow:hidden;border-bottom:1px solid var(--line)}
 #stars{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .hero .wrap{padding:clamp(58px,5.9vw,102px) 0}
 small,i{font:12px/1.5 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:2px}
@@ -57,7 +58,7 @@ input[type=range]{display:block;width:100%;padding:0;accent-color:var(--a);curso
 @media(max-width:760px){
 nav{flex-wrap:wrap;gap:10px;padding:12px 0}.brand{font-size:18px;gap:5px}.brand svg{width:30px}.home{margin-left:auto;font-size:12px}
 .links{order:4;width:100%;justify-content:space-around;font-size:14px}
-.hero{background:linear-gradient(0deg,#060c17 46%,transparent 77%),url(orbit.webp) 79% -1vw/165% auto no-repeat}
+.hero{background:linear-gradient(0deg,#060c17 46%,transparent 77%),var(--orbit) 79% -1vw/165% auto no-repeat}
 .hero .wrap{padding:54vw 0 36px}.hero p{max-width:460px}h1{font-size:clamp(39px,11vw,62px)}
 .cards{grid-template-columns:1fr;gap:20px}section{padding:36px 0}
 #list a:not([hidden]){grid-template-columns:1fr auto;font-size:18px}i{grid-column:1/-1}
@@ -71,7 +72,7 @@ nav{flex-wrap:wrap;gap:10px;padding:12px 0}.brand{font-size:18px;gap:5px}.brand 
 @media(max-width:760px){.hero .wrap{padding-top:62vw}}
 
 #list a:not([hidden]){grid-template-columns:130px 1fr auto;grid-template-rows:auto auto;gap:4px 24px;transition:background .25s}
-#list a::before{content:'';grid-row:1/3;align-self:center;aspect-ratio:5/3;width:100%;border-radius:11px;background:var(--thumb,url(orbit.webp)) center/cover}
+#list a::before{content:'';grid-row:1/3;align-self:center;aspect-ratio:5/3;width:100%;border-radius:11px;background:var(--thumb,var(--orbit)) center/cover}
 #list a:hover{background:#101f3399}
 #list i{grid-column:2;align-self:end;font-size:11px}
 #list a>span{align-self:start}
@@ -83,7 +84,7 @@ nav{flex-wrap:wrap;gap:10px;padding:12px 0}.brand{font-size:18px;gap:5px}.brand 
 #list a[href$="ukryta-symetria.html"]{--thumb:url(symmetry.svg)}
 #list a[href$="zegar-pulsara.html"]{--thumb:url(pulse.webp)}
 #list a[href$="uklad-sloneczny-w-ruchu.html"]{--thumb:url(solar.webp)}
-#quiz{margin-top:42px;padding:clamp(22px,4vw,50px);border:1px solid #335471;border-radius:20px;background:linear-gradient(90deg,#0b192c 20%,#071324ed 56%,#05102044),url(orbit.webp) center/cover}
+#quiz{margin-top:42px;padding:clamp(22px,4vw,50px);border:1px solid #335471;border-radius:20px;background:linear-gradient(90deg,#0b192c 20%,#071324ed 56%,#05102044),var(--orbit) center/cover}
 #question,#answer{max-width:68%}
 @media(max-width:760px){
 #list a:not([hidden]){grid-template-columns:78px 1fr auto;gap:5px 12px;font-size:16px}

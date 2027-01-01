@@ -81,11 +81,17 @@ resize()
 addEventListener('resize',resize)
 addEventListener('scroll',()=>dirty=true,{passive:true})
 const photos=[...document.querySelectorAll('.gallery a')]
+// Gallery images wait for the first scroll, so they do not delay the opening screen.
+let waiting=[...document.querySelectorAll('.gallery img[data-src]')]
 const rail=[...document.querySelectorAll('.rail button')]
 const navLinks=[...nav.querySelectorAll('button')]
 const day=[2,4,5]
 function layout(dt){
  const target=clamp(scrollY/(6*unit))*6
+ if(waiting.length&&target>.02){
+  for(const img of waiting)img.src=img.dataset.src
+  waiting=[]
+ }
  pos=motion&&Math.abs(target-pos)>.001?mix(pos,target,1-Math.exp(-Math.max(1,dt)/53)):target
  current=Math.round(pos)
  const i=Math.floor(pos),j=Math.min(i+1,6)

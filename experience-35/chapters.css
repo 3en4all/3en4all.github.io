@@ -102,14 +102,14 @@ main.moving ~ #hub .work:hover :is(img,svg){transform:translateY(var(--shift,0%)
 .contactLogo svg:nth-child(3){--ox:0%;--oy:54%}
 main.moving ~ #hub .contactLogo svg{animation:join .86s cubic-bezier(.18,.73,.22,1) both}
 @keyframes join{from{transform:translate(var(--ox),var(--oy)) rotate(-20deg);opacity:0}}
-#mail{display:block;font-size:clamp(22px,3.1vw,54px);letter-spacing:-.055em;margin:16px 0 24px;user-select:all}
+#mail{display:block;font-weight:700;font-size:clamp(22px,3.1vw,54px);letter-spacing:-.055em;margin:16px 0 24px;user-select:all}
 #copyStatus{min-height:32px;padding:10px 0;color:var(--tone)}
 .profiles{justify-content:flex-start;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px;margin-top:12px}
 .compose{padding:26px;background:#151529;border:1px solid var(--line);border-radius:16px;min-width:0}
 .compose label{display:grid;gap:8px;margin:17px 0;font-size:14px}
 #hub .compose :is(select,input,textarea){border:1px solid #ffffff36;border-radius:7px;background:#090919;color:white;font:16px Arial;min-width:0;width:100%;padding:12px;resize:vertical}
 #hub .compose :focus-visible{outline:2px solid var(--tone)}
-#previewMessage{margin-top:18px}
+.composeActions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 @media(max-width:1050px){
  #hub:not([data-chapter=""]) .hubbar{padding:10px 4%;flex-wrap:wrap}
  #hub:not([data-chapter=""]) .modes{order:3;display:flex;width:100%;justify-content:center;flex-wrap:wrap;gap:3px}
